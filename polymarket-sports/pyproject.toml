@@ -1,0 +1,19 @@
+[project]
+name = "polymarket-sports"
+version = "0.1.0"
+description = "Local Polymarket per-wallet P&L spike for sports markets"
+requires-python = ">=3.13,<3.14"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest", "ruff==0.15.0"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 100
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/polymarket_sports"]
