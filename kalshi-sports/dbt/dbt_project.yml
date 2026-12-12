@@ -5,6 +5,15 @@ profile: kalshi_soccer
 model-paths: [models]
 macro-paths: [macros]
 test-paths: [tests]
+vars:
+  kalshi_taker_fee_rate: 0.07
+  kalshi_maker_fee_rate: 0.0175
+  # Kalshi display names that differ from FIFA team names in fixtures.
+  kalshi_team_name_aliases:
+    Ivory Coast: "Côte d'Ivoire"
+    Cape Verde: Cabo Verde
+    Turkiye: "Türkiye"
+    Curacao: "Curaçao"
 models:
   kalshi_soccer:
     silver:

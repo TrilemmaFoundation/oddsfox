@@ -62,6 +62,16 @@ PY
 
 After a successful pilot, replace `gold` with `pilot_gold` in these examples. `silver.trades` preserves exact trade prices and quantities. `silver.candles` contains native one-minute observations. `gold.market_price_hourly` groups candles by UTC interval start. `gold.market_price_daily` aggregates the hourly results and preserves missing prices as NULL. `gold.market_outcomes` stays at one row per contract. Use `gold.fixture_markets` for fixture joins and `gold.world_cup_coverage` to review fixture and contract coverage.
 
+## Loss edition
+
+The `gold.trade_pnl` model values each trade from the taker's side at settlement. `gold.loss_summary`, `gold.loss_by_segment` and `gold.loss_daily` aggregate it, and they publish with the other Gold views. The fee settings are dbt vars in `dbt/dbt_project.yml`: `kalshi_taker_fee_rate`, `kalshi_maker_fee_rate`, and the team-name aliases. Fee types follow the effective-dated changes in [the fee-change history](data_reference/kalshi_fee_changes.json).
+
+```sh
+uv run --locked kalshi-soccer export
+```
+
+The export reads the published Gold views only and writes `data/exports/<competition id>/<edition id>.json` with a matching `.sha256`, following [the loss edition schema](docs/loss-edition-v1.md). It refuses to write when a market in scope is not finalized, a settlement value is null, a fetch window failed, coverage is below 0.999, or any segment row has fewer than 10 trades. Daily rows merge sparse days forward until each covers at least 10 trades. Optional context comes from `data_reference/<competition id>_external_context.json`.
+
 ## Measure throughput
 
 The backfill reports time in HTTP requests, the rate limiter, dlt, and ledger commits. HTTP request and limiter durations are summed across workers and can overlap. dbt reports elapsed time and one-second samples of its process RSS and spill bytes. A null sampled peak means the measurement was unavailable.

@@ -1,0 +1,28 @@
+{
+  "people": null,
+  "notes": [
+    {
+      "text": "Kalshi told CNBC it added 3 million new users during the tournament. That counts sign-ups, not people who traded World Cup markets, so it is not used to estimate losers.",
+      "source_title": "Kalshi adds 3 million new users as company capitalizes on World Cup (CNBC, Jul 19, 2026)",
+      "source_url": "https://www.cnbc.com/2026/07/19/kalshi-adds-3-million-new-users-as-company-capitalizes-on-world-cup.html"
+    },
+    {
+      "text": "A Kalshi spokesperson told the Wall Street Journal there were 2.9 losing users for every winning user over one month in spring 2026, across all markets (about 74% losing). It is not specific to the World Cup.",
+      "source_title": "Wall Street Journal, May 2026",
+      "source_url": "https://www.wsj.com/finance/investing/polymarket-kalshi-betting-profits-prediction-markets-eb23ac11"
+    }
+  ],
+  "fees_source": {
+    "url": "https://kalshi.com/docs/kalshi-fee-schedule.pdf",
+    "title": "Kalshi Fee Schedule (effective Feb 5, 2026)"
+  },
+  "limitations": [
+    "Account IDs are not published. Public trade records carry no account identifiers, so this edition has no per-account figures.",
+    "Results assume every contract is held to settlement. Each trade is valued at its settlement value, not at any earlier exit price.",
+    "Fees are reconstructed from Kalshi's published fee-change history and the fee schedule effective Feb 5, 2026, and are estimated as a range from public fills.",
+    "Kalshi applies per-order fee accumulators, so per-fill cent rounding (the high estimate) slightly overstates fees on orders that fill in several pieces.",
+    "Makers include professional market makers, not only retail counterparties.",
+    "Takers are not retail traders. The taker is the aggressor in each public trade and may be a professional or an institution.",
+    "Covers standalone World Cup contracts only. Parlays and packaged combination contracts are excluded, so published Kalshi tournament volume totals that include them are higher than the contract volume here."
+  ]
+}

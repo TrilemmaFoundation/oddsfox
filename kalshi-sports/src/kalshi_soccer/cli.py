@@ -12,7 +12,8 @@ from pathlib import Path
 from time import monotonic, time
 
 from .api import DEFAULT_TRANSPORT, Kalshi
-from .config import PROJECT, competition, timestamp
+from .config import PROJECT, REFERENCE, competition, timestamp
+from .export import export_loss_edition
 from .discovery import cached_markets, discover
 from .history import DEFAULT_PREFETCH_BATCHES, ingest, prepare_plan, windows_for_market
 from .observability import Progress, run_dbt, show_progress
@@ -116,6 +117,7 @@ def build(root: Path, mode: str, expected_fixtures: int, progress: Progress | No
         "KALSHI_GOLD_SLOT": slot,
         "KALSHI_SILVER_SCHEMA": silver_schema,
         "KALSHI_DUCKDB_SPILL": str(root / "spill"),
+        "KALSHI_REFERENCE_DIR": str(REFERENCE),
         "KALSHI_REPORT_PLAN": mode,
         "DBT_SEND_ANONYMOUS_USAGE_STATS": "false",
         "DBT_LOG_PATH": str(root / "dbt-logs"),
@@ -179,7 +181,9 @@ def main(argv: list[str] | None = None):
         "--details", action="store_true", help="query the idle warehouse for status"
     )
     parser.add_argument("--replay-window", metavar="WORK_KEY", help="refetch a completed window")
-    parser.add_argument("command", choices=("discover", "pilot", "backfill", "rebuild", "status"))
+    parser.add_argument(
+        "command", choices=("discover", "pilot", "backfill", "rebuild", "status", "export")
+    )
     args = parser.parse_args(argv)
     if args.details and args.command != "status":
         parser.error("--details requires status")
@@ -192,6 +196,10 @@ def main(argv: list[str] | None = None):
                 return show_progress(root)
             with exclusive_writer(root):
                 detailed_status(root)
+            return 0
+        if args.command == "export":
+            with connect(root, read_only=True) as db:
+                print(export_loss_edition(db, root, competition()), flush=True)
             return 0
         with exclusive_writer(root):
             initialize(root)

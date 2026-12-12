@@ -492,7 +492,10 @@ class DbtHardeningTests(unittest.TestCase):
                     for event in (EVENT, self.other_event)
                 ],
                 "series": [
-                    bronze_record({"ticker": ticker}, ticker, ticker, "/series")
+                    bronze_record(
+                        {"ticker": ticker, "fee_type": "quadratic", "fee_multiplier": "1"},
+                        ticker, ticker, "/series",
+                    )
                     for ticker in ("KXWCGAME", "KXWCTOTAL")
                 ],
                 "markets": [

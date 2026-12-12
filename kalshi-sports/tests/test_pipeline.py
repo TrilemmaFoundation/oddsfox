@@ -47,6 +47,7 @@ TRADE = {
     "created_time": "2026-07-18T23:59:59.999999Z",
     "yes_price_dollars": "0.0123",
     "no_price_dollars": "0.9877",
+    "taker_side": "yes",
     "is_block_trade": False,
 }
 
@@ -259,7 +260,11 @@ class PipelineTests(unittest.TestCase):
                     ],
                     "events": [bronze_record({"event_ticker": EVENT}, EVENT, EVENT, "/events")],
                     "series": [
-                        bronze_record({"ticker": "KXWCGAME"}, "KXWCGAME", "KXWCGAME", "/series")
+                        bronze_record(
+                            {"ticker": "KXWCGAME", "fee_type": "quadratic_with_maker_fees",
+                             "fee_multiplier": "1"},
+                            "KXWCGAME", "KXWCGAME", "/series",
+                        )
                     ],
                     "markets": [bronze_record(MARKET, TICKER, TICKER, "/historical/markets")],
                 }

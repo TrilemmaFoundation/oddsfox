@@ -18,7 +18,35 @@ models:
         data_tests: [not_null]
       - name: contracts
         data_tests: [not_null]
+      - name: taker_outcome_side
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['yes', 'no']
   - name: candles
     columns:
       - name: period_end
+        data_tests: [not_null]
+  - name: series
+    columns:
+      - name: fee_type
+        data_tests: [not_null]
+      - name: fee_multiplier
+        data_tests: [not_null]
+  - name: fixture_events
+    columns:
+      - name: event_ticker
+        data_tests: [unique]
+  - name: trade_pnl
+    columns:
+      - name: taker_pnl
+        data_tests: [not_null]
+      - name: taker_fee_low
+        data_tests: [not_null]
+      - name: taker_fee_high
+        data_tests: [not_null]
+      - name: maker_fee_low
+        data_tests: [not_null]
+      - name: maker_fee_high
         data_tests: [not_null]

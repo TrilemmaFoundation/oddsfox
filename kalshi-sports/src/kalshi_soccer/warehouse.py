@@ -21,6 +21,10 @@ GOLD_MODELS = (
     "world_cup_coverage",
     "fixture_markets",
     "fetch_coverage",
+    "trade_pnl",
+    "loss_summary",
+    "loss_by_segment",
+    "loss_daily",
 )
 
 
