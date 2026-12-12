@@ -1,0 +1,16 @@
+version: 2
+sources:
+  - name: bronze
+    tables:
+      - name: events
+      - name: series
+      - name: fixtures
+      - name: markets
+      - name: trades
+      - name: candles
+  - name: ops
+    tables:
+      - name: state
+      - name: event_scope
+      - name: fixture_links
+      - name: fetches

@@ -1,0 +1,15 @@
+kalshi_soccer:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('KALSHI_DUCKDB_PATH') }}"
+      schema: "{{ env_var('KALSHI_GOLD_SLOT') }}"
+      threads: 2
+      # DuckDB rejects SET temp_directory on later cursors once spilling starts.
+      config_options:
+        temp_directory: "{{ env_var('KALSHI_DUCKDB_SPILL') }}"
+      settings:
+        memory_limit: 16GB
+        threads: 4
+        TimeZone: UTC

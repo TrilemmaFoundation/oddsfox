@@ -1,0 +1,14 @@
+name: kalshi_soccer
+version: '1.0.0'
+config-version: 2
+profile: kalshi_soccer
+model-paths: [models]
+macro-paths: [macros]
+test-paths: [tests]
+models:
+  kalshi_soccer:
+    silver:
+      +schema: "{{ env_var('KALSHI_SILVER_SCHEMA', 'silver') }}"
+      +materialized: table
+    gold:
+      +materialized: table

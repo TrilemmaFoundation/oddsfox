@@ -1,0 +1,24 @@
+version: 2
+models:
+  - name: fixtures
+    columns:
+      - name: fixture_id
+        data_tests: [not_null, unique]
+      - name: match_number
+        data_tests: [not_null, unique]
+  - name: markets
+    columns:
+      - name: market_ticker
+        data_tests: [not_null, unique]
+  - name: trades
+    columns:
+      - name: trade_id
+        data_tests: [not_null, unique]
+      - name: traded_at
+        data_tests: [not_null]
+      - name: contracts
+        data_tests: [not_null]
+  - name: candles
+    columns:
+      - name: period_end
+        data_tests: [not_null]

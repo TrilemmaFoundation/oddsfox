@@ -1,0 +1,25 @@
+[project]
+name = "kalshi-soccer"
+version = "0.1.0"
+description = "Local Kalshi soccer market history warehouse"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "dbt-core==1.12.8",
+    "dbt-duckdb==1.11.1",
+    "dlt[duckdb]==1.33.0",
+    "duckdb==2.0.1",
+    "urllib3==2.8.0",
+]
+
+[project.scripts]
+kalshi-soccer = "kalshi_soccer.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 100
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/kalshi_soccer"]

@@ -1,0 +1,72 @@
+{
+  "id": "fifa_world_cup_2026",
+  "year": 2026,
+  "name": "FIFA World Cup",
+  "source_url": "https://api.fifa.com/api/v3/calendar/matches?language=en&count=120&idCompetition=17&idSeason=285023",
+  "fixtures_csv": "fifa_2026_fixtures.csv",
+  "fixture_count": 104,
+  "moneyline_series": "KXWCGAME",
+  "series_prefixes": [
+    "KXWC",
+    "KXSOCCERPLAY"
+  ],
+  "extra_series": [
+    "KXBALOGUNPLAY",
+    "KXWCBRACE"
+  ],
+  "excluded_series": {
+    "KXCLUBWC": "Club World Cup",
+    "KXCLUBWCHOST": "Club World Cup hosting",
+    "KXWCADS": "Advertising",
+    "KXWCATTEND": "Attendance",
+    "KXWCAWARDCOMBO": "Combined award legs",
+    "KXWCCAREERGOALS": "Career outcome beyond the tournament",
+    "KXWCCONGO": "Intercontinental qualifying playoffs",
+    "KXWCDELAY": "Event scheduling",
+    "KXWCFINALSONGS": "Halftime entertainment",
+    "KXWCFIRSTSONG": "Halftime entertainment",
+    "KXWCGOLDENBOOTCLEAT": "Equipment brand",
+    "KXWCHOST": "Hosting decision",
+    "KXWCLOCATION": "Event location",
+    "KXWCMBAPPEGOALLEADER": "Career outcome beyond the tournament",
+    "KXWCMENTION": "Broadcast mentions",
+    "KXWCPREPACK": "Packaged combination legs",
+    "KXWCQUAL": "Competition qualifiers",
+    "KXWCVIEWERSHIP": "Broadcast viewership",
+    "KXWCW": "Women’s World Cup",
+    "KXWCWOMEN": "Women’s World Cup",
+    "KXWORLDCUPHALFTIME": "Halftime entertainment"
+  },
+  "team_code_aliases": {
+    "ALG": "DZA",
+    "HAI": "HTI",
+    "IRN": "IRI"
+  },
+  "event_overrides": {},
+  "reviewed_gaps": {
+    "KXWCAST-26JUN25TURUSAMASKED": "2026-12-05 public /markets and /historical/markets each returned 0 for this milestone alias; archived contracts are listed under KXWCAST-26JUN25TURUSA.",
+    "KXWCAST-26JUN26NORFRAMASKED": "2026-12-05 public /markets and /historical/markets each returned 0 for this milestone alias; archived contracts are listed under KXWCAST-26JUN26NORFRA.",
+    "KXWCGOAL-26JUN25TURUSAMASKED": "2026-12-05 public /markets and /historical/markets each returned 0 for this milestone alias; archived contracts are listed under KXWCGOAL-26JUN25TURUSA.",
+    "KXWCGOAL-26JUN26NORFRAMASKED": "2026-12-05 public /markets and /historical/markets each returned 0 for this milestone alias; archived contracts are listed under KXWCGOAL-26JUN26NORFRA.",
+    "KXWCSOA-26JUN25TURUSAMASKED": "2026-12-05 public /markets and /historical/markets each returned 0 for this milestone alias; archived contracts are listed under KXWCSOA-26JUN25TURUSA.",
+    "KXWCSOA-26JUN26NORFRAMASKED": "2026-12-05 public /markets and /historical/markets each returned 0 for this milestone alias; archived contracts are listed under KXWCSOA-26JUN26NORFRA."
+  },
+  "pilot": [
+    {
+      "ticker": "KXWCGAME-26JUL19ESPARG-TIE",
+      "start": "2026-07-19T18:45:00Z",
+      "end": "2026-07-19T21:20:00Z"
+    },
+    {
+      "ticker": "KXWCTOTAL-26JUN11MEXRSA",
+      "first_active_contract": true,
+      "start": "2026-06-11T18:50:00Z",
+      "end": "2026-06-11T19:10:00Z"
+    },
+    {
+      "ticker": "KXMENWORLDCUP-26-ES",
+      "start": "2026-07-19T18:55:00Z",
+      "end": "2026-07-19T19:05:00Z"
+    }
+  ]
+}
