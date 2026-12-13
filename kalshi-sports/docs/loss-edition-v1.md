@@ -35,7 +35,7 @@ Fees are estimated per fill as `rate × fee_multiplier × contracts × P × (1 �
 | `fees` | object | `taker_rate`, `maker_rate`, `maker_fee_series` (count), `fee_series` (count), `source_url`, `source_title`, `fee_changes_source_url` |
 | `summary` | Measures | totals across all markets |
 | `segments` | object | one array of Segment per dimension (below) |
-| `size_stats` | object | return by trade size (below) |
+| `size_stats` | object | return by trade size (below). Editions written before 2026-12-13 do not have it |
 | `daily` | array | Daily rows sorted by `date` |
 | `external_context` | object | `people` (People or `null`), `notes` (array of `{ "text", "source_title", "source_url" }`, each a cited outside figure shown next to the report) |
 | `limitations` | string array | shown on the methods page |

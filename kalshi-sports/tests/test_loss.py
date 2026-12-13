@@ -428,7 +428,7 @@ def gap_stats(over: list, under: list) -> dict:
                   for oc, on, uc, un in sums.values()), ZERO)
     count = len(sums)
     return {"under_return": under_ret, "gap": over_ret - under_ret,
-            "gap_std_error": (Decimal(count) / (count - 1) * spread).sqrt()}
+            "gap_std_error": (Decimal(count) / (count - 1) * spread).sqrt() if count >= 2 else None}
 
 
 def expected_size_stats(rows: list[dict]) -> dict:
@@ -1256,6 +1256,15 @@ class LossExportTests(TemplateTests):
             self.export(root)
         self.assertIn("price_bucket", str(caught.exception))
         self.assertIn("91-94", str(caught.exception))
+        self.assertFalse((root / "exports").exists())
+
+    def test_missing_size_stats_row_refuses(self):
+        root = self.copy()
+        slot = gold_slot(root)
+        with connect(root) as db:
+            db.execute(f"delete from {slot}.loss_size_stats where bucket = 'ge_100k'")
+        with self.assertRaisesRegex(RuntimeError, "loss_size_stats has 7 rows for 8 size buckets"):
+            self.export(root)
         self.assertFalse((root / "exports").exists())
 
     def test_main_export_writes_under_the_competition_directory(self):

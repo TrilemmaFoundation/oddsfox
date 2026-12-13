@@ -262,6 +262,12 @@ def export_loss_edition(db, root: Path, config: dict, now: datetime | None = Non
         for row in _daily_periods(daily_days)
     ]
     _guard(summary, failed_windows, segment_rows, daily)
+    sizes = sum(1 for row in segment_rows if row["dimension"] == "size_bucket")
+    if len(size_rows) != sizes:
+        raise RuntimeError(
+            f"Loss export refused: gold.loss_size_stats has {len(size_rows)} rows "
+            f"for {sizes} size buckets"
+        )
 
     changes = json.loads((REFERENCE / "kalshi_fee_changes.json").read_text())
     segments = {dimension: [] for dimension in DIMENSIONS}
