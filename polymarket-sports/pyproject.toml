@@ -5,6 +5,9 @@ description = "Local Polymarket per-wallet P&L spike for sports markets"
 requires-python = ">=3.13,<3.14"
 dependencies = []
 
+[project.scripts]
+polymarket-sports = "polymarket_sports.cli:main"
+
 [dependency-groups]
 dev = ["pytest", "ruff==0.15.0"]
 

@@ -11,7 +11,6 @@ import json
 import time
 import urllib.error
 import urllib.parse
-import urllib.request
 from collections import defaultdict
 from collections.abc import Iterable
 from concurrent.futures import ThreadPoolExecutor
@@ -19,12 +18,12 @@ from decimal import Decimal
 from pathlib import Path
 
 from polymarket_sports import ledger as L
+from polymarket_sports.http import _request
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "spike"
 BALANCE = DATA / "balance"
 EVENT_SLUG = "fifwc-sen-irq-2026-06-26"
-UA = "oddsfox-research/0.1"
 GAMMA = "https://gamma-api.polymarket.com"
 DATA_API = "https://data-api.polymarket.com/v2"
 RPC = "https://polygon.drpc.org"
@@ -50,30 +49,6 @@ ACCEPTED_EXCEPTIONS = {
 def whash(addr: str) -> str:
     """Short display id for a wallet."""
     return hashlib.sha256(addr.encode()).hexdigest()[:10]
-
-
-def _request(url: str, body=None, attempts: int = 6):
-    """GET, or POST JSON when body is given. Backs off on 429, 5xx and network errors."""
-    headers = {"User-Agent": UA, "Accept": "application/json"}
-    data = None
-    if body is not None:
-        data = json.dumps(body).encode()
-        headers["Content-Type"] = "application/json"
-    for attempt in range(attempts):
-        try:
-            with urllib.request.urlopen(
-                urllib.request.Request(url, data, headers), timeout=60
-            ) as r:
-                return json.load(r)
-        except urllib.error.HTTPError as e:
-            if (e.code != 429 and e.code < 500) or attempt == attempts - 1:
-                raise
-            wait = float(e.headers.get("Retry-After") or 2**attempt)
-        except (urllib.error.URLError, TimeoutError):
-            if attempt == attempts - 1:
-                raise
-            wait = 2**attempt
-        time.sleep(wait)
 
 
 def api_get(path: str, params: dict) -> dict:
