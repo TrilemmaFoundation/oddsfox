@@ -1,0 +1,22 @@
+name: Analysis proposal
+description: Propose a new segment, statistic, competition or data source
+labels: [proposal]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: The question it answers
+    validations:
+      required: true
+  - type: textarea
+    id: definition
+    attributes:
+      label: How it would be defined
+      description: The measure, the grouping, and what public data it needs.
+    validations:
+      required: true
+  - type: textarea
+    id: limits
+    attributes:
+      label: Limits
+      description: What the data cannot show, and how the result could mislead.

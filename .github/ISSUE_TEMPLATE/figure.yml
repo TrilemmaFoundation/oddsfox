@@ -1,0 +1,25 @@
+name: Question a figure
+description: A published number looks wrong or unclear
+labels: [data]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Where is the figure?
+      description: A page URL, or the edition file and field name.
+      placeholder: https://oddsfox.io/world-cup-2026, or size_stats.rows[5].return in fifa_world_cup_2026-2026-12-13.json
+    validations:
+      required: true
+  - type: textarea
+    id: seen
+    attributes:
+      label: What it says, and what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why you expect that
+      description: Your calculation, a source, or the definition you are reading it against.
+    validations:
+      required: true
