@@ -10,7 +10,7 @@ Use Apple Silicon Python 3.13.13 and uv 0.13.13. From this folder:
 uv sync --locked
 ```
 
-The default data directory is `data/` in this folder on `/Volumes/Mac SSD`. For a different location on the SSD, set `KALSHI_DATA_DIR` to an absolute path. If your mounted data volume has a different name, set `KALSHI_VOLUME_ROOT` to its mount point. The DuckDB file, dlt state, dbt logs, and spill files stay in the data directory. Kalshi public reads require internet access and use no credentials.
+The pipeline only writes inside a mounted data volume, which keeps a long backfill off the system disk. The default volume is `/Volumes/Mac SSD` and the default data directory is `data/` in this folder. On another machine, set `KALSHI_VOLUME_ROOT` to the mount point that holds your data (`/` works on most Linux systems), and set `KALSHI_DATA_DIR` to an absolute path inside it if the data should live somewhere other than `data/`. The tests need neither: they build a small warehouse in a temporary folder. The DuckDB file, dlt state, dbt logs, and spill files stay in the data directory. Kalshi public reads require internet access and use no credentials.
 
 The lockfile uses dlt 1.33.0, DuckDB 2.0.1, dbt Core 1.12.8, and dbt-duckdb 1.11.1. The Apple Silicon dbt v2.0.14 smoke test hit a storage-version error opening a dlt-created DuckDB 2.0.1 file. The CLI handles the on-demand jobs and serializes warehouse writers.
 
@@ -89,7 +89,7 @@ With the existing backfill stopped and its warehouse idle, compare the selected 
 ```sh
 uv run --locked python scripts/benchmark_backfill.py \
   --scratch data/benchmark --output data/benchmark/live-rerun.json \
-  --idle-warehouse '/Volumes/Mac SSD/foundation/oddsfox/kalshi-sports/data' --candidate stdlib 1
+  --idle-warehouse "$PWD/data" --candidate stdlib 1
 ```
 
 Use a fresh `.json` report path for each run. The report includes canonical fingerprints with their source endpoints, coverage, retries, rate limits, and throughput. It marks the candidate eligible when exact coverage and canonical results match across trials, median committed windows per minute improve by at least 10%, and 429s do not increase. One-batch prefetch passed the World Cup live comparison across three pairs of 96 windows. It raised median throughput by 35.2% with exact output matches and zero HTTP 429 responses in both modes. To compare modes manually, use `--transport {stdlib,pooled}` and `--prefetch-batches {0,1}` before the command.

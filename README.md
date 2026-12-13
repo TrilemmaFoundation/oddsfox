@@ -1,5 +1,17 @@
-# oddsfox
+# OddsFox
 
-Projects:
+OddsFox analyzes prediction markets and publishes who lost money trading them. This repository holds the data pipelines. The reports are published at [oddsfox.io](https://oddsfox.io) from [oddsfox-website](https://github.com/TrilemmaFoundation/oddsfox-website).
 
-- [kalshi-sports](kalshi-sports/) — Kalshi World Cup market history warehouse (dlt → DuckDB → dbt).
+## Projects
+
+- [kalshi-sports](kalshi-sports/): a local warehouse of Kalshi World Cup market history (dlt → DuckDB → dbt). It values every public trade at settlement and exports a dated **loss edition**, the JSON file the website renders. The file format is the [loss edition schema](kalshi-sports/docs/loss-edition-v1.md).
+
+## Contributing
+
+Bug reports, questions about a published figure, and pull requests are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md). You can run the full test suite in about two minutes without downloading any market data.
+
+Please follow the [Code of Conduct](CODE_OF_CONDUCT.md), and report security problems privately as described in [SECURITY.md](SECURITY.md).
+
+## License
+
+MIT. Copyright (c) 2026 Trilemma Foundation. See [LICENSE](LICENSE).

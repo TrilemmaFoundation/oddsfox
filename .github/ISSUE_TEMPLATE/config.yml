@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: A problem with the oddsfox.io site
+    url: https://github.com/TrilemmaFoundation/oddsfox-website/issues/new/choose
+    about: Layout, wording or accessibility problems on the website go to the website repository.
+  - name: Report a security problem
+    url: https://github.com/TrilemmaFoundation/oddsfox/security/advisories/new
+    about: Report vulnerabilities privately, not in a public issue.
