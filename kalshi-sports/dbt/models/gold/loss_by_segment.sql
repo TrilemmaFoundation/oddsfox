@@ -56,7 +56,8 @@ select
         when 'size_bucket' then case r.bucket
             when 'lt_10' then 'Under $10' when '10_100' then '$10 to $100'
             when '100_1k' then '$100 to $1,000' when '1k_10k' then '$1,000 to $10,000'
-            when 'ge_10k' then '$10,000 and over' end
+            when '10k_25k' then '$10,000 to $25,000' when '25k_50k' then '$25,000 to $50,000'
+            when '50k_100k' then '$50,000 to $100,000' when 'ge_100k' then '$100,000 and over' end
         when 'series' then s.title
         when 'match' then m.label
         when 'team' then t.name
@@ -69,7 +70,8 @@ select
             when 'in_play' then 3 end
         when 'price_bucket' then r.bucket_rank
         when 'size_bucket' then case r.bucket when 'lt_10' then 1 when '10_100' then 2
-            when '100_1k' then 3 when '1k_10k' then 4 when 'ge_10k' then 5 end
+            when '100_1k' then 3 when '1k_10k' then 4 when '10k_25k' then 5
+            when '25k_50k' then 6 when '50k_100k' then 7 when 'ge_100k' then 8 end
         else r.loss_rank
     end as sort,
     r.trades, r.contracts, r.taker_cost, r.taker_payout, r.taker_pnl, r.maker_pnl,

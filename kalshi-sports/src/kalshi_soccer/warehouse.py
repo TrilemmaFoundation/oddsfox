@@ -25,6 +25,7 @@ GOLD_MODELS = (
     "loss_summary",
     "loss_by_segment",
     "loss_daily",
+    "loss_size_stats",
 )
 
 

@@ -107,6 +107,34 @@ def _external_context(config: dict) -> dict:
     return context
 
 
+def _size_stats(rows: list[dict]) -> dict:
+    first = rows[0]
+    return {
+        "clusters": int(first["total_clusters"]),
+        "correlations": {
+            "bucket_rank": _round(first["corr_bucket_rank"], SHARE),
+            "trade_size_return": _round(first["corr_size_return"], SHARE),
+            "trade_size_win": _round(first["corr_size_win"], SHARE),
+        },
+        "rows": [
+            {
+                "bucket": row["bucket"], "label": row["label"], "sort": int(row["sort"]),
+                "clusters": int(row["clusters"]),
+                "return": _round(row["return"], SHARE),
+                "std_error": _round(row["std_error"], SHARE),
+                "price_mix_return": _round(row["price_mix_return"], SHARE),
+                "over_clusters": int(row["over_clusters"]),
+                "over_return": _round(row["over_return"], SHARE),
+                "over_std_error": _round(row["over_std_error"], SHARE),
+                "under_return": _round(row["under_return"], SHARE),
+                "gap": _round(row["gap"], SHARE),
+                "gap_std_error": _round(row["gap_std_error"], SHARE),
+            }
+            for row in rows
+        ],
+    }
+
+
 def _people(context: dict, summary: dict) -> dict | None:
     people = context["people"]
     if people is None:
@@ -216,6 +244,7 @@ def export_loss_edition(db, root: Path, config: dict, now: datetime | None = Non
         "select count(*) from gold.fetch_coverage where status = 'failed'"
     ).fetchone()[0]
     segment_rows = _rows(db, "select * from gold.loss_by_segment order by dimension, sort")
+    size_rows = _rows(db, "select * from gold.loss_size_stats order by sort")
     daily_days = _rows(db, "select * from gold.loss_daily order by date")
     daily = [
         {
@@ -268,6 +297,7 @@ def export_loss_edition(db, root: Path, config: dict, now: datetime | None = Non
         },
         "summary": _measures(summary),
         "segments": segments,
+        "size_stats": _size_stats(size_rows),
         "daily": daily,
         "external_context": {
             "people": _people(context, summary),

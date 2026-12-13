@@ -9,7 +9,9 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import shutil
+import statistics
 import subprocess
 import unittest
 from collections import defaultdict
@@ -45,7 +47,14 @@ ALIASES = {  # dbt_project.yml kalshi_team_name_aliases: Kalshi display name -> 
 PRICE_EDGES = [(5, "01-05"), (10, "06-10"), (20, "11-20"), (30, "21-30"), (40, "31-40"),
                (50, "41-50"), (60, "51-60"), (70, "61-70"), (80, "71-80"), (90, "81-90"),
                (94, "91-94")]
-SIZE_EDGES = [(10, "lt_10"), (100, "10_100"), (1000, "100_1k"), (10000, "1k_10k")]
+SIZE_EDGES = [(10, "lt_10"), (100, "10_100"), (1000, "100_1k"), (10000, "1k_10k"),
+              (25000, "10k_25k"), (50000, "25k_50k"), (100000, "50k_100k")]
+SIZE_LABELS = {
+    "lt_10": "Under $10", "10_100": "$10 to $100", "100_1k": "$100 to $1,000",
+    "1k_10k": "$1,000 to $10,000", "10k_25k": "$10,000 to $25,000",
+    "25k_50k": "$25,000 to $50,000", "50k_100k": "$50,000 to $100,000",
+    "ge_100k": "$100,000 and over",
+}
 
 COMPETITION = competition()
 FIXTURES = {int(row["match_number"]): row for row in COMPETITION["fixtures"]}
@@ -120,7 +129,8 @@ trade(MEX, iso(KICKOFF_1 - ONE_MICRO), "2.00", "0.5000", "no")  # pre-match
 trade(MEX, iso(KICKOFF_1), "2.00", "0.5000", "yes")  # in play exactly at kickoff
 # Size buckets on South Africa at 0.50: cost is half the count.
 for index, count in enumerate(["19.98", "20.00", "199.98", "200.00", "1999.98", "2000.00",
-                               "19999.98", "20000.00"]):
+                               "19999.98", "20000.00", "49999.98", "50000.00",
+                               "99999.98", "100000.00", "199999.98", "200000.00"]):
     trade(RSA, f"2026-06-04T10:{index:02d}:00Z", count, "0.5000", "yes")
 # 10.50 @ 0.33 on a 0.5-multiplier series: raw high fee 0.08125425 rounds up to 0.09, not 0.08.
 trade(O25, "2026-06-10T12:00:00Z", "10.50", "0.3300", "yes")
@@ -142,10 +152,10 @@ trade(WIN_ESP, "2026-05-02T12:00:00Z", "10.00", "0.3700", "yes")
 trade(WIN_ESP, "2026-05-02T13:00:00Z", "10.00", "0.3700", "no")
 
 # Bulk trades so every segment row has at least 10 trades (the export refuses smaller rows).
-# 120 trades cycle over the 7 traded markets, 12 price buckets and 5 size buckets.
+# 120 trades cycle over the 7 traded markets, 12 price buckets and 8 size buckets.
 BULK_PRICES = [Decimal(p) for p in ("0.0300", "0.0800", "0.1500", "0.2500", "0.3500", "0.4500",
                                     "0.5500", "0.6500", "0.7500", "0.8500", "0.9300", "0.9700")]
-SIZE_TARGETS = [Decimal(v) for v in (5, 50, 500, 5000, 20000)]
+SIZE_TARGETS = [Decimal(v) for v in (5, 50, 500, 5000, 20000, 40000, 75000, 150000)]
 BULK_MARKETS = [MEX, RSA, CIV, ECU, ESP, O25, WIN_ESP]
 for rnd in range(10):
     for slot, price in enumerate(BULK_PRICES):
@@ -199,7 +209,7 @@ def size_bucket(cost: Decimal) -> str:
     for limit, name in SIZE_EDGES:
         if cost < limit:
             return name
-    return "ge_10k"
+    return "ge_100k"
 
 
 def ceil_cent(value: Decimal) -> Decimal:
@@ -367,6 +377,107 @@ def q(value, unit: Decimal) -> float:
 
 def close(actual, expected, tolerance=TOLERANCE) -> bool:
     return abs(Decimal(str(actual)) - Decimal(str(expected))) <= tolerance
+
+
+SIZE_NAMES = [name for _, name in SIZE_EDGES] + ["ge_100k"]
+SIZE_FLOATS = ("return", "std_error", "price_mix_return", "over_return", "over_std_error",
+               "under_return", "gap", "gap_std_error")
+SIZE_CORRELATIONS = {  # size_stats key -> gold.loss_size_stats column
+    "bucket_rank": "corr_bucket_rank", "trade_size_return": "corr_size_return",
+    "trade_size_win": "corr_size_win",
+}
+
+
+def cluster_of(row: dict) -> str:
+    return f"m{row['match_number']}" if row["match_number"] is not None else MARKETS[row["ticker"]][0]
+
+
+def ratio(members: list[tuple[str, Decimal, Decimal]]) -> dict:
+    """Return, cluster count and cluster-robust standard error of (cluster, cost, net) trades."""
+    clusters = defaultdict(lambda: [ZERO, ZERO])
+    for cluster, cost, net in members:
+        clusters[cluster][0] += cost
+        clusters[cluster][1] += net
+    cost = sum((c for c, _ in clusters.values()), ZERO)
+    net = sum((n for _, n in clusters.values()), ZERO)
+    count = len(clusters)
+    ret = net / cost
+    std_error = None
+    if count >= 2:
+        spread = sum(((n - ret * c) ** 2 for c, n in clusters.values()), ZERO)
+        std_error = (Decimal(count) / (count - 1) * spread).sqrt() / cost
+    return {"clusters": count, "cost": cost, "return": ret, "std_error": std_error}
+
+
+def min_rank(values: list) -> list[int]:
+    return [1 + sum(1 for other in values if other < value) for value in values]
+
+
+def gap_stats(over: list, under: list) -> dict:
+    """Over return minus under return, with the cluster-robust error of that difference."""
+    if not under:
+        return {"under_return": None, "gap": None, "gap_std_error": None}
+    sums = defaultdict(lambda: [ZERO, ZERO, ZERO, ZERO])  # over cost, over net, under cost, under net
+    for offset, members in ((0, over), (2, under)):
+        for cluster, cost, net in members:
+            sums[cluster][offset] += cost
+            sums[cluster][offset + 1] += net
+    over_cost, over_net, under_cost, under_net = (sum(v[i] for v in sums.values()) for i in range(4))
+    over_ret, under_ret = over_net / over_cost, under_net / under_cost
+    spread = sum((((on - over_ret * oc) / over_cost - (un - under_ret * uc) / under_cost) ** 2
+                  for oc, on, uc, un in sums.values()), ZERO)
+    count = len(sums)
+    return {"under_return": under_ret, "gap": over_ret - under_ret,
+            "gap_std_error": (Decimal(count) / (count - 1) * spread).sqrt()}
+
+
+def expected_size_stats(rows: list[dict]) -> dict:
+    trades = [r for r in rows if r["cost"] > 0]
+
+    def member(r: dict):
+        return cluster_of(r), r["cost"], r["pnl"] - r["taker_fee_low"]
+
+    price_return = {}
+    for bucket in {r["price_bucket"] for r in trades}:
+        members = [member(r) for r in trades if r["price_bucket"] == bucket]
+        price_return[bucket] = (sum((n for _, _, n in members), ZERO)
+                                / sum((c for _, c, _ in members), ZERO))
+    out = []
+    for name in SIZE_NAMES:
+        own = [r for r in trades if r["size_bucket"] == name]
+        if not own:
+            continue
+        wide = [r for r in trades if SIZE_NAMES.index(r["size_bucket"]) >= SIZE_NAMES.index(name)]
+        below = [r for r in trades if SIZE_NAMES.index(r["size_bucket"]) < SIZE_NAMES.index(name)]
+        mine, over = ratio([member(r) for r in own]), ratio([member(r) for r in wide])
+        out.append({
+            "bucket": name, "label": SIZE_LABELS[name], "sort": SIZE_NAMES.index(name) + 1,
+            "clusters": mine["clusters"], "return": mine["return"],
+            "std_error": mine["std_error"],
+            "price_mix_return": sum((r["cost"] * price_return[r["price_bucket"]] for r in own),
+                                    ZERO) / mine["cost"],
+            "over_clusters": over["clusters"], "over_return": over["return"],
+            "over_std_error": over["std_error"],
+            **gap_stats([member(r) for r in wide], [member(r) for r in below]),
+        })
+    log_cost = [math.log10(float(r["cost"])) for r in trades]
+    net_ratio = [float((r["pnl"] - r["taker_fee_low"]) / r["cost"]) for r in trades]
+    win = [0.0 if r["losing"] else 1.0 for r in trades]
+    return {
+        "clusters": len({cluster_of(r) for r in trades}),
+        "correlations": {
+            "bucket_rank": statistics.correlation(
+                min_rank([row["sort"] for row in out]), min_rank([row["return"] for row in out])
+            ) if len(out) >= 2 else None,
+            "trade_size_return": statistics.correlation(log_cost, net_ratio),
+            "trade_size_win": statistics.correlation(log_cost, win),
+        },
+        "rows": out,
+    }
+
+
+def rounded_share(value):
+    return None if value is None else q(value, SHARE)
 
 
 # ---- warehouse construction -------------------------------------------------------------------
@@ -644,7 +755,13 @@ class LossModelTests(TemplateTests):
             (Decimal("999.99"), "100_1k"),
             (Decimal("1000.00"), "1k_10k"),
             (Decimal("9999.99"), "1k_10k"),
-            (Decimal("10000.00"), "ge_10k"),
+            (Decimal("10000.00"), "10k_25k"),
+            (Decimal("24999.99"), "10k_25k"),
+            (Decimal("25000.00"), "25k_50k"),
+            (Decimal("49999.99"), "25k_50k"),
+            (Decimal("50000.00"), "50k_100k"),
+            (Decimal("99999.99"), "50k_100k"),
+            (Decimal("100000.00"), "ge_100k"),
         ])
         self.assertEqual(actual, expected)
 
@@ -702,6 +819,8 @@ class LossModelTests(TemplateTests):
                 self.assertGreaterEqual(int(row["trades"]), 10)
                 if dimension == "series":
                     self.assertEqual(row["label"], SERIES[bucket]["title"])
+                if dimension == "size_bucket":
+                    self.assertEqual(row["label"], SIZE_LABELS[bucket])
                 if dimension == "team":
                     self.assertEqual(row["label"], {
                         "MEX": "Mexico", "RSA": "South Africa", "CIV": "Côte d'Ivoire",
@@ -746,8 +865,8 @@ class LossModelTests(TemplateTests):
             (r for r in segment_rows if r["dimension"] == "series"), key=lambda r: r["sort"]
         )
         self.assertEqual(series[0]["bucket"], "KXWCTOTAL")
-        self.assertTrue(close(series[0]["taker_pnl"], Decimal("-77173.0623")))
-        self.assertGreater(Decimal(str(series[-1]["taker_pnl"])), 0)  # KXWCWINNER wins overall
+        self.assertTrue(close(series[0]["taker_pnl"], Decimal("-621113.0662")))
+        self.assertGreater(Decimal(str(series[-1]["taker_pnl"])), 0)  # takers win in the last series
 
     def test_ordered_dimensions_sort_in_contract_order(self):
         segment_rows = rows(self.template, "select * from gold.loss_by_segment")
@@ -761,7 +880,7 @@ class LossModelTests(TemplateTests):
         self.assertEqual(order("market_class"), ["moneyline", "match_prop", "future"])
         self.assertEqual(order("phase"), ["future", "pre_match", "in_play"])
         self.assertEqual(order("price_bucket"), [bucket for _, bucket in PRICE_EDGES] + ["95-99"])
-        self.assertEqual(order("size_bucket"), ["lt_10", "10_100", "100_1k", "1k_10k", "ge_10k"])
+        self.assertEqual(order("size_bucket"), [bucket for _, bucket in SIZE_EDGES] + ["ge_100k"])
 
     def test_daily_groups_by_utc_trade_date_and_accumulates(self):
         expected = expected_daily(MODEL)
@@ -784,6 +903,27 @@ class LossModelTests(TemplateTests):
         self.assertEqual(int(total["n"]), summary["trades"])
         self.assertTrue(close(last["cum_taker_pnl"], summary["taker_pnl"]))
         self.assertTrue(close(last["cum_taker_fees_high"], summary["taker_fees_high"]))
+
+    def test_size_stats_table_matches_independent_model(self):
+        want = expected_size_stats(MODEL)
+        got = rows(self.template, "select * from gold.loss_size_stats order by sort")
+        self.assertEqual([r["bucket"] for r in got], [r["bucket"] for r in want["rows"]])
+        for row, expected in zip(got, want["rows"]):
+            with self.subTest(bucket=expected["bucket"]):
+                self.assertEqual(row["label"], expected["label"])
+                self.assertEqual(int(row["sort"]), expected["sort"])
+                self.assertEqual(int(row["clusters"]), expected["clusters"])
+                self.assertEqual(int(row["over_clusters"]), expected["over_clusters"])
+                for key in SIZE_FLOATS:
+                    if expected[key] is None:
+                        self.assertIsNone(row[key], key)
+                    else:
+                        self.assertAlmostEqual(float(row[key]), float(expected[key]), places=9,
+                                               msg=key)
+                self.assertEqual(int(row["total_clusters"]), want["clusters"])
+                for key, column in SIZE_CORRELATIONS.items():
+                    self.assertAlmostEqual(float(row[column]), want["correlations"][key],
+                                           places=9, msg=column)
 
     def test_each_market_nets_to_zero_between_taker_and_maker(self):
         nets = rows(self.template, """
@@ -886,7 +1026,7 @@ class LossExportTests(TemplateTests):
         edition = self.edition(self.copy())
         self.assertEqual(set(edition), {
             "schema_version", "edition_id", "generated_at", "competition", "data", "fees",
-            "summary", "segments", "daily", "external_context", "limitations",
+            "summary", "segments", "size_stats", "daily", "external_context", "limitations",
         })
         self.assertEqual(edition["schema_version"], 1)
         self.assertEqual(edition["edition_id"], EDITION)
@@ -1061,6 +1201,25 @@ class LossExportTests(TemplateTests):
             with self.assertRaises((RuntimeError, ValueError)):
                 self.export(root)
         self.assertFalse((root / "exports").exists())
+
+    def test_size_stats_export_matches_independent_model_rounded(self):
+        want = expected_size_stats(MODEL)
+        block = self.edition(self.copy())["size_stats"]
+        self.assertEqual(set(block), {"clusters", "correlations", "rows"})
+        self.assertEqual(block["clusters"], want["clusters"])
+        self.assertEqual(block["correlations"],
+                         {key: rounded_share(value) for key, value in want["correlations"].items()})
+        self.assertEqual(len(block["rows"]), len(want["rows"]))
+        for got, expected in zip(block["rows"], want["rows"]):
+            with self.subTest(bucket=expected["bucket"]):
+                self.assertEqual(set(got), {"bucket", "label", "sort", "clusters", "return",
+                                            "std_error", "price_mix_return", "over_clusters",
+                                            "over_return", "over_std_error", "under_return",
+                                            "gap", "gap_std_error"})
+                for key in ("bucket", "label", "sort", "clusters", "over_clusters"):
+                    self.assertEqual(got[key], expected[key], key)
+                for key in SIZE_FLOATS:
+                    self.assertEqual(got[key], rounded_share(expected[key]), key)
 
     def test_money_rounds_half_up_not_to_even(self):
         root = self.copy()

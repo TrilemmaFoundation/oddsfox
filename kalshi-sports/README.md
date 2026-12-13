@@ -64,7 +64,7 @@ After a successful pilot, replace `gold` with `pilot_gold` in these examples. `s
 
 ## Loss edition
 
-The `gold.trade_pnl` model values each trade from the taker's side at settlement. `gold.loss_summary`, `gold.loss_by_segment` and `gold.loss_daily` aggregate it, and they publish with the other Gold views. The fee settings are dbt vars in `dbt/dbt_project.yml`: `kalshi_taker_fee_rate`, `kalshi_maker_fee_rate`, and the team-name aliases. Fee types follow the effective-dated changes in [the fee-change history](data_reference/kalshi_fee_changes.json).
+The `gold.trade_pnl` model values each trade from the taker's side at settlement. `gold.loss_summary`, `gold.loss_by_segment`, `gold.loss_daily` and `gold.loss_size_stats` aggregate it, and they publish with the other Gold views. The fee settings are dbt vars in `dbt/dbt_project.yml`: `kalshi_taker_fee_rate`, `kalshi_maker_fee_rate`, and the team-name aliases. Fee types follow the effective-dated changes in [the fee-change history](data_reference/kalshi_fee_changes.json).
 
 ```sh
 uv run --locked kalshi-soccer export

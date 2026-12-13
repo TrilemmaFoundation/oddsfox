@@ -63,7 +63,10 @@ select
          when taker_cost < 100 then '10_100'
          when taker_cost < 1000 then '100_1k'
          when taker_cost < 10000 then '1k_10k'
-         else 'ge_10k' end as size_bucket,
+         when taker_cost < 25000 then '10k_25k'
+         when taker_cost < 50000 then '25k_50k'
+         when taker_cost < 100000 then '50k_100k'
+         else 'ge_100k' end as size_bucket,
     cast(traded_at at time zone 'UTC' as date) as trade_date,
     match_number,
     case when yes_team = home_team then home_code

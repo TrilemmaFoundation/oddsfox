@@ -35,6 +35,7 @@ Fees are estimated per fill as `rate × fee_multiplier × contracts × P × (1 �
 | `fees` | object | `taker_rate`, `maker_rate`, `maker_fee_series` (count), `fee_series` (count), `source_url`, `source_title`, `fee_changes_source_url` |
 | `summary` | Measures | totals across all markets |
 | `segments` | object | one array of Segment per dimension (below) |
+| `size_stats` | object | return by trade size (below) |
 | `daily` | array | Daily rows sorted by `date` |
 | `external_context` | object | `people` (People or `null`), `notes` (array of `{ "text", "source_title", "source_url" }`, each a cited outside figure shown next to the report) |
 | `limitations` | string array | shown on the methods page |
@@ -55,12 +56,28 @@ Each Segment row is `{ "bucket": string, "label": string, "sort": integer, ...Me
 | `stage` | FIFA stage names, plus `tournament` for futures | yes |
 | `phase` | `future`, `pre_match`, `in_play` | yes |
 | `price_bucket` | taker side entry price: `01-05`, `06-10`, `11-20`, … `81-90`, `91-94`, `95-99` (cents) | yes |
-| `size_bucket` | taker cost: `lt_10`, `10_100`, `100_1k`, `1k_10k`, `ge_10k` | yes |
+| `size_bucket` | taker cost in dollars, lower edge included and upper edge excluded (`10k_25k` is $10,000 ≤ cost < $25,000): `lt_10`, `10_100`, `100_1k`, `1k_10k`, `10k_25k`, `25k_50k`, `50k_100k`, `ge_100k` | yes |
 | `series` | `series_ticker`; label is the series title | yes |
 | `match` | `match_number`; label `"<home> v <away>"`; only fixture markets | no |
 | `team` | team code; label is the team name; fixture markets whose `yes_option` is that team | no |
 
 The `sort` field gives the display order: bucket order for ordered dimensions, and descending `taker_pnl` loss for `series`, `match` and `team`.
+
+## Size stats
+
+`{ "clusters": integer, "correlations": { "bucket_rank", "trade_size_return", "trade_size_win" }, "rows": array }`. Each row is `{ "bucket", "label", "sort", "clusters", "return", "std_error", "price_mix_return", "over_clusters", "over_return", "over_std_error", "under_return", "gap", "gap_std_error" }`, one per size bucket, sorted by `sort`.
+
+Trades are `gold.trade_pnl` rows with `taker_cost > 0`. Let `net = taker_pnl − taker_fee_low` (the same as `taker_pnl_after_fees_high`).
+
+- A **cluster** is `m<match_number>` for a fixture market, otherwise the market's `event_ticker`. Trades in one cluster are correlated: they settle on the same match or event.
+- For a set S of trades with `k` clusters, `return = Σ net / Σ taker_cost`, and `std_error = sqrt( k/(k−1) × Σ_c (net_c − return × cost_c)² ) / Σ taker_cost`, where `net_c` and `cost_c` are the cluster's sums within S. `std_error` is null when `k < 2`.
+- `price_mix_return` for S = `Σ (taker_cost × r_pb) / Σ taker_cost`, where `r_pb` is the return over all trades in the trade's `price_bucket`. It is the return S would have if each trade earned the average return of its entry price.
+- In a row, `clusters`, `return`, `std_error` and `price_mix_return` use S = the trades in that size bucket. `over_clusters`, `over_return` and `over_std_error` use S = the trades in that bucket and every larger bucket.
+- `under_return` is the return of the trades in every smaller bucket, and `gap = over_return − under_return`: the row's bucket is the cutoff between large and small trades. With `C_o` and `C_u` the total cost over and under the cutoff, `gap_std_error = sqrt( k/(k−1) × Σ_c ( (net_o,c − over_return × cost_o,c) / C_o − (net_u,c − under_return × cost_u,c) / C_u )² )` over all `k` clusters, where a cluster with no trades on one side contributes zero for that side. All three are null in the smallest bucket's row.
+- `correlations.trade_size_return` is the Pearson correlation of `log10(taker_cost)` with `net / taker_cost` over trades. `trade_size_win` is the same with 1 for a trade that does not lose and 0 for one that does. `bucket_rank` is the rank correlation between `sort` and `return` across the rows (Pearson correlation of the ranks; tied values take the lowest rank).
+- The top-level `clusters` counts the distinct clusters over all trades.
+
+Counts are integers. Returns, standard errors and correlations are rounded to 6 decimals. A value that is undefined is `null`.
 
 ## Daily
 
