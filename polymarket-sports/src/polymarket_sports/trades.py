@@ -4,7 +4,9 @@ Each condition pages `/trades?taker_only=true` by cursor. Every page is appended
 and then a state file holds the next cursor and the `.part` length. A resume truncates `.part` to
 that length, so a crash neither duplicates nor drops a page. Before a condition is finalised, its
 rows are checked against the Gamma volume. A file that fails is kept as `<condition>.failed.ndjson.gz`
-and is never final. Finished files are gzipped to `<condition>.ndjson.gz` with an atomic rename.
+and is not final. Silver loads it anyway and the edition discloses the mismatch. A market with no
+Gamma volume key is finalised unchecked. Finished files are gzipped to `<condition>.ndjson.gz`
+with an atomic rename.
 """
 
 import gzip
@@ -21,7 +23,7 @@ from decimal import Decimal
 from pathlib import Path
 
 from .discovery import ROOT
-from .fees import platform_fee, schedule_at
+from .fees import fee_range, schedule_at
 from .http import _request
 
 TRADES_DIR = ROOT / "data" / "trades"
@@ -49,6 +51,10 @@ class BackfillError(RuntimeError):
 
 class BackfillStopped(BackfillError):
     """Not finished because another condition failed first. Never the reason a run failed."""
+
+
+def _decimal(volume) -> Decimal | None:
+    return None if volume is None else Decimal(str(volume))
 
 
 def _usable_schedule(s) -> bool:
@@ -88,9 +94,11 @@ def in_scope_markets(events: list[dict], scope_rows: list[dict]) -> list[dict]:
                     "outcome_prices": json.loads(m["outcomePrices"]),
                     "fee_type": m.get("feeType"),
                     "fee_schedule": m.get("feeSchedule"),
-                    "volume": m.get("volume") or "0",
+                    "volume": m.get("volume"),  # None: Gamma has no volume key, so no reference
                     "uma_status": m.get("umaResolutionStatus"),
                     "sports_market_type": m.get("sportsMarketType"),
+                    "neg_risk": m.get("negRisk"),  # fee cohort: the market's negRisk flag
+                    "created_at": m.get("createdAt"),  # fee cohort: the market's createdAt
                 }
             )
     conds = [m["condition_id"] for m in markets]
@@ -137,9 +145,12 @@ def _coverage(contracts: Decimal, volume: Decimal) -> dict:
     return {"contracts": contracts, "volume": volume, "ratio": ratio, "passes": passes}
 
 
-def _gate(stats: dict, volume: Decimal) -> bool:
+def _gate(stats: dict, volume: Decimal | None) -> bool:
     """Whether rows may be finalised: they agree with the Gamma volume. Zero volume passes only
-    with no rows, since there is nothing to agree with."""
+    with no rows, since there is nothing to agree with. No volume (None) cannot be checked, so the
+    rows stand and the edition discloses the market as having no reported volume."""
+    if volume is None:
+        return True
     if not volume:
         return stats["rows"] == 0
     return abs(stats["contracts"] / volume - 1) <= COVERAGE_TOLERANCE
@@ -252,9 +263,7 @@ def backfill(markets: list[dict], workers: int = 4) -> list[dict]:
     _STOP.clear()
     pool = ThreadPoolExecutor(max_workers=workers)
     try:
-        futures = [
-            pool.submit(_guarded, m["condition_id"], Decimal(str(m["volume"]))) for m in markets
-        ]
+        futures = [pool.submit(_guarded, m["condition_id"], _decimal(m["volume"])) for m in markets]
         for f in as_completed(futures):
             err = f.exception()
             if err is not None and not isinstance(err, BackfillStopped):
@@ -287,8 +296,9 @@ def summarize(rows: list[dict], market: dict, *, periods: dict) -> dict:
 
     A BUY costs size x price and pays size x value. A SELL is valued as buying the complement:
     it costs size x (1 - price) and pays size x (1 - value). Values come from outcomePrices.
-    The fee uses each row's schedule_at period. platform_fee is the low bound and platform_fee_high
-    the high bound; they differ only for rows inside a change window.
+    The fee bounds are the least and greatest candidate fee of each row (fee_range), from the
+    candidates of schedule_at for its family, side and cohort. Cost and contracts use
+    the Data API size; a netted BUY's withheld shares appear only in the fee.
     """
     values = {
         t: Decimal(str(p))
@@ -312,12 +322,21 @@ def summarize(rows: list[dict], market: dict, *, periods: dict) -> dict:
         else:
             raise ValueError(f"unknown side {r['side']!r}")
         traded = datetime.fromtimestamp(r["timestamp"], UTC)
-        low, high = schedule_at(market["fee_type"], traded, periods)
+        created = market.get("created_at")
+        candidates = schedule_at(
+            market["fee_type"],
+            traded,
+            periods,
+            neg_risk=market.get("neg_risk"),
+            side=r["side"],
+            created_at=datetime.fromisoformat(created) if created else None,
+        )
+        low, high = fee_range(candidates, size, price)
         out["trades"] += 1
         out["contracts"] += size
         out["taker_cost"] += cost
         out["taker_payout"] += payout
-        out["platform_fee"] += platform_fee(size, price, low)
-        out["platform_fee_high"] += platform_fee(size, price, high)
+        out["platform_fee"] += low
+        out["platform_fee_high"] += high
     out["taker_pnl"] = out["taker_payout"] - out["taker_cost"]
     return out

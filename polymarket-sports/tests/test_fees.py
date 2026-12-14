@@ -301,20 +301,20 @@ def period_table(fee_type="ft"):
 @pytest.mark.parametrize(
     ("when", "expected"),
     [
-        ("2025-01-01T00:00:00", (0, 0)),  # at the zero period's start
-        ("2025-06-01T00:00:00", (0, 0)),
-        ("2026-01-01T00:00:00", (0, 0.03)),  # at the 0.03 period's start: may not be in force yet
-        ("2026-01-01T12:00:00", (0, 0.03)),  # inside its window
-        ("2026-01-02T00:00:00", (0.03, 0.03)),  # at its effective_by: certainly in force
-        ("2026-02-01T12:00:00", (0.03, 0.05)),
-        ("2026-02-02T00:00:00", (0.05, 0.05)),
-        ("2026-03-01T00:00:00", (0.05, 0.05)),  # after the last period
+        ("2025-01-01T00:00:00", [0]),  # at the zero period's effective_by: certainly in force
+        ("2025-06-01T00:00:00", [0]),
+        ("2026-01-01T00:00:00", [0, 0.03]),  # at the 0.03 period's start: may not be in force yet
+        ("2026-01-01T12:00:00", [0, 0.03]),  # inside its window
+        ("2026-01-02T00:00:00", [0.03]),  # at its effective_by: certainly in force
+        ("2026-02-01T12:00:00", [0.03, 0.05]),
+        ("2026-02-02T00:00:00", [0.05]),
+        ("2026-03-01T00:00:00", [0.05]),  # after the last period
     ],
 )
 def test_schedule_at_table(when, expected):
     t = datetime.fromisoformat(when).replace(tzinfo=UTC)
-    low, high = F.schedule_at("ft", t, period_table())
-    assert (float(low["rate"]), float(high["rate"])) == expected
+    candidates = F.schedule_at("ft", t, period_table())
+    assert sorted(float(c["rate"]) for c in candidates) == expected
 
 
 def test_schedule_at_before_the_first_period_raises_a_named_error():
@@ -331,10 +331,125 @@ def test_schedule_at_unmeasured_fee_type_raises_a_named_error():
 
 def test_schedule_at_keeps_only_the_fills_exchange_version():
     t = datetime(2026, 1, 1, 12, tzinfo=UTC)
-    low, high = F.schedule_at("ft", t, period_table(), "V2")
-    assert (low["rate"], high["rate"]) == (Decimal("0.03"), Decimal("0.03"))
-    low, high = F.schedule_at("ft", t, period_table(), "V1")
-    assert (low["rate"], high["rate"]) == (Decimal(0), Decimal(0))
+    (v2,) = F.schedule_at("ft", t, period_table(), "V2")
+    assert v2["rate"] == Decimal("0.03")
+    (v1,) = F.schedule_at("ft", t, period_table(), "V1")
+    assert v1["rate"] == Decimal(0)
+
+
+def _table(*periods):
+    return {"fee_types": {"ft": list(periods)}}
+
+
+def _p(effective_at, effective_by=None, rate=0.03, exponent=1, **extra):
+    return {
+        "effective_at": effective_at,
+        "effective_by": effective_by or effective_at,
+        "rate": rate,
+        "exponent": exponent,
+        "exchange": "V2",
+        **extra,
+    }
+
+
+def test_schedule_at_effective_until_is_exclusive_and_ends_the_period():
+    table = _table(_p("2026-01-01T00:00:00Z", rate=0.04, effective_until="2026-03-01T00:00:00Z"))
+    before = datetime(2026, 2, 28, 23, 59, 59, tzinfo=UTC)
+    at_end = datetime(2026, 3, 1, tzinfo=UTC)
+    assert [c["rate"] for c in F.schedule_at("ft", before, table)] == [Decimal("0.04")]
+    with pytest.raises(F.NoFeePeriod):
+        F.schedule_at("ft", at_end, table)
+
+
+def test_schedule_at_equal_start_in_two_groups_gives_both_candidates():
+    # Two groups (neg-risk and not) starting at one instant do not supersede each other.
+    table = _table(
+        _p("2026-01-01T00:00:00Z", rate=0.1, neg_risk=True),
+        _p("2026-01-01T00:00:00Z", rate=0.2, neg_risk=False),
+    )
+    t = datetime(2026, 1, 2, tzinfo=UTC)
+    assert sorted(c["rate"] for c in F.schedule_at("ft", t, table)) == [
+        Decimal("0.1"),
+        Decimal("0.2"),
+    ]
+    (only,) = F.schedule_at("ft", t, table, neg_risk=True)
+    assert only["rate"] == Decimal("0.1")
+
+
+def test_schedule_at_cohort_and_side_filters_follow_the_market_and_fill():
+    table = _table(
+        _p(
+            "2026-01-01T00:00:00Z",
+            rate=0.06,
+            side="BUY",
+            market_created_from="2026-04-06T00:00:00Z",
+        ),
+        _p(
+            "2026-01-01T00:00:00Z",
+            rate=0.1,
+            side="SELL",
+            market_created_from="2026-04-06T00:00:00Z",
+        ),
+        _p("2026-01-01T00:00:00Z", rate=0.0, market_created_before="2026-04-06T00:00:00Z"),
+    )
+    t = datetime(2026, 5, 1, tzinfo=UTC)
+    new = datetime(2026, 4, 7, tzinfo=UTC)
+    old = datetime(2026, 3, 1, tzinfo=UTC)
+    buy = F.schedule_at("ft", t, table, side="BUY", created_at=new)
+    assert [c["rate"] for c in buy] == [Decimal("0.06")]
+    sell = F.schedule_at("ft", t, table, side="SELL", created_at=new)
+    assert [c["rate"] for c in sell] == [Decimal("0.1")]
+    old_buy = F.schedule_at("ft", t, table, side="BUY", created_at=old)
+    assert [c["rate"] for c in old_buy] == [Decimal(0)]  # only the zero cohort applies
+
+
+def test_schedule_at_boundaries_are_inclusive_at_start_and_effective_by_exclusive_for_the_window():
+    table = _table(_p("2026-01-01T00:00:00Z", "2026-01-02T00:00:00Z", rate=0.04))
+    at_start = datetime(2026, 1, 1, tzinfo=UTC)
+    one_second_before_by = datetime(2026, 1, 1, 23, 59, 59, tzinfo=UTC)
+    at_by = datetime(2026, 1, 2, tzinfo=UTC)
+    assert len(F.schedule_at("ft", at_start, table)) == 1  # possibly in force
+    assert len(F.schedule_at("ft", one_second_before_by, table)) == 1
+    assert [c["rate"] for c in F.schedule_at("ft", at_by, table)] == [Decimal("0.04")]
+
+
+def test_fee_range_is_the_least_and_greatest_candidate_fee_not_a_range_of_rates():
+    # Rate 0.05 with exponent 2 gives 0.003125 at p = 0.5, rate 0.04 with exponent 1 gives 0.01:
+    # the least fee comes from the greater rate's competitor, so min-by-rate would be wrong.
+    candidates = [
+        {"rate": Decimal("0.05"), "exponent": Decimal(2), "base": "p(1-p)", "fee_in_shares": False},
+        {"rate": Decimal("0.04"), "exponent": Decimal(1), "base": "p(1-p)", "fee_in_shares": False},
+    ]
+    low, high = F.fee_range(candidates, Decimal(10), Decimal("0.5"))
+    assert low == Decimal("0.03125")
+    assert high == Decimal("0.1")
+
+
+def test_sell_fee_uses_the_min_base_of_the_pre_v2_schedule():
+    schedule = {"rate": Decimal("0.1"), "exponent": Decimal(1), "base": "min(p,1-p)"}
+    assert F.platform_fee(Decimal(50), Decimal("0.8"), schedule) == Decimal("1.0")  # 0.1 x 50 x 0.2
+
+
+def test_netted_buy_fee_is_the_withheld_shares_at_the_fill_price():
+    # Net size 94 at p = 0.5 with rate 0.06: gross = 94 / (1 - 0.03), fee = 0.06 x gross x 0.25.
+    schedule = {
+        "rate": Decimal("0.06"),
+        "exponent": Decimal(1),
+        "base": "p(1-p)",
+        "fee_in_shares": True,
+    }
+    gross = Decimal(94) / Decimal("0.97")
+    fee = F.platform_fee(Decimal(94), Decimal("0.5"), schedule)
+    assert abs(fee - Decimal("0.06") * gross * Decimal("0.25")) < Decimal("1e-20")
+    assert abs(fee - (gross - 94) * Decimal("0.5")) < Decimal("1e-20")  # the same fee in shares
+
+
+def test_load_periods_rejects_two_periods_of_one_group_starting_together(tmp_path):
+    bad = _table(_p("2026-01-01T00:00:00Z", rate=0.03), _p("2026-01-01T00:00:00Z", rate=0.05))
+    path = tmp_path / "periods.json"
+    path.write_text(json.dumps(bad))
+    with pytest.raises(ValueError, match="start together"):
+        F.load_periods(path)
 
 
 def test_periods_file_with_overlapping_windows_is_rejected(tmp_path):
@@ -363,19 +478,46 @@ def test_allocation_draws_every_fee_type_when_strata_outnumber_n():
     assert sum(c for (ft, _, _), c in take.items() if ft == "sports_fees_v3") >= 1
 
 
-def v1_log(*, w0, w1, w2, w3, fee=0, user=USER):
-    """V1 OrderFilled, taker-order summary: the user is maker in topic 2, the exchange is topic 3."""
+def v1_log(*, w0, w1, w2, w3, fee=0, user=USER, exchange=L.EXCHANGE_V1_NEG_RISK, counterparty=None):
+    """V1 OrderFilled. Taker-order summary: the user is maker in topic 2, the exchange is topic 3."""
     data = [w0, w1, w2, w3, fee]
     return {
-        "address": L.EXCHANGE_V1_NEG_RISK,
+        "address": exchange,
         "topics": [
             L.TOPIC_ORDER_FILLED_V1,
             "0x" + "ab" * 32,
             addr_topic(user),
-            addr_topic(L.EXCHANGE_V1_NEG_RISK),
+            addr_topic(counterparty or exchange),
         ],
         "data": "0x" + "".join(word(x) for x in data),
     }
+
+
+def test_v1_non_neg_risk_taker_fill_decodes_as_v1():
+    # The pre-V2 non-neg-risk exchange: same layout as the neg-risk one, taker summary names itself.
+    token_ids = {str(TOKEN)}
+    buy = receipt(v1_log(w0=0, w1=TOKEN, w2=5_000_000, w3=10_000_000, exchange=F.EXCHANGE_V1))
+    sell = receipt(v1_log(w0=TOKEN, w1=0, w2=10_000_000, w3=5_000_000, exchange=F.EXCHANGE_V1))
+    assert F._taker_fills(buy, token_ids) == [
+        ("V1", (USER, str(TOKEN), "BUY", 10_000_000, 5_000_000, 0, False))
+    ]
+    assert F._taker_fills(sell, token_ids) == [
+        ("V1", (USER, str(TOKEN), "SELL", 10_000_000, 5_000_000, 0, False))
+    ]
+
+
+def test_v1_non_neg_risk_maker_log_is_not_a_taker_fill():
+    maker = receipt(
+        v1_log(
+            w0=0,
+            w1=TOKEN,
+            w2=5_000_000,
+            w3=10_000_000,
+            exchange=F.EXCHANGE_V1,
+            counterparty=COUNTERPARTY,
+        )
+    )
+    assert F._taker_fills(maker, {str(TOKEN)}) == []
 
 
 def test_v1_buy_and_sell_decode_and_match_the_v2_control():
@@ -498,7 +640,7 @@ def test_fee_check_fee_type_needs_thirty_fills_to_pass():
 
 def test_fee_check_lists_orderfilled_logs_from_undecoded_emitters():
     undecoded = {
-        "address": "0x4bfb41d5b3570defd03c39a9a4d8de6bd8b8982e",
+        "address": "0x" + "55" * 20,
         "topics": [
             L.TOPIC_ORDER_FILLED_V1,
             "0x" + "ab" * 32,
@@ -511,3 +653,182 @@ def test_fee_check_lists_orderfilled_logs_from_undecoded_emitters():
         {TX: receipt(undecoded)}, [], [check_market()], periods=period_table_real()
     )
     assert report["undecoded_orderfilled"] == {undecoded["address"]: 1}
+
+
+def test_v1_exchanges_are_decoded_not_listed_as_undecoded():
+    log_receipt = receipt(
+        v1_log(w0=0, w1=TOKEN, w2=5_000_000, w3=10_000_000, exchange=F.EXCHANGE_V1)
+    )
+    report = F.fee_check({TX: log_receipt}, [], [check_market()], periods=period_table_real())
+    assert report["undecoded_orderfilled"] == {}
+
+
+# Pre-V2 non-neg-risk exchange: BUY fees withheld from shares, SELL fees in cash, per market cohort
+
+
+def family_periods():
+    zero_neg = {
+        "effective_at": "2025-01-01T00:00:00Z",
+        "effective_by": "2025-01-01T00:00:00Z",
+        "rate": 0,
+        "exponent": 1,
+        "exchange": "V1",
+        "neg_risk": True,
+    }
+    zero_cohort = {
+        "effective_at": "2025-01-01T00:00:00Z",
+        "effective_by": "2025-01-01T00:00:00Z",
+        "rate": 0,
+        "exponent": 1,
+        "exchange": "V1",
+        "neg_risk": False,
+        "market_created_before": "2026-04-23T00:00:00Z",
+    }
+    buy = {
+        "effective_at": "2026-04-23T00:00:00Z",
+        "effective_by": "2026-04-23T17:08:00Z",
+        "rate": 0.06,
+        "exponent": 1,
+        "base": "p(1-p)",
+        "exchange": "V1",
+        "neg_risk": False,
+        "side": "BUY",
+        "fee_in_shares": True,
+        "market_created_from": "2026-04-23T00:00:00Z",
+    }
+    sell = {
+        "effective_at": "2026-04-23T00:00:00Z",
+        "effective_by": "2026-04-24T16:35:32Z",
+        "rate": 0.1,
+        "exponent": 1,
+        "base": "min(p,1-p)",
+        "exchange": "V1",
+        "neg_risk": False,
+        "side": "SELL",
+        "market_created_from": "2026-04-23T00:00:00Z",
+    }
+    return {"fee_types": {"ft": [zero_neg, zero_cohort, buy, sell]}}
+
+
+def at(s):
+    return datetime.fromisoformat(s).replace(tzinfo=UTC)
+
+
+def test_min_base_fee_is_on_the_smaller_side():
+    schedule = {"rate": 0.1, "exponent": 1, "base": "min(p,1-p)"}
+    assert platform_fee(Decimal(10), Decimal("0.2"), schedule) == Decimal("0.2")
+    assert platform_fee(Decimal(10), Decimal("0.8"), schedule) == Decimal("0.2")
+
+
+@pytest.mark.parametrize(
+    ("side", "created", "when", "rate", "base", "in_shares"),
+    [
+        ("BUY", "2026-04-25T00:00:00Z", "2026-04-25T12:00:00", 0.06, "p(1-p)", True),
+        ("SELL", "2026-04-25T00:00:00Z", "2026-04-25T12:00:00", 0.1, "min(p,1-p)", False),
+        ("BUY", "2026-03-01T00:00:00Z", "2026-04-25T12:00:00", 0, "p(1-p)", False),
+        ("BUY", "2026-04-25T00:00:00Z", "2026-04-23T12:00:00", 0.06, "p(1-p)", True),
+    ],
+)
+def test_schedule_at_selects_by_side_and_market_cohort(side, created, when, rate, base, in_shares):
+    # Cohort and side pick the period. The last case is inside the netted buy's start window.
+    [low] = F.schedule_at(
+        "ft", at(when), family_periods(), "V1", neg_risk=False, side=side, created_at=at(created)
+    )
+    assert float(low["rate"]) == rate
+    assert low["base"] == base and low["fee_in_shares"] is in_shares
+
+
+def test_schedule_at_zero_neg_risk_family_is_not_the_non_neg_cohort():
+    [low] = F.schedule_at(
+        "ft",
+        at("2026-04-25T12:00:00"),
+        family_periods(),
+        "V1",
+        neg_risk=True,
+        side="BUY",
+        created_at=at("2026-04-25T00:00:00Z"),
+    )
+    assert low["rate"] == 0
+
+
+def test_netted_buy_on_non_neg_exchange_is_matched_on_price_and_charged_in_shares():
+    # Gross 10 shares at 0.5: the Data API size is 10 x (1 - 0.06 x 0.5) = 9.7. The fee in USD is
+    # 0.06 x 10 x 0.25 = 0.15, which is the withheld 0.3 shares at 0.5.
+    ts = int(datetime(2026, 4, 25, 12, tzinfo=UTC).timestamp())
+    log_receipt = receipt(
+        v1_log(w0=0, w1=TOKEN, w2=5_000_000, w3=10_000_000, exchange=F.EXCHANGE_V1)
+    )
+    market = check_market() | {"neg_risk": False, "created_at": "2026-04-24T00:00:00Z"}
+    row = check_row(ts) | {"size": "9.7"}
+    report = F.fee_check({TX: log_receipt}, [row], [market], periods=F.load_periods())
+    assert report["unmatched_fills"] == 0 and report["price_mismatch"] == 0
+    [rec] = report["records"]
+    assert (
+        rec["netted"] is True
+        and rec["chain"] == Decimal("0.15")
+        and rec["formula"] == Decimal("0.15")
+    )
+    assert report["by_cell"][("sports_fees_v2", "2026-04")]["pass"] is True
+
+
+def test_netted_buy_on_neg_risk_market_created_in_cohort_is_matched():
+    # Same deduction on a neg-risk market created on 2026-04-06 or later is the fee cohort.
+    ts = int(datetime(2026, 4, 25, 12, tzinfo=UTC).timestamp())
+    log_receipt = receipt(
+        v1_log(w0=0, w1=TOKEN, w2=5_000_000, w3=10_000_000, exchange=L.EXCHANGE_V1_NEG_RISK)
+    )
+    market = check_market() | {"neg_risk": True, "created_at": "2026-04-24T00:00:00Z"}
+    row = check_row(ts) | {"size": "9.7"}
+    report = F.fee_check({TX: log_receipt}, [row], [market], periods=F.load_periods())
+    assert report["unmatched_fills"] == 0
+    [rec] = report["records"]
+    assert rec["netted"] is True and rec["chain"] == rec["formula"] == Decimal("0.15")
+
+
+def test_netted_buy_on_neg_risk_market_created_before_cohort_fails_the_formula():
+    # Before the cohort the neg-risk exchange charges nothing, so the shortfall is matched but its
+    # chain fee (0.15) has no formula counterpart (0): the gate reports the mismatch.
+    ts = int(datetime(2026, 4, 25, 12, tzinfo=UTC).timestamp())
+    log_receipt = receipt(
+        v1_log(w0=0, w1=TOKEN, w2=5_000_000, w3=10_000_000, exchange=L.EXCHANGE_V1_NEG_RISK)
+    )
+    market = check_market() | {"neg_risk": True, "created_at": "2025-12-05T00:00:00Z"}
+    row = check_row(ts) | {"size": "9.7"}
+    report = F.fee_check({TX: log_receipt}, [row], [market], periods=F.load_periods())
+    [rec] = report["records"]
+    assert rec["chain"] == Decimal("0.15") and rec["formula"] == 0
+
+
+def test_real_neg_risk_periods_split_at_the_fee_cohort():
+    periods = F.load_periods()
+    before = at("2026-04-07T12:00:00")
+    created_old = at("2025-12-05T00:00:00")
+    created_new = at("2026-04-06T22:18:47")
+    [low] = F.schedule_at(
+        "sports_fees_v2", before, periods, "V1", neg_risk=True, side="BUY", created_at=created_old
+    )
+    assert low["rate"] == 0
+    [low] = F.schedule_at(
+        "sports_fees_v2", before, periods, "V1", neg_risk=True, side="BUY", created_at=created_new
+    )
+    assert low["rate"] == Decimal("0.06") and low["fee_in_shares"] is True
+    [low] = F.schedule_at(
+        "sports_fees_v2", before, periods, "V1", neg_risk=True, side="SELL", created_at=created_new
+    )
+    assert low["rate"] == Decimal("0.1") and low["base"] == "min(p,1-p)"
+
+
+def test_real_v3_period_starts_at_its_first_trade():
+    periods = F.load_periods()
+    [low] = F.schedule_at("sports_fees_v3", at("2026-07-10T14:34:31"), periods)
+    assert low["rate"] == Decimal("0.05")
+    with pytest.raises(F.NoFeePeriod):
+        F.schedule_at("sports_fees_v3", at("2026-07-10T14:34:30"), periods)
+
+
+def test_real_politics_period_starts_at_its_first_trade():
+    periods = F.load_periods()
+    [low] = F.schedule_at("politics_fees", at("2026-04-29T16:45:44"), periods, "V2")
+    assert low["rate"] == Decimal("0.04")
+    with pytest.raises(F.NoFeePeriod):
+        F.schedule_at("politics_fees", at("2026-04-29T16:45:43"), periods, "V2")

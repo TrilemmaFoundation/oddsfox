@@ -1,8 +1,9 @@
-"""Command line for the Polymarket World Cup pipeline: discover, backfill and fee-sample."""
+"""Command line for the Polymarket World Cup pipeline: discover, backfill, fee-sample, build, export."""
 
 import argparse
 import csv
 import json
+import subprocess
 import sys
 import time
 from collections import defaultdict
@@ -17,8 +18,10 @@ from .discovery import (
     gate_issues,
     scope_rows,
 )
-from .fees import MIN_CELL_FILLS, fee_check, load_periods, sample_markets
-from .trades import BackfillError, backfill, in_scope_markets, load_trades
+from .export import export_edition
+from .fees import MIN_CELL_FILLS, PERIODS, fee_check, load_periods, sample_markets
+from .trades import TRADES_DIR, BackfillError, backfill, in_scope_markets, load_trades
+from .warehouse import build_warehouse, competition, connect, data_directory
 
 MANIFEST = ROOT / "data_reference" / "world_cup_2026.json"
 SCOPE_CSV = ROOT / "data_reference" / "world_cup_2026_scope.csv"
@@ -129,10 +132,12 @@ def backfill_cmd(pilot: bool) -> int:
         pages = "cached" if res["cached"] else str(res["pages"])
         secs = "-" if res["cached"] else f"{res['seconds']:.1f}"
         ratio = "-" if res["ratio"] is None else f"{res['ratio']:.6f}"
+        volume = "-" if res["volume"] is None else f"{res['volume']:,.2f}"
+        verdict = "no reference" if res["volume"] is None else "pass" if res["passes"] else "FAIL"
         print(
             f"{names[res['condition_id']][:56]:<56} {res['rows']:>8} {res['duplicates']:>6} "
-            f"{pages:>7} {secs:>8} {res['contracts']:>16,.2f} {res['volume']:>16,.2f} "
-            f"{ratio:>10} {'pass' if res['passes'] else 'FAIL'}",
+            f"{pages:>7} {secs:>8} {res['contracts']:>16,.2f} {volume:>16} "
+            f"{ratio:>10} {verdict}",
             file=sys.stdout if res["passes"] or pilot else sys.stderr,
         )
     if fetched_rows and elapsed:
@@ -140,7 +145,7 @@ def backfill_cmd(pilot: bool) -> int:
         print(f"Fetched {fetched_rows:,} rows in {elapsed:.1f}s: {rate:,.1f} rows/s")
         if pilot and total_rows:
             full = _in_scope(manifest, False)
-            volume = sum(Decimal(str(m["volume"])) for m in full)
+            volume = sum(Decimal(str(m["volume"] or 0)) for m in full)
             per_row = total_contracts / total_rows
             est_rows = float(volume / per_row)
             print(
@@ -155,7 +160,10 @@ def fee_sample_cmd(pilot: bool, n: int) -> int:
     manifest = json.loads(MANIFEST.read_text())
     markets = _in_scope(manifest, pilot)
     periods = load_periods()
-    unmeasured = sorted({str(m["fee_type"]) for m in markets} - set(periods["fee_types"]))
+    # Markets with no feeType have no trades (checked: 26 in scope), so only feeTypes are checked.
+    unmeasured = sorted(
+        {str(m["fee_type"]) for m in markets if m["fee_type"]} - set(periods["fee_types"])
+    )
     if unmeasured:
         print(
             f"Fee types with no measured periods: {', '.join(unmeasured)}. Add them to "
@@ -251,6 +259,25 @@ def fee_sample_cmd(pilot: bool, n: int) -> int:
     return 0 if ok else 1
 
 
+def build_cmd() -> int:
+    build_warehouse(
+        data_directory(),
+        catalog=CACHE,
+        scope=SCOPE_CSV,
+        trades=TRADES_DIR,
+        periods=PERIODS,
+        manifest=MANIFEST,
+    )
+    return 0
+
+
+def export_cmd() -> int:
+    root = data_directory()
+    with connect(root, read_only=True) as db:
+        print(export_edition(db, root, competition(MANIFEST)), flush=True)
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="polymarket-sports")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -261,11 +288,19 @@ def main(argv: list[str] | None = None) -> int:
     fs = commands.add_parser("fee-sample", help="Check the fee formula against sampled receipts")
     fs.add_argument("--pilot", action="store_true", help="only the manifest's pilot markets")
     fs.add_argument("--n", type=int, default=20000, help="transactions to sample")
+    commands.add_parser("build", help="Load the warehouse and run dbt build, tests included")
+    commands.add_parser("export", help="Write the loss edition under data/editions")
     args = parser.parse_args(argv)
     if args.command == "discover":
         if args.cached and not CACHE.exists():
             parser.error(f"no cache at {CACHE}; run discover without --cached first")
         return discover(args.cached)
+    if args.command in ("build", "export"):
+        try:
+            return build_cmd() if args.command == "build" else export_cmd()
+        except (RuntimeError, ValueError, subprocess.CalledProcessError) as e:
+            print(f"{args.command} failed: {e}", file=sys.stderr)
+            return 1
     if args.command == "backfill":
         return backfill_cmd(args.pilot)
     return fee_sample_cmd(args.pilot, args.n)

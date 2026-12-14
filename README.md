@@ -5,6 +5,7 @@ OddsFox analyzes prediction markets and publishes who lost money trading them. T
 ## Projects
 
 - [kalshi-sports](kalshi-sports/): a local warehouse of Kalshi World Cup market history (dlt → DuckDB → dbt). It values every public trade at settlement and exports a dated **loss edition**, the JSON file the website renders. The file format is the [loss edition schema](kalshi-sports/docs/loss-edition-v1.md).
+- [polymarket-sports](polymarket-sports/): a local warehouse of Polymarket World Cup taker trades (dbt → DuckDB). It values every taker trade at settlement, applies Polymarket's measured taker fees, and exports a dated **loss edition** with `venue` `polymarket`. The export is written to the git-ignored `polymarket-sports/data/editions/`. The Polymarket section of the [loss edition schema](kalshi-sports/docs/loss-edition-v1.md#polymarket) describes the file.
 
 ## Contributing
 

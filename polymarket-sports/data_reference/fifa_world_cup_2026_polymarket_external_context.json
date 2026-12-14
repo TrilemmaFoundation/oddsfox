@@ -1,0 +1,20 @@
+{
+  "people": null,
+  "notes": [],
+  "fees_source": {
+    "url": "https://docs.polymarket.com/",
+    "title": "Polymarket developer documentation"
+  },
+  "limitations": [
+    "Each trade is valued as if held to settlement. Positions sold before settlement are not valued at their sale price.",
+    "Builder fees are not in the fee totals. Some fills are routed through a third-party builder, which adds a fee on top of the platform fee. builder_fee_share is the sampled share of all on-chain taker fees that these builder-routed fills carry, read from data_reference/polymarket_fee_sample.json.",
+    "Maker rebates are paid by the platform and are not attributable to a trader or a market, so they are not in the totals. Maker fees are zero.",
+    "Fee bounds: a trade's fee is bracketed by the candidate fee periods that may have been in force at its time for its market's cohort. The low fee is the least candidate fee in USD and the high fee the greatest, each computed for the trade's size and price. The two differ for trades in the April to May 2026 cutover span (the market may still have traded on the pre-V2 exchange, whose fee is zero or netted) and for trades in the 2026-07-10 02:30 to 03:30 UTC change window (the market may have moved from 0.03 to 0.05); elsewhere they are equal.",
+    "Cutover: each market moved from the pre-V2 exchange to V2 at its own time between about 2026-04-07 and 2026-05-28, so a trade in that span cannot be attributed to one exchange from its record. The pre-V2 exchange is not treated as in force after 2026-05-28T20:34:17Z.",
+    "Netted buys: on the pre-V2 exchange a BUY's fee is withheld from its shares. The Data API size is the net shares received, so cost and contracts use that size and the withheld shares appear only in the fee, valued at the fill price (the fee is (gross - net) x price).",
+    "Pre-V2 cohorts: neg-risk markets created before 2026-04-06T22:18:47Z, and non-neg-risk markets created before 2026-04-23, carry no fee on the pre-V2 exchange. SELL fills in the later cohorts pay 0.10 x size x min(p, 1-p).",
+    "One pre-V2 fill withheld about 6.4 more shares than the formula; it is unexplained and is kept in the fee totals at the formula value.",
+    "Taker wallets are not people. One person can use several wallets, and the wallet count covers taker trades only.",
+    "Aggregates only. No wallet address, trade ID or single-trade row is published."
+  ]
+}
