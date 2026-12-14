@@ -40,7 +40,11 @@ PRICE_TOLERANCE = Decimal("0.000001")  # cash / shares must equal the trade pric
 # On builder-routed fills the recorded chain fee is floored to 1e-5 USD, so residual = chain -
 # formula can be up to 1e-5 below zero, plus row-price rounding. Anything lower is a formula error.
 BUILDER_FLOOR = Decimal("0.00002")
-DECODED = L.EXCHANGES | {L.EXCHANGE_V1_NEG_RISK}  # emitters whose OrderFilled logs are read
+# Pre-V2 non-neg-risk CTF exchange. Same OrderFilled layout as the V1 neg-risk exchange: checked
+# against receipts and trade rows in tests and in data_reference/polymarket_fee_sample.json.
+EXCHANGE_V1 = "0x4bfb41d5b3570defd03c39a9a4d8de6bd8b8982e"
+V1_EXCHANGES = frozenset({EXCHANGE_V1, L.EXCHANGE_V1_NEG_RISK})
+DECODED = L.EXCHANGES | V1_EXCHANGES  # emitters whose OrderFilled logs are read
 ONE = Decimal(L.ONE)
 
 
@@ -48,21 +52,54 @@ class NoFeePeriod(ValueError):
     """No measured period covers this fee type or time. The check fails rather than guess a rate."""
 
 
+# Fee base per period: rate x size x base^exponent. p(1-p) is the V2 and neg-risk base; the pre-V2
+# non-neg-risk SELL fee is on min(p, 1-p).
+BASES = {"p(1-p)": lambda p: p * (1 - p), "min(p,1-p)": lambda p: min(p, 1 - p)}
+
+
 def platform_fee(size: Decimal, price: Decimal, schedule: dict | None) -> Decimal:
-    """Taker fee in USD: rate x size x (p(1-p))^exponent, from the market's feeSchedule."""
+    """Taker fee in USD for one fill, from one candidate schedule.
+
+    size is the Data API size. Without fee_in_shares it is the gross shares and the fee is
+    rate x size x base^exponent (base defaults to p(1-p)). With fee_in_shares the fee is withheld
+    from the shares of a BUY, so size is the net shares received: gross = size / (1 - rate x (1-p)),
+    and the fee is rate x gross x p(1-p), the USD value of the withheld shares.
+    """
     if not schedule:
         return Decimal(0)
     rate, exponent = Decimal(str(schedule["rate"])), Decimal(str(schedule["exponent"]))
-    base = price * (1 - price)
+    if schedule.get("fee_in_shares"):
+        if exponent != 1 or schedule.get("base", "p(1-p)") != "p(1-p)":
+            raise ValueError("fee_in_shares is defined for exponent 1 on base p(1-p) only")
+        gross = size / (1 - rate * (1 - price))
+        return rate * gross * price * (1 - price)
+    base = BASES[schedule.get("base", "p(1-p)")](price)
     return rate * size * (base**exponent if exponent else Decimal(1))  # 0 ** 0 is an error
+
+
+def fee_range(candidates: list[dict], size: Decimal, price: Decimal) -> tuple[Decimal, Decimal]:
+    """(low, high) fee in USD for one fill: the least and greatest candidate fee, computed per
+    candidate. Not the range of rates: candidates differ in base, exponent and fee_in_shares."""
+    fees = [platform_fee(size, price, c) for c in candidates]
+    return min(fees), max(fees)
 
 
 def _bound(p: dict, key: str) -> datetime:
     return datetime.fromisoformat(p[key])
 
 
+def _group(p: dict) -> tuple:
+    """Periods of one group form one timeline: same family, side and market-creation cohort."""
+    return (
+        p.get("neg_risk"),
+        p.get("side"),
+        p.get("market_created_from"),
+        p.get("market_created_before"),
+    )
+
+
 def load_periods(path: Path = PERIODS) -> dict:
-    """The periods file, checked: no period starts after it ends, and the periods of one fee type
+    """The periods file, checked: no period starts after it ends, and within each group the periods
     are in order and do not overlap."""
     periods = json.loads(path.read_text())
     for fee_type, entries in periods["fee_types"].items():
@@ -71,47 +108,93 @@ def load_periods(path: Path = PERIODS) -> dict:
                 raise ValueError(
                     f"{fee_type}: effective_at after effective_by ({p['effective_at']})"
                 )
-        for a, b in zip(entries, entries[1:], strict=False):
-            if _bound(b, "effective_at") < _bound(a, "effective_by"):
-                raise ValueError(
-                    f"{fee_type}: periods out of order or overlapping at {b['effective_at']}"
-                )
+            if p.get("effective_until") and _bound(p, "effective_until") <= _bound(
+                p, "effective_at"
+            ):
+                raise ValueError(f"{fee_type}: effective_until not after effective_at")
+        groups = defaultdict(list)
+        for p in entries:
+            groups[_group(p)].append(p)
+        for group in groups.values():
+            for a, b in zip(group, group[1:], strict=False):
+                if _bound(b, "effective_at") <= _bound(a, "effective_at"):
+                    raise ValueError(f"{fee_type}: two periods of one group start together")
+                if _bound(b, "effective_at") < _bound(a, "effective_by"):
+                    raise ValueError(
+                        f"{fee_type}: periods out of order or overlapping at {b['effective_at']}"
+                    )
     return periods
 
 
-def schedule_at(
-    fee_type: str, traded_at: datetime, periods: dict, version: str | None = None
-) -> tuple[dict, dict]:
-    """(low, high) fee schedules in force at traded_at, as {rate, exponent} Decimals.
+def _applies(p: dict, version, neg_risk, side, created_at, traded_at) -> bool:
+    """Whether period p can describe a fill at traded_at. A query field left None matches every
+    period. A period with effective_until is not in force at or after that instant."""
+    if version not in (None, p["exchange"]):
+        return False
+    if p.get("effective_until") and traded_at >= _bound(p, "effective_until"):
+        return False
+    if neg_risk is not None and p.get("neg_risk") not in (None, neg_risk):
+        return False
+    if side is not None and p.get("side") not in (None, side):
+        return False
+    if created_at is not None:
+        if p.get("market_created_from") and created_at < _bound(p, "market_created_from"):
+            return False
+        if p.get("market_created_before") and created_at >= _bound(p, "market_created_before"):
+            return False
+    return True
 
-    version ("V1" or "V2") keeps only the periods measured on that exchange: a V1 fill is checked
-    against the zero period, a V2 fill against the post-cutover periods. A period starts at some
-    instant between its effective_at and effective_by. If traded_at lies in such a window, the
-    period may or may not be in force, so low and high differ. Outside every window low == high.
+
+def schedule_at(
+    fee_type: str,
+    traded_at: datetime,
+    periods: dict,
+    version: str | None = None,
+    neg_risk: bool | None = None,
+    side: str | None = None,
+    created_at: datetime | None = None,
+) -> list[dict]:
+    """Candidate schedules that may be in force for a fill at traded_at, each as
+    {rate, exponent, base, fee_in_shares}. Use fee_range for the USD bounds of one fill.
+
+    A period is in force from some instant in [effective_at, effective_by), and certainly from
+    effective_by on (both bounds are inclusive at effective_at, exclusive at effective_by). A period
+    with effective_until is not in force at or after it. Each group of periods (neg_risk, side,
+    market cohort) is a timeline: the latest period certainly in force, and every later period whose
+    start may already have passed, are candidates. Earlier periods are superseded.
+    version ("V1" or "V2") keeps only the periods measured on that exchange. neg_risk (the market's
+    negRisk flag), side ("BUY" or "SELL") and created_at (the market's createdAt) keep only the
+    periods of that family, side and market cohort; a query field left None matches all of them.
     Raises NoFeePeriod if no period can be in force.
     """
     if fee_type not in periods["fee_types"]:
         raise NoFeePeriod(f"no measured periods for {fee_type}")
-    entries = sorted(
-        (p for p in periods["fee_types"][fee_type] if version in (None, p["exchange"])),
-        key=lambda p: _bound(p, "effective_at"),
-    )
-    certain = [p for p in entries if _bound(p, "effective_by") <= traded_at]
-    possible = [
-        p for p in entries if _bound(p, "effective_at") <= traded_at < _bound(p, "effective_by")
-    ]
-    active = certain[-1:] + possible
+    groups: dict[tuple, list[dict]] = defaultdict(list)
+    for p in periods["fee_types"][fee_type]:
+        if _applies(p, version, neg_risk, side, created_at, traded_at):
+            groups[_group(p)].append(p)
+    active = []
+    for entries in groups.values():
+        entries.sort(key=lambda p: _bound(p, "effective_at"))
+        certain = [p for p in entries if _bound(p, "effective_by") <= traded_at]
+        possible = [
+            p for p in entries if _bound(p, "effective_at") <= traded_at < _bound(p, "effective_by")
+        ]
+        active += certain[-1:] + possible
     if not active:
         raise NoFeePeriod(
             f"no {fee_type} period in force at {traded_at.isoformat()} ({version or 'any exchange'})"
         )
 
-    def schedule(p: dict) -> dict:
-        return {"rate": Decimal(str(p["rate"])), "exponent": Decimal(str(p["exponent"]))}
-
-    low = min(active, key=lambda p: Decimal(str(p["rate"])))
-    high = max(active, key=lambda p: Decimal(str(p["rate"])))
-    return schedule(low), schedule(high)
+    return [
+        {
+            "rate": Decimal(str(p["rate"])),
+            "exponent": Decimal(str(p["exponent"])),
+            "base": p.get("base", "p(1-p)"),
+            "fee_in_shares": bool(p.get("fee_in_shares", False)),
+        }
+        for p in active
+    ]
 
 
 def _taker_fills(receipt: dict, token_ids: set[str]) -> list[tuple[str, tuple]]:
@@ -122,8 +205,8 @@ def _taker_fills(receipt: dict, token_ids: set[str]) -> list[tuple[str, tuple]]:
     summary. Topic 2 is the user. The user gives maker_amount and receives taker_amount.
     V2: word 0 is the user's side (0 = BUY), word 1 the token, word 4 the fee. Word 5 is the
     builder code: nonzero on the fills routed through a builder in the sampled receipts, zero on
-    the others. V1: no side word; the user gives USDC (asset 0) on a BUY, so the token is word 1
-    on a BUY and word 0 on a SELL. V1 has no builder field.
+    the others. V1 (either V1 exchange): no side word; the user gives USDC (asset 0) on a BUY, so
+    the token is word 1 on a BUY and word 0 on a SELL. V1 has no builder field.
     """
     if receipt["status"] != "0x1":
         return []
@@ -135,11 +218,7 @@ def _taker_fills(receipt: dict, token_ids: set[str]) -> list[tuple[str, tuple]]:
         taker = L._addr(lg["topics"][3])
         if topic == L.TOPIC_ORDER_FILLED_V2 and emitter in L.EXCHANGES and taker in L.EXCHANGES:
             version = "V2"
-        elif (
-            topic == L.TOPIC_ORDER_FILLED_V1
-            and emitter == L.EXCHANGE_V1_NEG_RISK
-            and taker == L.EXCHANGE_V1_NEG_RISK
-        ):
+        elif topic == L.TOPIC_ORDER_FILLED_V1 and emitter in V1_EXCHANGES and taker == emitter:
             version = "V1"
         else:
             continue
@@ -354,8 +433,11 @@ def fee_check(sample: dict[str, dict], rows, markets: list[dict], *, periods: di
     """Formula fee against on-chain taker fees, per fee type, per fee type x month, and builder share.
 
     `rows` is read once and may be a generator. Each taker fill is matched to a trade row on
-    (tx, wallet, token, side, shares), and its cash / shares must equal the row's price. The formula
-    uses the periods measured on the fill's exchange version, at the row's time. Builder-routed
+    (tx, wallet, token, side, shares), and its cash / shares must equal the row's price. A V1 BUY on
+    an exchange is matched on price instead, since its row size is net of the fee.
+    Markets should carry "neg_risk" (Gamma negRisk) and "created_at" (Gamma createdAt); without them
+    the periods of those families are not told apart. The formula uses the periods measured on the
+    fill's exchange version, at the row's time. Builder-routed
     fills are kept apart: residual = chain fee - formula fee, which must be >= 0. All figures are
     over the sampled transactions, unweighted.
     """
@@ -382,23 +464,51 @@ def fee_check(sample: dict[str, dict], rows, markets: list[dict], *, periods: di
         ):
             fills_total += 1
             market = by_token[token]
-            chain = Decimal(fee_raw) / ONE
-            chain_total += chain
+            gross, fee_word = Decimal(shares) / ONE, Decimal(fee_raw) / ONE
             candidates = wanted.get((tx, wallet, token, side), [])
             row = next(
                 (r for r in candidates if round(Decimal(str(r["size"])) * ONE) == shares), None
             )
+            # Fee-bearing V1 BUY: the fee is withheld from the shares, so the Data API size is the
+            # gross shares less the deduction. Such a fill is matched on price.
+            netted = row is None and version == "V1" and side == "BUY"
+            if netted:
+                row = next(
+                    (
+                        r
+                        for r in candidates
+                        if Decimal(str(r["size"])) * ONE < shares
+                        and abs(Decimal(cash) / shares - Decimal(str(r["price"])))
+                        <= PRICE_TOLERANCE
+                    ),
+                    None,
+                )
             if row is None:
                 unmatched_total += 1
                 by_type[market["fee_type"]]["unmatched"] += 1
+                chain_total += fee_word
                 continue
             candidates.remove(row)
             traded = datetime.fromtimestamp(row["timestamp"], UTC)
             size, price = Decimal(str(row["size"])), Decimal(str(row["price"]))
             if shares == 0 or abs(Decimal(cash) / shares - price) > PRICE_TOLERANCE:
                 price_mismatch += 1
-            low, high = schedule_at(market["fee_type"], traded, periods, version)
-            formula, formula_high = platform_fee(size, price, low), platform_fee(size, price, high)
+            # Cash-equivalent fee: the withheld shares at the fill price, else the fee word.
+            chain = (gross - size) * price if netted else fee_word
+            chain_total += chain
+            created = market.get("created_at")
+            candidates = schedule_at(
+                market["fee_type"],
+                traded,
+                periods,
+                version,
+                neg_risk=market.get("neg_risk"),
+                side=side,
+                created_at=datetime.fromisoformat(created) if created else None,
+            )
+            # The Data API size: net for a netted BUY, which its fee_in_shares candidate expects.
+            formula, formula_high = fee_range(candidates, size, price)
+            in_window = len(candidates) > 1
             month = traded.strftime("%Y-%m")
             records.append(
                 {
@@ -407,6 +517,7 @@ def fee_check(sample: dict[str, dict], rows, markets: list[dict], *, periods: di
                     "month": month,
                     "version": version,
                     "routed": routed,
+                    "netted": netted,
                     "traded_at": traded.isoformat(),
                     "size": size,
                     "price": price,
@@ -425,8 +536,8 @@ def fee_check(sample: dict[str, dict], rows, markets: list[dict], *, periods: di
                 s["formula"] += formula
                 s["formula_high"] += formula_high
                 s["chain"] += chain
-                s["window_fills"] += low != high
-            if low != high:
+                s["window_fills"] += in_window
+            if in_window:
                 window["fills"] += 1
                 window["formula"] += formula
                 window["formula_high"] += formula_high

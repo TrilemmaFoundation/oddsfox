@@ -625,6 +625,7 @@ def test_senegal_iraq_local_totals_match_the_spike(monkeypatch):
         "taker_cost": Decimal(0),
         "taker_pnl": Decimal(0),
         "platform_fee": Decimal(0),
+        "platform_fee_high": Decimal(0),
     }
     for m in markets:
         out = T.summarize(T.load_trades(m["condition_id"]), m, periods=load_periods())
@@ -636,6 +637,9 @@ def test_senegal_iraq_local_totals_match_the_spike(monkeypatch):
     assert total["taker_cost"].quantize(CENT) == Decimal("3004680.90")
     assert total["taker_pnl"].quantize(CENT) == Decimal("167947.06")
     assert total["platform_fee"].quantize(CENT) == Decimal("15699.48")  # all in the 0.03 period
+    # The markets were created on 2026-04-06 and trade from then, so about ten early trades fall in the
+    # V1 to V2 cutover span, where a V1 netted or min-base candidate may apply: the high bound is above.
+    assert total["platform_fee_high"].quantize(CENT) == Decimal("15701.10")
 
 
 # Review round: gate, duplicates, fail fast, page cap, integrity, CLI memory
@@ -736,9 +740,39 @@ def test_backfill_raises_the_real_error_not_a_queued_conditions_not_started(monk
 
 def test_fee_sample_fails_up_front_for_a_fee_type_with_no_measured_periods(api, cli_scope, capsys):
     market = gmarket("mkt-a", COND, volume="10")
-    market["feeType"] = "politics_fees"
+    market["feeType"] = "mystery_fees"  # not in the periods file
     cli_scope([gevent("inc-a", [market])], [("inc-a", "included")])
     assert cli.main(["fee-sample", "--n", "5"]) == 1
     err = capsys.readouterr().err
-    assert "no measured periods" in err and "politics_fees" in err
+    assert "no measured periods" in err and "mystery_fees" in err
     assert api.requests == []  # nothing fetched or sampled
+
+
+# No volume key (no reference) versus an explicit zero volume
+
+
+def test_absent_volume_key_is_no_reference_and_explicit_zero_stays_zero():
+    absent = gmarket("absent")
+    del absent["volume"]
+    events = [gevent("inc", [absent, gmarket("zero", cond=OTHER, volume="0")])]
+    scope = [{"event_slug": "inc", "status": "included"}]
+    volumes = {m["market_slug"]: m["volume"] for m in T.in_scope_markets(events, scope)}
+    assert volumes == {"absent": None, "zero": "0"}
+
+
+def test_market_without_volume_is_finalised_unchecked(api, trades_dir):
+    api.serve(COND, [raw_trade(COND, i) for i in range(3)], per_page=2)
+    [res] = T.backfill([{"condition_id": COND, "volume": None}], workers=1)
+    assert res["passes"] is True and res["volume"] is None and res["ratio"] is None
+    assert (trades_dir / f"{COND}.ndjson.gz").exists()
+    assert not (trades_dir / f"{COND}.failed.ndjson.gz").exists()
+
+
+def test_backfill_command_reports_no_reference_not_fail(api, cli_scope, capsys):
+    absent = gmarket("mkt-a", COND)
+    del absent["volume"]
+    cli_scope([gevent("inc-a", [absent])], [("inc-a", "included")])
+    api.serve(COND, [raw_trade(COND, 0, size=15)], per_page=500)
+    assert cli.main(["backfill"]) == 0
+    out = capsys.readouterr().out
+    assert "no reference" in out and "FAIL" not in out

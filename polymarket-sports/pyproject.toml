@@ -1,9 +1,13 @@
 [project]
 name = "polymarket-sports"
 version = "0.1.0"
-description = "Local Polymarket per-wallet P&L spike for sports markets"
+description = "Local Polymarket World Cup taker-trade warehouse and loss edition"
 requires-python = ">=3.13,<3.14"
-dependencies = []
+dependencies = [
+    "dbt-core==1.12.8",
+    "dbt-duckdb==1.11.1",
+    "duckdb==2.0.1",
+]
 
 [project.scripts]
 polymarket-sports = "polymarket_sports.cli:main"

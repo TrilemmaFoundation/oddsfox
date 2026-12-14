@@ -1,0 +1,64 @@
+version: 2
+models:
+  - name: markets
+    columns:
+      - name: condition_id
+        data_tests: [not_null, unique]
+      - name: download_status
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['matched', 'volume_mismatch', 'no_reported_volume', 'none']
+  - name: market_tokens
+    columns:
+      - name: token_id
+        data_tests: [not_null, unique]
+  - name: fixtures
+    columns:
+      - name: fixture_id
+        data_tests: [not_null, unique]
+      - name: match_number
+        data_tests: [not_null, unique]
+  - name: fee_periods
+    columns:
+      - name: period_id
+        data_tests: [not_null, unique]
+      - name: fee_type
+        data_tests: [not_null]
+      - name: rate
+        data_tests: [not_null]
+      - name: exponent
+        data_tests: [not_null]
+      - name: effective_at
+        data_tests: [not_null]
+      - name: effective_by
+        data_tests: [not_null]
+  - name: trades
+    columns:
+      - name: trade_id
+        data_tests: [not_null, unique]
+      - name: traded_at
+        data_tests: [not_null]
+      - name: contracts
+        data_tests: [not_null]
+      - name: side
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['BUY', 'SELL']
+  - name: trade_pnl
+    columns:
+      - name: trade_id
+        data_tests: [not_null, unique]
+      - name: taker_pnl
+        data_tests: [not_null]
+      - name: taker_fee_low
+        data_tests: [not_null]
+      - name: taker_fee_high
+        data_tests: [not_null]
+      - name: maker_fee_low
+        data_tests: [not_null]
+      - name: maker_fee_high
+        data_tests: [not_null]

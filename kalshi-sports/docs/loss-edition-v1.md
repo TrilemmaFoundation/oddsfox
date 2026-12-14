@@ -107,3 +107,39 @@ The export refuses to write when:
 - `coverage_ratio` is below 0.999
 - any segment row has fewer than 10 trades
 - the external-context file is missing, or a note is not a `{text, source_title, source_url}` object
+
+## Polymarket
+
+`polymarket-sports export` writes `data/editions/<competition id>/<edition id>.json` and `.sha256` in the git-ignored `polymarket-sports/data/` directory. It is not written to the website repository. The competition id is `fifa_world_cup_2026_polymarket` and `venue` is `"polymarket"`. The file uses the schema above, with these differences. The JSON is replaced last, so a crash between the two writes leaves a digest the loader refuses, not a mismatched pair that passes.
+
+- **Accounting.** Taker trades only, from the Data API `taker_only` feed. A BUY at price `p` costs `contracts × p` and pays `contracts × value` of its token. A SELL at `p` is a taker buy of the other token at `1 − p`, so its bucket and its cost use `1 − p`. Each trade is held to settlement, so `maker_pnl = −taker_pnl` before fees. A position sold before settlement is not valued at its sale price.
+- **Prices.** A feed price of exactly 0 or 1 is not valued: its fee and settlement are not defined in this model. The build fails (`price_and_quantity_bounds`) and names the trade. No such price occurs in the full feed.
+- **Fees.** The fee periods, measured on Polygon receipts, are in `data_reference/polymarket_fee_periods.json` (the `schema` key states the rule). A fill's candidate periods are those that may be in force at its time for its market's fee type, negRisk flag, side and createdAt cohort: in each group the latest period certainly in force and every later period whose start may have passed. A period ends at its `effective_until`, and a candidate's fee is `rate × size × base^exponent` in USD (`base` is `p(1 − p)`, or `min(p, 1 − p)` for pre-V2 SELL fills). The edition's `taker_fees_low` and `taker_fees_high` are the least and greatest candidate fee of each trade, each computed on its own. Two causes give a range: the V1 to V2 cutover (each market moved between about 2026-04-07 and 2026-05-28, so a trade in that span may have been on either exchange), and the 0.03 to 0.05 change of 2026-07-10 between 02:30:41 and 03:29:41 UTC, per market. Elsewhere the two are equal. The after-fee figures follow the Kalshi convention: `taker_pnl_after_fees_low = taker_pnl − taker_fees_high` and `taker_pnl_after_fees_high = taker_pnl − taker_fees_low`. Builder fees and maker rebates are not in the totals.
+- **Netted buys.** On the pre-V2 exchange a BUY's fee is withheld from its shares: the Data API size is the net shares received, and the withheld shares are the fee, worth `(gross − net) × price`. Cost and contracts stay on the net size, so the withheld shares appear only in `taker_fees_*`.
+- **`fees`** is `{ "model": "polymarket", "schedules": [{ "fee_type", "rate", "exponent", "markets" }], "builder_fee_share": { "estimate", "sample_trades" }, "source_url", "source_title" }`. `schedules` has one row per distinct `(fee_type, rate, exponent)` among the periods that were a candidate for a valued trade. `markets` counts the distinct markets with at least one valued trade for which such a period was a candidate, so a market whose trades use two periods is counted once per row. The periods and their cohorts, sides and windows are described in `limitations`. `builder_fee_share` is read from `data_reference/polymarket_fee_sample.json`: its `builder_fee_share` (the share of all sampled on-chain taker fees carried by builder-routed fills) and `sample_transactions`.
+- **`traders`** replaces `people`, which is `null`: `{ "taker_wallets", "losing_taker_wallets", "losing_share", "basis" }`. A wallet loses when its taker P&L after the low fee is negative (`taker_pnl − taker_fees_low`, as in `size_stats`). `losing_share = losing_taker_wallets / taker_wallets`. Wallets are not people.
+- **Segments** are the same dimensions, with these key rules:
+  - `series` is `sportsMarketType` for fixture markets (for example `moneyline` or `totals`, labelled capitalised). For futures it is the Gamma event slug, labelled with the event title.
+  - `series` buckets under 10 trades fold into an `other` row, labelled `Other`. If that `other` row is itself under 10 trades, it is dropped and `limitations` says that series with fewer than 10 trades are left out, without printing a count.
+  - `match` and `team` buckets under 10 trades are dropped, not folded: a folded `other` would mix unrelated matches or teams.
+  - `match` is the fixture's match number, and `team` is set for moneyline markets only. Kalshi sets a team on each team option; here the Gamma moneyline slug names the team, while draws, totals, props and futures have no team. A team therefore appears only in moneyline segments.
+- **Exclusions** are disclosed in `limitations`, each with its reason, its counts, and its contract count. A reason is one predicate per trade or market, so every silver trade is either valued or excluded for exactly one reason:
+  - markets whose settlement is not final (UMA status not resolved);
+  - markets whose fee type has no measured fee period;
+  - trades whose outcome token is not one of their market's tokens (`no_token_match`);
+  - trades with no candidate fee period: placed before the first measured period of their fee type and cohort (for example a netted BUY before its cohort's first period).
+  A count under 10 trades is printed as "fewer than 10 trades".
+- **Reference.** Each market's trade feed is compared with Gamma's reported volume. A feed within 0.01% of it is `matched`. A feed further away is a `volume_mismatch`, and its trades are valued from the feed and disclosed in `limitations` with the count of such markets and their summed absolute and net gap in contracts. A market with no `volume` key in Gamma has `no_reported_volume`: its trades are valued and included in the totals, and `limitations` gives its market count, trade count and contracts. A market with neither a trade file nor a volume is counted as `no_reported_volume`, not dropped. `limitations` also gives the valued trades and contracts of all such markets and of the markets whose feed did not match, with their share of the totals, and the counts of the neg-risk cohort that rests on the formula.
+- **Coverage.** `coverage_ratio` is the valued contracts of markets that have a reported volume, divided by the reported volume of all markets with one. It is not `contracts / reported_contracts`: the numerator leaves out the valued contracts of markets with no reported volume, and the denominator is the reported volume alone.
+- **Export guards.** The export refuses an edition when any of these holds:
+  - the last `dbt build` has a failing or missing test, or no run results;
+  - the build marker is missing or stale (the warehouse changed after its last complete build);
+  - a scope row has status `gap`;
+  - a market has a reported volume above zero but no trade file;
+  - `coverage_ratio` is below 0.999;
+  - the absolute feed-minus-reported gap over `volume_mismatch` markets is above 0.001 of reported volume;
+  - a segment row or a daily row has fewer than 10 trades;
+  - a note in `limitations` prints a trade count under 10;
+  - the edition text holds a wallet address or transaction hash (`0x` followed by 40 or 64 hex digits);
+  - the external-context file is missing or malformed.
+- The external-context file, `data_reference/fifa_world_cup_2026_polymarket_external_context.json`, holds `people: null`, `notes`, `fees_source`, `builder_fee_share` and `limitations`.

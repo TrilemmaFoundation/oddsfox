@@ -1,0 +1,15 @@
+name: polymarket_sports
+version: '1.0.0'
+config-version: 2
+profile: polymarket_sports
+model-paths: [models]
+macro-paths: [macros]
+test-paths: [tests]
+models:
+  polymarket_sports:
+    silver:
+      +schema: silver
+      +materialized: table
+    gold:
+      +schema: gold
+      +materialized: table

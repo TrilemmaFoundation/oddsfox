@@ -1,0 +1,12 @@
+version: 2
+sources:
+  - name: raw
+    tables:
+      - name: scope
+      - name: gamma_events
+      - name: gamma_markets
+      - name: gamma_tokens
+      - name: fixtures
+      - name: fee_periods
+      - name: trade_files
+      - name: trades

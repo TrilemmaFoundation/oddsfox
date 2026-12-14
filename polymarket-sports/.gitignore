@@ -3,3 +3,6 @@ __pycache__/
 .ruff_cache/
 .pytest_cache/
 /data/
+/dbt/target/
+/dbt/logs/
+/dbt/.user.yml

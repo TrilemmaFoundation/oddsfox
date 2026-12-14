@@ -1,41 +1,122 @@
 {
+  "schema": "Each fee type lists its periods. A period gives rate and exponent for the taker fee in USD of one fill, rate x size x base^exponent, where size is the Data API size (gross shares, except as fee_in_shares says) and price is the fill price. base is p(1-p) unless base says min(p,1-p). A period starts at some instant in [effective_at, effective_by): at effective_at it may or may not be in force, and from effective_by on it is certainly in force (fees.schedule_at). A period with effective_until is not in force at or after that instant (V1 exchanges: every market had switched to V2 by the latest bracket end, 2026-05-28T20:34:17Z). Periods of one group (neg_risk, side, market_created_from, market_created_before) are in order, start at distinct instants, and do not overlap. Each group is a timeline: a fill's candidates are the latest period certainly in force in each group and every later period that may have started. The trade's fee bounds are the least and greatest candidate fee, each computed on its own (fees.fee_range), so candidates of different base or exponent are compared in USD, not by rate. exchange: V1 = pre-V2 exchanges (neg-risk 0xc5d5... and non-neg-risk 0x4bfb...), V2 = post-cutover exchanges. neg_risk: the market's Gamma negRisk flag, true or false, or null for both. side: BUY, SELL, or null for both. market_created_from and market_created_before: the market's Gamma createdAt cohort (at or after / before). fee_in_shares: true when the fee of a BUY is withheld from the outcome shares: the Data API size is then the net shares received, the gross shares are size / (1 - rate x (1-p)) for exponent 1 with base p(1-p), the fee in USD is rate x gross x p(1-p) (= (gross - size) x price), and cost and contracts stay on the net size. Otherwise the fee is the fee word of the OrderFilled log in USD, on the size as recorded.",
   "source": "Taker OrderFilled fees on Polygon receipts, checked against Gamma feeSchedule (which holds only the current rate). Evidence per period.",
-  "measured_on": "2026-12-13",
+  "measured_on": "2026-12-14",
   "fee_types": {
     "sports_fees_v2": [
       {
         "effective_at": "2025-07-02T22:46:41Z",
         "effective_by": "2025-07-02T22:46:41Z",
+        "effective_until": "2026-05-28T20:34:17Z",
         "rate": 0,
         "exponent": 1,
         "exchange": "V1",
-        "evidence": "Pre-V2 neg-risk exchange 0xc5d563... (topic 0xd0a08e8c). All 939 winner-market taker fills from 2025-07-02 to 2026-04-28 carry fee word 0. Start is the earliest pilot trade; no earlier pilot trades were seen."
+        "neg_risk": true,
+        "evidence": "Pre-V2 neg-risk exchange 0xc5d5... (topic 0xd0a08e8c). Neg-risk markets created before 2026-04-06T22:18:47Z carry no fee: 5,872 BUY and 4,474 SELL cached fills in this cohort all have fee word 0 (latest created 2025-12-05). Start is the earliest in-scope trade of this fee type.",
+        "market_created_before": "2026-04-06T22:18:47Z"
       },
       {
-        "effective_at": "2026-04-28T10:53:28Z",
-        "effective_by": "2026-04-28T12:30:06Z",
+        "effective_at": "2025-11-07T21:32:33Z",
+        "effective_by": "2025-11-07T21:32:33Z",
+        "effective_until": "2026-05-28T20:34:17Z",
+        "rate": 0,
+        "exponent": 1,
+        "exchange": "V1",
+        "neg_risk": false,
+        "market_created_before": "2026-04-23T00:00:00Z",
+        "evidence": "Pre-V2 non-neg-risk exchange 0x4bfb... on the four in-scope non-neg markets created before 2026-04-23 (created 2025-11-07 to 2026-03-24): all 9,646-tx census fills in these markets carry no fee (buys gross, sells zero fee word). Start is the earliest such fill."
+      },
+      {
+        "effective_at": "2026-04-06T22:18:47Z",
+        "effective_by": "2026-04-06T22:18:47Z",
+        "effective_until": "2026-05-28T20:34:17Z",
+        "rate": 0.06,
+        "exponent": 1,
+        "base": "p(1-p)",
+        "exchange": "V1",
+        "neg_risk": true,
+        "side": "BUY",
+        "fee_in_shares": true,
+        "market_created_from": "2026-04-06T22:18:47Z",
+        "evidence": "Pre-V2 neg-risk exchange, BUY fills in markets created from 2026-04-06T22:18:47Z. The Data API size is net of the same 0.06 x gross x p(1-p) deduction as the non-neg-risk cohort (to be confirmed by the full-set gate, see polymarket_fee_sample.json). 4,600 pre-cutover rows in 2,369 transactions in this cohort. First cached fee-bearing BUY 2026-04-07T06:13:53Z."
+      },
+      {
+        "effective_at": "2026-04-06T22:18:47Z",
+        "effective_by": "2026-04-06T22:18:47Z",
+        "effective_until": "2026-05-28T20:34:17Z",
+        "rate": 0.1,
+        "exponent": 1,
+        "base": "min(p,1-p)",
+        "exchange": "V1",
+        "neg_risk": true,
+        "side": "SELL",
+        "fee_in_shares": false,
+        "market_created_from": "2026-04-06T22:18:47Z",
+        "evidence": "Pre-V2 neg-risk exchange, SELL fills in markets created from 2026-04-06T22:18:47Z: fee word = 0.10 x size x min(p,1-p), the same rule as the non-neg-risk cohort (every SELL in the cohort carries a fee). First cached fee-bearing SELL 2026-04-12T02:22:09Z."
+      },
+      {
+        "effective_at": "2026-04-23T00:00:00Z",
+        "effective_by": "2026-04-23T17:08:00Z",
+        "effective_until": "2026-05-28T20:34:17Z",
+        "rate": 0.06,
+        "exponent": 1,
+        "base": "p(1-p)",
+        "exchange": "V1",
+        "neg_risk": false,
+        "side": "BUY",
+        "fee_in_shares": true,
+        "market_created_from": "2026-04-23T00:00:00Z",
+        "evidence": "Pre-V2 non-neg-risk exchange, BUY fills in the 46 in-scope markets created 2026-04-23 to 2026-04-24. Data API size = gross x (1 - 0.06 (1-p)) on every netted fill (307 of 307 BUY fills; 306 within 2e-5 shares, one row off by 6.38 shares, unexplained). The fee word is nonzero on exactly these fills and equals 0.10 x gross x min(1,(1-p)/p) to 1e-6; the deduction, not the word, is the fee. First netted fill 2026-04-23T17:08:00Z."
+      },
+      {
+        "effective_at": "2026-04-23T00:00:00Z",
+        "effective_by": "2026-04-24T16:35:32Z",
+        "effective_until": "2026-05-28T20:34:17Z",
+        "rate": 0.1,
+        "exponent": 1,
+        "base": "min(p,1-p)",
+        "exchange": "V1",
+        "neg_risk": false,
+        "side": "SELL",
+        "fee_in_shares": false,
+        "market_created_from": "2026-04-23T00:00:00Z",
+        "evidence": "Pre-V2 non-neg-risk exchange, SELL fills in the same 46 cohort markets: fee word = 0.10 x size x min(p,1-p) to 1e-6 on all 160 fee-bearing SELL fills; no SELL in these markets carries zero fee. First fee-bearing SELL 2026-04-24T16:35:32Z."
+      },
+      {
+        "effective_at": "2026-04-12T22:17:39Z",
+        "effective_by": "2026-05-28T20:34:17Z",
         "rate": 0.03,
         "exponent": 1,
         "exchange": "V2",
-        "evidence": "V2 exchange cutover. Winner market: last V1 fill 2026-04-28T10:53:28Z, first V2 fill 2026-04-28T12:30:06Z; all 201 trades in the 2026-04-27T17:13:58Z to 2026-04-28T12:50:38Z window fetched, so no fill lies between them. From then to 2026-07-10 the implied rate is 0.03 on every no-builder V2 fill (ratio 1.000003, exponent 1)."
+        "evidence": "V2 exchange, 0.03 from each market's own switch. Earliest V2 fill observed 2026-04-12T22:17:39Z; latest V2 fill bracket end 2026-05-28T20:34:17Z. Switches are per market (118 markets switched between 2026-04-07 and 2026-04-27 by binary search, 139 in the 2026-04-27T17:13Z to 2026-04-28T12:50Z window, and the rest later); two markets interleave V1 and V2 fills from 2026-04-27T22:33Z. Every V2 fill in the sample from 0.03 (implied 0.03 within 0.1%) until the July change."
       },
       {
-        "effective_at": "2026-07-10T02:56:59Z",
-        "effective_by": "2026-07-10T03:11:44Z",
+        "effective_at": "2026-07-10T02:30:41Z",
+        "effective_by": "2026-07-10T03:29:41Z",
         "rate": 0.05,
         "exponent": 1,
         "exchange": "V2",
-        "evidence": "Change from 0.03 to 0.05. Widest bracket across measured pilot markets: Haaland market last 0.03 fill 2026-07-10T02:56:59Z, first 0.05 fill 2026-07-10T03:11:44Z; this window is used as the bounds. The winner market alone brackets it to 2026-07-10T03:08:46Z to 03:09:34Z. All trades in the 2026-07-09T23:14:59Z to 05:37:10Z window fetched for both markets. A change at a different instant in another market is not excluded; per-market measurement across the full set is not done."
+        "evidence": "0.03 to 0.05 change, per market. Each market's switch lies between its last 0.03 fill and its first 0.05 fill: 295 markets with fetched fills in 2026-07-10T02:30Z to 03:30Z; 129 bracketed on both sides (widths 5 s to 3,270 s), 166 one-sided; no market shows an inversion or a fill off both rates. Across markets the switch falls between 2026-07-10T02:30:41Z and 2026-07-10T03:29:41Z; the earliest first 0.05 fill is 03:09:04Z and the latest last 0.03 fill is 03:09:17Z, so no single global instant is supported."
       }
     ],
     "sports_fees_v3": [
       {
-        "effective_at": "2026-07-11T10:09:58Z",
-        "effective_by": "2026-07-11T10:09:58Z",
+        "effective_at": "2026-07-10T14:34:31Z",
+        "effective_by": "2026-07-10T14:34:31Z",
         "rate": 0.05,
         "exponent": 1,
         "exchange": "V2",
-        "evidence": "First pilot v3 trade (fra-esp markets, 2026-07-11T10:09:58Z). Implied rate 0.05 on all sampled v3 fills (ratio 1.000001 on 535 fills in the 6,000-tx sample); no change seen up to 2026-07-14."
+        "evidence": "First v3 trade in scope (all 1,497 v3 markets with trades, finals plus failed) at 2026-07-10T14:34:31Z; all 54 v3 trades before 2026-07-11T10:10Z carry 0.05 (implied 0.05 within 0.1%). Evidence to 2026-07-20 in the sample: see polymarket_fee_sample.json."
+      }
+    ],
+    "politics_fees": [
+      {
+        "effective_at": "2026-04-29T16:45:44Z",
+        "effective_by": "2026-04-29T16:45:44Z",
+        "rate": 0.04,
+        "exponent": 1,
+        "exchange": "V2",
+        "evidence": "First politics trade in scope 2026-04-29T16:45:44Z (V2; no politics trades on V1). 1,200-tx stratified sample over 47 markets, April to July: implied rate 0.04 (within 0.1%) on every non-builder fill with fee of at least $0.01 (272 fills), exponent 1.0000, no change point by day."
       }
     ]
   }
