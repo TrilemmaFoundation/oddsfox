@@ -18,7 +18,7 @@ from decimal import Decimal
 from pathlib import Path
 
 from polymarket_sports import ledger as L
-from polymarket_sports.http import _request
+from polymarket_sports.http import _request, rpc_batch
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "spike"
@@ -26,9 +26,7 @@ BALANCE = DATA / "balance"
 EVENT_SLUG = "fifwc-sen-irq-2026-06-26"
 GAMMA = "https://gamma-api.polymarket.com"
 DATA_API = "https://data-api.polymarket.com/v2"
-RPC = "https://polygon.drpc.org"
 RPC_BATCH = 10  # drpc free plan rejects JSON-RPC batches above 10 requests
-RPC_ATTEMPTS = 3  # rounds for calls that return no result; transport errors retry in _request
 RPC_WORKERS = 2  # drpc free tier returns 429 at 4 concurrent batches
 ACTIVITY_WORKERS = 4
 NON_TRADE_TYPES = "SPLIT,MERGE,REDEEM,CONVERSION"
@@ -90,30 +88,6 @@ def load_markets() -> tuple[list[str], dict[int, int]]:
             assert payout in (0, ONE), "outcomePrices must be final (0 or 1)"
             payouts[int(tok)] = payout
     return conds, payouts
-
-
-def rpc_batch(calls: list[tuple[str, list]]) -> list:
-    """JSON-RPC batch. Returns results in call order.
-
-    Raises if a call still has no result after retries. A transport outage is never returned as
-    a missing value, so it cannot pass for a balance mismatch.
-    """
-    results: list = [None] * len(calls)
-    pending = list(range(len(calls)))
-    for attempt in range(RPC_ATTEMPTS):
-        body = [
-            {"jsonrpc": "2.0", "id": i, "method": calls[i][0], "params": calls[i][1]}
-            for i in pending
-        ]
-        resp = _request(RPC, body)
-        by_id = {r["id"]: r.get("result") for r in resp if isinstance(r, dict) and "id" in r}
-        for i in pending:
-            results[i] = by_id.get(i)
-        pending = [i for i in pending if results[i] is None]
-        if not pending:
-            return results
-        time.sleep(2**attempt)
-    raise RuntimeError(f"{len(pending)} RPC calls had no result: {calls[pending[0]][0]}")
 
 
 def fetch_receipts(txs: set[str]) -> tuple[int, float]:

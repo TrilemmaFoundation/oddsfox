@@ -34,7 +34,7 @@ SCOPE_COLUMNS = [
 
 
 def fetch_events(tag_id: int) -> list[dict]:
-    """Every event under the tag, open and closed, de-duplicated by id. The raw list is cached.
+    """Every event under the tag, open and closed, de-duplicated by id. The caller caches it.
 
     A pass stops at a short page or at a page with no ids it has not seen, so an API that ignores
     offset ends the pass. A pass still finding new ids after MAX_PAGES is an error.
@@ -56,10 +56,7 @@ def fetch_events(tag_id: int) -> list[dict]:
             raise RuntimeError(
                 f"Gamma events (closed={closed}) still returned new ids after {MAX_PAGES} pages"
             )
-    events = list(by_id.values())
-    CACHE.parent.mkdir(parents=True, exist_ok=True)
-    CACHE.write_text(json.dumps(events))
-    return events
+    return list(by_id.values())
 
 
 # Gamma's startTime is an hour early for two Mexico City matches (FIFA matches 79 and 92). A pair of
