@@ -1,0 +1,1157 @@
+event_slug,series_slug,status,scope,reason,match_number,markets,unresolved_markets,non_binary_settlements,volume_contracts
+2026-fifa-world-cup-player-to-make-portugal-squad,,included,tournament,Squad selection (Kalshi KXWCSQUAD),,35,0,0,423816.93
+2026-fifa-world-cup-player-to-make-usa-squad,,included,tournament,Squad selection (Kalshi KXWCSQUAD),,35,0,0,13453.43
+2026-fifa-world-cup-which-countries-qualify,,excluded,outside_scope,Competition qualifiers,,33,0,0,2006651.66
+2026-fifa-world-cup-winless-team,,included,tournament,Tournament statistic or award,,1,0,0,68641.26
+country-to-be-removed-as-host-of-2030-world-cup-20260807013851002,,excluded,outside_scope,Hosting or location of a future edition (2030),,6,6,0,995.66
+fifa-world-cup-2026-qualification-longshots-parlay,,excluded,outside_scope,Competition qualifiers,,1,0,0,3403.88
+fifa-world-cup-uefa-group-e-winner,,excluded,outside_scope,Competition qualifiers,,5,0,0,37423.38
+fifa-world-cup-uefa-group-h-winner,,excluded,outside_scope,Competition qualifiers,,6,0,0,77796.83
+fifwc-alg-aut-2026-06-27,soccer-fifwc,included,fixture,Official FIFA fixture,69,3,0,0,21974743.7
+fifwc-alg-aut-2026-06-27-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,69,17,0,0,2717976.87
+fifwc-alg-aut-2026-06-27-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,69,3,0,0,109837.22
+fifwc-alg-aut-2026-06-27-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,69,3,0,0,458268.07
+fifwc-alg-aut-2026-06-27-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,69,42,0,0,8122861.21
+fifwc-alg-aut-2026-06-27-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,69,166,0,0,33684.58
+fifwc-alg-aut-2026-06-27-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,69,3,0,0,20118.7
+fifwc-arg-alg-2026-06-16,soccer-fifwc,included,fixture,Official FIFA fixture,19,3,0,0,24508769.3
+fifwc-arg-alg-2026-06-16-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,19,17,0,0,3665594.84
+fifwc-arg-alg-2026-06-16-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,19,3,0,0,88519.24
+fifwc-arg-alg-2026-06-16-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,19,3,0,0,622210.4
+fifwc-arg-alg-2026-06-16-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,19,33,0,0,14363044.33
+fifwc-arg-alg-2026-06-16-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,19,305,0,0,163184.87
+fifwc-arg-alg-2026-06-16-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,19,3,0,0,25178.7
+fifwc-arg-alg-2026-06-16-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,19,22,0,0,296750.14
+fifwc-arg-aut-2026-06-22,soccer-fifwc,included,fixture,Official FIFA fixture,43,3,0,0,32121251.19
+fifwc-arg-aut-2026-06-22-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,43,17,0,0,3909580.82
+fifwc-arg-aut-2026-06-22-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,43,3,0,0,138750.94
+fifwc-arg-aut-2026-06-22-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,43,3,0,0,988113.35
+fifwc-arg-aut-2026-06-22-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,43,42,0,0,22829098.36
+fifwc-arg-aut-2026-06-22-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,43,232,0,0,272572.35
+fifwc-arg-aut-2026-06-22-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,43,3,0,0,85285.88
+fifwc-arg-aut-2026-06-22-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,43,21,0,0,154295.19
+fifwc-arg-che-2026-07-11,soccer-fifwc,included,fixture,Official FIFA fixture,100,3,0,0,34691548.16
+fifwc-arg-che-2026-07-11-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,100,17,0,0,16901793.56
+fifwc-arg-che-2026-07-11-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,100,3,0,0,386149.02
+fifwc-arg-che-2026-07-11-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,100,3,0,0,885471.71
+fifwc-arg-che-2026-07-11-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,100,45,0,0,38534330.43
+fifwc-arg-che-2026-07-11-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,100,246,0,0,2258953.27
+fifwc-arg-che-2026-07-11-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,100,3,0,0,126370.26
+fifwc-arg-che-2026-07-11-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,100,22,0,0,1760378.87
+fifwc-arg-cvi-2026-07-03,soccer-fifwc,included,fixture,Official FIFA fixture,86,3,0,0,49039946.94
+fifwc-arg-cvi-2026-07-03-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,86,17,0,0,15208959.25
+fifwc-arg-cvi-2026-07-03-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,86,3,0,0,452463.91
+fifwc-arg-cvi-2026-07-03-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,86,3,0,0,2388553.34
+fifwc-arg-cvi-2026-07-03-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,86,45,0,0,41737333.55
+fifwc-arg-cvi-2026-07-03-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,86,104,0,0,1991512.14
+fifwc-arg-cvi-2026-07-03-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,86,3,0,0,213471.44
+fifwc-arg-cvi-2026-07-03-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,86,21,0,0,1090747.9
+fifwc-arg-egy-2026-07-07,soccer-fifwc,included,fixture,Official FIFA fixture,95,3,0,0,41016741.55
+fifwc-arg-egy-2026-07-07-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,95,17,0,0,19571172.9
+fifwc-arg-egy-2026-07-07-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,95,3,0,0,451891.46
+fifwc-arg-egy-2026-07-07-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,95,3,0,0,2685367.05
+fifwc-arg-egy-2026-07-07-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,95,45,0,0,57040278.72
+fifwc-arg-egy-2026-07-07-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,95,241,0,0,566369.95
+fifwc-arg-egy-2026-07-07-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,95,3,0,0,144272.38
+fifwc-arg-egy-2026-07-07-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,95,22,0,0,1383942.95
+fifwc-aus-egy-2026-07-03,soccer-fifwc,included,fixture,Official FIFA fixture,88,3,0,0,25369700.5
+fifwc-aus-egy-2026-07-03-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,88,17,0,0,7656898.54
+fifwc-aus-egy-2026-07-03-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,88,3,0,0,281751.92
+fifwc-aus-egy-2026-07-03-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,88,3,0,0,1004914.9
+fifwc-aus-egy-2026-07-03-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,88,45,0,0,25477132.09
+fifwc-aus-egy-2026-07-03-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,88,142,0,0,250722.63
+fifwc-aus-egy-2026-07-03-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,88,3,0,0,63416.24
+fifwc-aus-egy-2026-07-03-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,88,21,0,0,972507.85
+fifwc-aus-tur-2026-06-14,soccer-fifwc,included,fixture,Official FIFA fixture,6,3,0,0,22064408.4
+fifwc-aus-tur-2026-06-14-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,6,17,0,0,1021275.53
+fifwc-aus-tur-2026-06-14-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,6,3,0,0,40783.71
+fifwc-aus-tur-2026-06-14-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,6,3,0,0,317220.27
+fifwc-aus-tur-2026-06-14-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,6,33,0,0,6457215.25
+fifwc-aus-tur-2026-06-14-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,6,381,0,0,46414.38
+fifwc-aus-tur-2026-06-14-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,6,3,0,0,11993.12
+fifwc-aus-tur-2026-06-14-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,6,23,0,0,202115.29
+fifwc-aut-jor-2026-06-17,soccer-fifwc,included,fixture,Official FIFA fixture,20,3,0,0,12143095.79
+fifwc-aut-jor-2026-06-17-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,20,17,0,0,1730721.16
+fifwc-aut-jor-2026-06-17-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,20,3,0,0,107171.33
+fifwc-aut-jor-2026-06-17-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,20,3,0,0,502975.41
+fifwc-aut-jor-2026-06-17-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,20,35,0,0,10432747.78
+fifwc-aut-jor-2026-06-17-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,20,291,0,0,66314.37
+fifwc-aut-jor-2026-06-17-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,20,3,0,0,7989.58
+fifwc-aut-jor-2026-06-17-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,20,24,0,0,198444.52
+fifwc-bel-egy-2026-06-15,soccer-fifwc,included,fixture,Official FIFA fixture,16,3,0,0,35997260.15
+fifwc-bel-egy-2026-06-15-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,16,17,0,0,1619784.97
+fifwc-bel-egy-2026-06-15-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,16,3,0,0,160692.32
+fifwc-bel-egy-2026-06-15-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,16,3,0,0,443838.89
+fifwc-bel-egy-2026-06-15-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,16,34,0,0,10781214.95
+fifwc-bel-egy-2026-06-15-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,16,368,0,0,111481.97
+fifwc-bel-egy-2026-06-15-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,16,3,0,0,16728.89
+fifwc-bel-egy-2026-06-15-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,16,23,0,0,303063.08
+fifwc-bel-irn-2026-06-21,soccer-fifwc,included,fixture,Official FIFA fixture,39,3,0,0,27016664.39
+fifwc-bel-irn-2026-06-21-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,39,17,0,0,2064476.26
+fifwc-bel-irn-2026-06-21-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,39,3,0,0,125813.82
+fifwc-bel-irn-2026-06-21-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,39,3,0,0,895990.99
+fifwc-bel-irn-2026-06-21-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,39,42,0,0,21213045.89
+fifwc-bel-irn-2026-06-21-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,39,294,0,0,216864.32
+fifwc-bel-irn-2026-06-21-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,39,3,0,0,15146.95
+fifwc-bel-irn-2026-06-21-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,39,23,0,0,880302.34
+fifwc-bel-sen-2026-07-01,soccer-fifwc,included,fixture,Official FIFA fixture,82,3,0,0,59707385.46
+fifwc-bel-sen-2026-07-01-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,82,17,0,0,6238549.17
+fifwc-bel-sen-2026-07-01-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,82,3,0,0,165234.99
+fifwc-bel-sen-2026-07-01-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,82,3,0,0,856221.68
+fifwc-bel-sen-2026-07-01-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,82,45,0,0,33474640.94
+fifwc-bel-sen-2026-07-01-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,82,200,0,0,484043.33
+fifwc-bel-sen-2026-07-01-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,82,3,0,0,144863.12
+fifwc-bel-sen-2026-07-01-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,82,23,0,0,1166186.96
+fifwc-bih-qat-2026-06-24,soccer-fifwc,included,fixture,Official FIFA fixture,52,3,0,0,10301516.46
+fifwc-bih-qat-2026-06-24-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,52,17,0,0,1226160.1
+fifwc-bih-qat-2026-06-24-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,52,3,0,0,46025.91
+fifwc-bih-qat-2026-06-24-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,52,3,0,0,519302.73
+fifwc-bih-qat-2026-06-24-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,52,42,0,0,12488446.68
+fifwc-bih-qat-2026-06-24-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,52,206,0,0,69751.47
+fifwc-bih-qat-2026-06-24-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,52,3,0,0,35187.8
+fifwc-bih-qat-2026-06-24-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,52,22,0,0,440982.45
+fifwc-bra-hai-2026-06-19,soccer-fifwc,included,fixture,Official FIFA fixture,29,3,0,0,15224102.35
+fifwc-bra-hai-2026-06-19-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,29,17,0,0,1986408.92
+fifwc-bra-hai-2026-06-19-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,29,3,0,0,128014.29
+fifwc-bra-hai-2026-06-19-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,29,3,0,0,613874.4
+fifwc-bra-hai-2026-06-19-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,29,43,0,0,22997674.61
+fifwc-bra-hai-2026-06-19-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,29,254,0,0,283458.9
+fifwc-bra-hai-2026-06-19-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,29,3,0,0,46331.25
+fifwc-bra-hai-2026-06-19-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,29,22,0,0,716230.08
+fifwc-bra-jpn-2026-06-29,soccer-fifwc,included,fixture,Official FIFA fixture,76,3,0,0,34011818.4
+fifwc-bra-jpn-2026-06-29-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,76,17,0,0,9595627.35
+fifwc-bra-jpn-2026-06-29-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,76,3,0,0,444599.52
+fifwc-bra-jpn-2026-06-29-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,76,3,0,0,896808.07
+fifwc-bra-jpn-2026-06-29-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,76,43,0,0,22193952.27
+fifwc-bra-jpn-2026-06-29-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,76,252,0,0,562693.75
+fifwc-bra-jpn-2026-06-29-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,76,3,0,0,69183.26
+fifwc-bra-jpn-2026-06-29-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,76,23,0,0,903906.96
+fifwc-bra-mar-2026-06-13,soccer-fifwc,included,fixture,Official FIFA fixture,7,3,0,0,26089929.59
+fifwc-bra-mar-2026-06-13-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,7,17,0,0,2110029.09
+fifwc-bra-mar-2026-06-13-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,7,3,0,0,71833.57
+fifwc-bra-mar-2026-06-13-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,7,3,0,0,215947.61
+fifwc-bra-mar-2026-06-13-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,7,33,0,0,12103681.08
+fifwc-bra-mar-2026-06-13-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,7,403,0,0,107381.54
+fifwc-bra-mar-2026-06-13-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,7,3,0,0,6314.96
+fifwc-bra-mar-2026-06-13-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,7,23,0,0,463862.2
+fifwc-bra-nor-2026-07-05,soccer-fifwc,included,fixture,Official FIFA fixture,91,3,0,0,31821706.01
+fifwc-bra-nor-2026-07-05-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,91,17,0,0,14715380.29
+fifwc-bra-nor-2026-07-05-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,91,3,0,0,360870.67
+fifwc-bra-nor-2026-07-05-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,91,3,0,0,1579226.46
+fifwc-bra-nor-2026-07-05-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,91,45,0,0,43309535.37
+fifwc-bra-nor-2026-07-05-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,91,137,0,0,921540.57
+fifwc-bra-nor-2026-07-05-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,91,3,0,0,37312.4
+fifwc-bra-nor-2026-07-05-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,91,22,0,0,1372631.22
+fifwc-can-bih-2026-06-12,soccer-fifwc,included,fixture,Official FIFA fixture,3,3,0,0,18697246.42
+fifwc-can-bih-2026-06-12-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,3,17,0,0,1428170.84
+fifwc-can-bih-2026-06-12-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,3,3,0,0,32911.26
+fifwc-can-bih-2026-06-12-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,3,3,0,0,264673.4
+fifwc-can-bih-2026-06-12-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,3,33,0,0,5990591.14
+fifwc-can-bih-2026-06-12-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,3,272,0,0,109557.64
+fifwc-can-bih-2026-06-12-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,3,3,0,0,3096.23
+fifwc-can-bih-2026-06-12-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,3,23,0,0,98348.47
+fifwc-can-mar-2026-07-04,soccer-fifwc,included,fixture,Official FIFA fixture,90,3,0,0,51042475.28
+fifwc-can-mar-2026-07-04-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,90,17,0,0,8954716.64
+fifwc-can-mar-2026-07-04-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,90,3,0,0,249633.55
+fifwc-can-mar-2026-07-04-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,90,3,0,0,1222151.97
+fifwc-can-mar-2026-07-04-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,90,45,0,0,24250522.68
+fifwc-can-mar-2026-07-04-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,90,135,0,0,319266.45
+fifwc-can-mar-2026-07-04-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,90,3,0,0,61745.53
+fifwc-can-mar-2026-07-04-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,90,22,0,0,804833.22
+fifwc-can-qat-2026-06-18,soccer-fifwc,included,fixture,Official FIFA fixture,27,3,0,0,20462735.36
+fifwc-can-qat-2026-06-18-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,27,17,0,0,2202009.85
+fifwc-can-qat-2026-06-18-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,27,3,0,0,143953.26
+fifwc-can-qat-2026-06-18-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,27,3,0,0,330088.04
+fifwc-can-qat-2026-06-18-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,27,42,0,0,20336985.52
+fifwc-can-qat-2026-06-18-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,27,244,0,0,108624.81
+fifwc-can-qat-2026-06-18-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,27,3,0,0,10274.69
+fifwc-can-qat-2026-06-18-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,27,21,0,0,388339.6
+fifwc-cdr-uzb-2026-06-27,soccer-fifwc,included,fixture,Official FIFA fixture,72,3,0,0,14534661.28
+fifwc-cdr-uzb-2026-06-27-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,72,17,0,0,1070136.56
+fifwc-cdr-uzb-2026-06-27-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,72,3,0,0,60290.86
+fifwc-cdr-uzb-2026-06-27-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,72,3,0,0,208998.67
+fifwc-cdr-uzb-2026-06-27-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,72,42,0,0,4652024.46
+fifwc-cdr-uzb-2026-06-27-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,72,133,0,0,18952.85
+fifwc-cdr-uzb-2026-06-27-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,72,3,0,0,45221.38
+fifwc-cdr-uzb-2026-06-27-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,72,22,0,0,236709.8
+fifwc-che-alg-2026-07-02,soccer-fifwc,included,fixture,Official FIFA fixture,85,3,0,0,16103262.2
+fifwc-che-alg-2026-07-02-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,85,17,0,0,6649979.3
+fifwc-che-alg-2026-07-02-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,85,3,0,0,169823.22
+fifwc-che-alg-2026-07-02-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,85,3,0,0,566584.62
+fifwc-che-alg-2026-07-02-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,85,45,0,0,14968122.18
+fifwc-che-alg-2026-07-02-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,85,237,0,0,274753.58
+fifwc-che-alg-2026-07-02-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,85,3,0,0,39831.2
+fifwc-che-alg-2026-07-02-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,85,22,0,0,668313.97
+fifwc-che-bih-2026-06-18,soccer-fifwc,included,fixture,Official FIFA fixture,26,3,0,0,11807799.46
+fifwc-che-bih-2026-06-18-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,26,17,0,0,2873826.93
+fifwc-che-bih-2026-06-18-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,26,3,0,0,54940.95
+fifwc-che-bih-2026-06-18-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,26,3,0,0,343866.51
+fifwc-che-bih-2026-06-18-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,26,42,0,0,9572688.37
+fifwc-che-bih-2026-06-18-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,26,323,1,0,120727.76
+fifwc-che-bih-2026-06-18-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,26,3,0,0,6411.75
+fifwc-che-bih-2026-06-18-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,26,22,0,0,583903.85
+fifwc-che-can-2026-06-24,soccer-fifwc,included,fixture,Official FIFA fixture,51,3,0,0,15421582.76
+fifwc-che-can-2026-06-24-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,51,17,0,0,2683753.6
+fifwc-che-can-2026-06-24-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,51,3,0,0,72202.83
+fifwc-che-can-2026-06-24-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,51,3,0,0,322853.98
+fifwc-che-can-2026-06-24-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,51,42,0,0,7800161.11
+fifwc-che-can-2026-06-24-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,51,242,0,0,121546.28
+fifwc-che-can-2026-06-24-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,51,3,0,0,25589.26
+fifwc-che-can-2026-06-24-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,51,21,0,0,703255.5
+fifwc-che-col-2026-07-07,soccer-fifwc,included,fixture,Official FIFA fixture,96,3,0,0,43476381.55
+fifwc-che-col-2026-07-07-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,96,17,0,0,13801964.1
+fifwc-che-col-2026-07-07-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,96,3,0,0,820461.9
+fifwc-che-col-2026-07-07-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,96,3,0,0,956222.56
+fifwc-che-col-2026-07-07-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,96,45,0,0,37349002.69
+fifwc-che-col-2026-07-07-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,96,272,0,0,603621.04
+fifwc-che-col-2026-07-07-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,96,3,0,0,72010.56
+fifwc-che-col-2026-07-07-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,96,21,0,0,1388113.39
+fifwc-civ-ecu-2026-06-14,soccer-fifwc,included,fixture,Official FIFA fixture,9,3,0,0,16083533.82
+fifwc-civ-ecu-2026-06-14-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,9,17,0,0,1415925.62
+fifwc-civ-ecu-2026-06-14-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,9,3,0,0,63493.78
+fifwc-civ-ecu-2026-06-14-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,9,3,0,0,329350.66
+fifwc-civ-ecu-2026-06-14-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,9,36,0,0,5546403.25
+fifwc-civ-ecu-2026-06-14-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,9,379,0,0,69933.95
+fifwc-civ-ecu-2026-06-14-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,9,3,0,0,4036.36
+fifwc-civ-ecu-2026-06-14-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,9,23,0,0,437582.14
+fifwc-civ-nor-2026-06-30,soccer-fifwc,included,fixture,Official FIFA fixture,78,3,0,0,26547988.5
+fifwc-civ-nor-2026-06-30-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,78,17,0,0,4994549.1
+fifwc-civ-nor-2026-06-30-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,78,3,0,0,161035.52
+fifwc-civ-nor-2026-06-30-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,78,3,0,0,543395.13
+fifwc-civ-nor-2026-06-30-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,78,45,0,0,26237625.04
+fifwc-civ-nor-2026-06-30-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,78,243,0,0,551243.0
+fifwc-civ-nor-2026-06-30-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,78,3,0,0,30152.53
+fifwc-civ-nor-2026-06-30-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,78,22,0,0,977012.48
+fifwc-col-cdr-2026-06-23,soccer-fifwc,included,fixture,Official FIFA fixture,48,3,0,0,15737474.53
+fifwc-col-cdr-2026-06-23-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,48,17,0,0,2296557.93
+fifwc-col-cdr-2026-06-23-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,48,3,0,0,94494.54
+fifwc-col-cdr-2026-06-23-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,48,3,0,0,714641.65
+fifwc-col-cdr-2026-06-23-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,48,42,0,0,11174767.15
+fifwc-col-cdr-2026-06-23-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,48,273,0,0,139526.73
+fifwc-col-cdr-2026-06-23-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,48,3,0,0,26756.12
+fifwc-col-cdr-2026-06-23-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,48,22,0,0,478334.35
+fifwc-col-gha-2026-07-03,soccer-fifwc,included,fixture,Official FIFA fixture,87,3,0,0,12980247.09
+fifwc-col-gha-2026-07-03-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,87,17,0,0,8293607.92
+fifwc-col-gha-2026-07-03-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,87,3,0,0,97057.69
+fifwc-col-gha-2026-07-03-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,87,3,0,0,795161.35
+fifwc-col-gha-2026-07-03-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,87,45,0,0,23910978.09
+fifwc-col-gha-2026-07-03-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,87,126,0,0,296903.36
+fifwc-col-gha-2026-07-03-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,87,3,0,0,53118.97
+fifwc-col-gha-2026-07-03-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,87,21,0,0,635698.75
+fifwc-col-prt-2026-06-27,soccer-fifwc,included,fixture,Official FIFA fixture,71,3,0,0,28750272.53
+fifwc-col-prt-2026-06-27-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,71,17,0,0,2311630.06
+fifwc-col-prt-2026-06-27-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,71,3,0,0,76998.04
+fifwc-col-prt-2026-06-27-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,71,3,0,0,299627.06
+fifwc-col-prt-2026-06-27-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,71,42,0,0,10154995.48
+fifwc-col-prt-2026-06-27-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,71,214,0,0,320704.19
+fifwc-col-prt-2026-06-27-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,71,3,0,0,9882.19
+fifwc-col-prt-2026-06-27-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,71,22,0,0,455687.87
+fifwc-cvi-ksa-2026-06-26,soccer-fifwc,included,fixture,Official FIFA fixture,65,3,0,0,14414519.03
+fifwc-cvi-ksa-2026-06-26-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,65,17,0,0,1227509.73
+fifwc-cvi-ksa-2026-06-26-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,65,3,0,0,50166.83
+fifwc-cvi-ksa-2026-06-26-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,65,3,0,0,253941.24
+fifwc-cvi-ksa-2026-06-26-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,65,42,0,0,4729067.56
+fifwc-cvi-ksa-2026-06-26-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,65,224,0,0,49813.13
+fifwc-cvi-ksa-2026-06-26-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,65,3,0,0,6360.59
+fifwc-cvi-ksa-2026-06-26-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,65,21,0,0,283210.72
+fifwc-cze-mex-2026-06-24,soccer-fifwc,included,fixture,Official FIFA fixture,53,3,0,0,17601136.07
+fifwc-cze-mex-2026-06-24-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,53,17,0,0,1528178.58
+fifwc-cze-mex-2026-06-24-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,53,3,0,0,55994.95
+fifwc-cze-mex-2026-06-24-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,53,3,0,0,356121.49
+fifwc-cze-mex-2026-06-24-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,53,42,0,0,8603644.78
+fifwc-cze-mex-2026-06-24-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,53,219,0,0,140861.94
+fifwc-cze-mex-2026-06-24-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,53,3,0,0,29289.84
+fifwc-cze-mex-2026-06-24-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,53,18,0,0,213102.98
+fifwc-cze-rsa-2026-06-18,soccer-fifwc,included,fixture,Official FIFA fixture,25,3,0,0,33327516.8
+fifwc-cze-rsa-2026-06-18-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,25,17,0,0,2533614.29
+fifwc-cze-rsa-2026-06-18-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,25,3,0,0,69621.08
+fifwc-cze-rsa-2026-06-18-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,25,3,0,0,267077.45
+fifwc-cze-rsa-2026-06-18-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,25,42,0,0,9174887.13
+fifwc-cze-rsa-2026-06-18-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,25,307,0,0,122969.64
+fifwc-cze-rsa-2026-06-18-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,25,3,0,0,25909.61
+fifwc-cze-rsa-2026-06-18-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,25,18,0,0,436435.69
+fifwc-ecu-ger-2026-06-25,soccer-fifwc,included,fixture,Official FIFA fixture,56,3,0,0,40096760.32
+fifwc-ecu-ger-2026-06-25-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,56,17,0,0,2944377.45
+fifwc-ecu-ger-2026-06-25-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,56,3,0,0,183362.0
+fifwc-ecu-ger-2026-06-25-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,56,3,0,0,735963.42
+fifwc-ecu-ger-2026-06-25-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,56,42,0,0,11383328.23
+fifwc-ecu-ger-2026-06-25-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,56,220,0,0,243533.12
+fifwc-ecu-ger-2026-06-25-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,56,3,0,0,77740.72
+fifwc-ecu-ger-2026-06-25-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,56,21,0,0,453085.74
+fifwc-ecu-kor-2026-06-20,soccer-fifwc,included,fixture,Official FIFA fixture,34,3,0,0,18216287.62
+fifwc-ecu-kor-2026-06-20-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,34,17,0,0,1712866.01
+fifwc-ecu-kor-2026-06-20-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,34,3,0,0,99336.77
+fifwc-ecu-kor-2026-06-20-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,34,3,0,0,670770.77
+fifwc-ecu-kor-2026-06-20-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,34,42,0,0,11206406.62
+fifwc-ecu-kor-2026-06-20-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,34,260,0,0,86216.22
+fifwc-ecu-kor-2026-06-20-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,34,3,0,0,9716.07
+fifwc-ecu-kor-2026-06-20-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,34,21,0,0,436082.95
+fifwc-egy-irn-2026-06-26,soccer-fifwc,included,fixture,Official FIFA fixture,63,3,0,0,17615955.71
+fifwc-egy-irn-2026-06-26-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,63,17,0,0,1581281.97
+fifwc-egy-irn-2026-06-26-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,63,3,0,0,48492.93
+fifwc-egy-irn-2026-06-26-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,63,3,0,0,288322.66
+fifwc-egy-irn-2026-06-26-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,63,42,0,0,6547034.41
+fifwc-egy-irn-2026-06-26-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,63,217,0,0,77477.7
+fifwc-egy-irn-2026-06-26-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,63,3,0,0,17778.81
+fifwc-egy-irn-2026-06-26-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,63,23,0,0,354112.65
+fifwc-eng-arg-2026-07-15,soccer-fifwc,included,fixture,Official FIFA fixture,102,3,0,0,38477776.57
+fifwc-eng-arg-2026-07-15-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,102,17,0,0,32066891.01
+fifwc-eng-arg-2026-07-15-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,102,3,0,0,559597.19
+fifwc-eng-arg-2026-07-15-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,102,3,0,0,1197320.97
+fifwc-eng-arg-2026-07-15-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,102,45,0,0,65561729.51
+fifwc-eng-arg-2026-07-15-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,102,289,0,0,3058864.98
+fifwc-eng-arg-2026-07-15-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,102,3,0,0,108649.62
+fifwc-eng-arg-2026-07-15-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,102,23,0,0,1687109.85
+fifwc-eng-cdr-2026-07-01,soccer-fifwc,included,fixture,Official FIFA fixture,80,3,0,0,25443002.21
+fifwc-eng-cdr-2026-07-01-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,80,17,0,0,6056255.7
+fifwc-eng-cdr-2026-07-01-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,80,3,0,0,177809.99
+fifwc-eng-cdr-2026-07-01-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,80,3,0,0,1537499.23
+fifwc-eng-cdr-2026-07-01-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,80,45,0,0,29664256.71
+fifwc-eng-cdr-2026-07-01-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,80,155,0,0,616929.98
+fifwc-eng-cdr-2026-07-01-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,80,3,0,0,139499.29
+fifwc-eng-cdr-2026-07-01-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,80,21,0,0,1197739.38
+fifwc-eng-gha-2026-06-23,soccer-fifwc,included,fixture,Official FIFA fixture,45,3,0,0,24886124.03
+fifwc-eng-gha-2026-06-23-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,45,17,0,0,2987542.38
+fifwc-eng-gha-2026-06-23-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,45,3,0,0,103066.57
+fifwc-eng-gha-2026-06-23-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,45,3,0,0,997006.32
+fifwc-eng-gha-2026-06-23-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,45,42,0,0,18381530.15
+fifwc-eng-gha-2026-06-23-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,45,208,0,0,664475.16
+fifwc-eng-gha-2026-06-23-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,45,3,0,0,46860.58
+fifwc-eng-gha-2026-06-23-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,45,21,0,0,1120706.75
+fifwc-eng-hrv-2026-06-17,soccer-fifwc,included,fixture,Official FIFA fixture,22,3,0,0,26438578.07
+fifwc-eng-hrv-2026-06-17-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,22,17,0,0,3656905.11
+fifwc-eng-hrv-2026-06-17-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,22,3,0,0,81872.56
+fifwc-eng-hrv-2026-06-17-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,22,3,0,0,419418.69
+fifwc-eng-hrv-2026-06-17-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,22,42,0,0,11829011.59
+fifwc-eng-hrv-2026-06-17-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,22,410,0,0,428036.7
+fifwc-eng-hrv-2026-06-17-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,22,3,0,0,12700.08
+fifwc-eng-hrv-2026-06-17-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,22,23,0,0,411374.14
+fifwc-esp-arg-2026-07-19,soccer-fifwc,included,fixture,Official FIFA fixture,104,3,0,0,47086727.55
+fifwc-esp-arg-2026-07-19-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,104,17,0,0,66407594.54
+fifwc-esp-arg-2026-07-19-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,104,3,0,0,2466662.88
+fifwc-esp-arg-2026-07-19-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,104,3,0,0,1601669.53
+fifwc-esp-arg-2026-07-19-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,104,45,0,0,85930916.77
+fifwc-esp-arg-2026-07-19-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,104,261,0,0,6462128.82
+fifwc-esp-arg-2026-07-19-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,104,3,0,0,167189.24
+fifwc-esp-arg-2026-07-19-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,104,21,0,0,1979191.08
+fifwc-esp-aut-2026-07-02,soccer-fifwc,included,fixture,Official FIFA fixture,84,3,0,0,20129546.67
+fifwc-esp-aut-2026-07-02-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,84,17,0,0,8217141.51
+fifwc-esp-aut-2026-07-02-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,84,3,0,0,218702.7
+fifwc-esp-aut-2026-07-02-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,84,3,0,0,1492135.62
+fifwc-esp-aut-2026-07-02-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,84,45,0,0,30388460.37
+fifwc-esp-aut-2026-07-02-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,84,258,0,0,883168.9
+fifwc-esp-aut-2026-07-02-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,84,3,0,0,107157.86
+fifwc-esp-aut-2026-07-02-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,84,22,0,0,846040.73
+fifwc-esp-bel-2026-07-10,soccer-fifwc,included,fixture,Official FIFA fixture,98,3,0,0,38936474.0
+fifwc-esp-bel-2026-07-10-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,98,17,0,0,16156824.38
+fifwc-esp-bel-2026-07-10-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,98,3,0,0,408986.6
+fifwc-esp-bel-2026-07-10-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,98,3,0,0,1717091.18
+fifwc-esp-bel-2026-07-10-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,98,45,0,0,38546113.28
+fifwc-esp-bel-2026-07-10-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,98,281,0,0,1647451.62
+fifwc-esp-bel-2026-07-10-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,98,3,0,0,169592.79
+fifwc-esp-bel-2026-07-10-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,98,22,0,0,1805313.02
+fifwc-esp-cvi-2026-06-15,soccer-fifwc,included,fixture,Official FIFA fixture,14,3,0,0,32517721.75
+fifwc-esp-cvi-2026-06-15-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,14,17,0,0,2030712.23
+fifwc-esp-cvi-2026-06-15-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,14,3,0,0,129568.75
+fifwc-esp-cvi-2026-06-15-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,14,3,0,0,1314238.65
+fifwc-esp-cvi-2026-06-15-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,14,38,0,0,34970704.35
+fifwc-esp-cvi-2026-06-15-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,14,375,0,0,245468.09
+fifwc-esp-cvi-2026-06-15-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,14,3,0,0,23079.61
+fifwc-esp-cvi-2026-06-15-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,14,22,0,0,288524.53
+fifwc-esp-ksa-2026-06-21,soccer-fifwc,included,fixture,Official FIFA fixture,38,3,0,0,14380119.57
+fifwc-esp-ksa-2026-06-21-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,38,17,0,0,3146023.27
+fifwc-esp-ksa-2026-06-21-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,38,3,0,0,134654.03
+fifwc-esp-ksa-2026-06-21-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,38,3,0,0,471614.13
+fifwc-esp-ksa-2026-06-21-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,38,42,0,0,23567265.95
+fifwc-esp-ksa-2026-06-21-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,38,290,0,0,434264.44
+fifwc-esp-ksa-2026-06-21-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,38,3,0,0,60986.16
+fifwc-esp-ksa-2026-06-21-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,38,21,0,0,1023505.13
+fifwc-fra-eng-2026-07-18,soccer-fifwc,included,fixture,Official FIFA fixture,103,3,0,0,42310420.79
+fifwc-fra-eng-2026-07-18-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,103,17,0,0,18316810.62
+fifwc-fra-eng-2026-07-18-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,103,3,0,0,575895.25
+fifwc-fra-eng-2026-07-18-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,103,3,0,0,973579.15
+fifwc-fra-eng-2026-07-18-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,103,45,0,0,51174011.5
+fifwc-fra-eng-2026-07-18-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,103,302,0,0,3794355.45
+fifwc-fra-eng-2026-07-18-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,103,3,0,0,441277.43
+fifwc-fra-eng-2026-07-18-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,103,22,0,0,816532.91
+fifwc-fra-esp-2026-07-14,soccer-fifwc,included,fixture,Official FIFA fixture,101,3,0,0,51996972.73
+fifwc-fra-esp-2026-07-14-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,101,17,0,0,28919144.73
+fifwc-fra-esp-2026-07-14-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,101,3,0,0,402026.04
+fifwc-fra-esp-2026-07-14-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,101,3,0,0,1183571.82
+fifwc-fra-esp-2026-07-14-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,101,45,0,0,78244836.93
+fifwc-fra-esp-2026-07-14-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,101,264,0,0,2783468.68
+fifwc-fra-esp-2026-07-14-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,101,3,0,0,146250.78
+fifwc-fra-esp-2026-07-14-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,101,22,0,0,1366430.76
+fifwc-fra-irq-2026-06-22,soccer-fifwc,included,fixture,Official FIFA fixture,42,3,0,0,16405015.46
+fifwc-fra-irq-2026-06-22-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,42,17,0,0,2747568.84
+fifwc-fra-irq-2026-06-22-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,42,3,0,0,113232.72
+fifwc-fra-irq-2026-06-22-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,42,3,0,0,960221.07
+fifwc-fra-irq-2026-06-22-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,42,42,0,0,29236133.75
+fifwc-fra-irq-2026-06-22-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,42,179,0,0,1042244.24
+fifwc-fra-irq-2026-06-22-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,42,3,0,0,47099.77
+fifwc-fra-irq-2026-06-22-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,42,21,0,0,525657.43
+fifwc-fra-mar-2026-07-09,soccer-fifwc,included,fixture,Official FIFA fixture,97,3,0,0,35636336.61
+fifwc-fra-mar-2026-07-09-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,97,17,0,0,27568650.12
+fifwc-fra-mar-2026-07-09-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,97,3,0,0,448541.39
+fifwc-fra-mar-2026-07-09-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,97,3,0,0,2062485.03
+fifwc-fra-mar-2026-07-09-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,97,45,0,0,57486809.93
+fifwc-fra-mar-2026-07-09-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,97,265,0,0,3248447.65
+fifwc-fra-mar-2026-07-09-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,97,3,0,0,91784.23
+fifwc-fra-mar-2026-07-09-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,97,22,0,0,1876603.2
+fifwc-fra-sen-2026-06-16,soccer-fifwc,included,fixture,Official FIFA fixture,17,3,0,0,28930750.0
+fifwc-fra-sen-2026-06-16-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,17,17,0,0,4600983.9
+fifwc-fra-sen-2026-06-16-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,17,3,0,0,140736.98
+fifwc-fra-sen-2026-06-16-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,17,3,0,0,902895.09
+fifwc-fra-sen-2026-06-16-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,17,33,0,0,16438530.22
+fifwc-fra-sen-2026-06-16-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,17,238,0,0,199886.5
+fifwc-fra-sen-2026-06-16-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,17,3,0,0,25700.81
+fifwc-fra-sen-2026-06-16-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,17,24,0,0,432208.04
+fifwc-fra-swe-2026-06-30,soccer-fifwc,included,fixture,Official FIFA fixture,77,3,0,0,26813510.33
+fifwc-fra-swe-2026-06-30-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,77,17,0,0,5730854.16
+fifwc-fra-swe-2026-06-30-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,77,3,0,0,151872.49
+fifwc-fra-swe-2026-06-30-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,77,3,0,0,1329985.41
+fifwc-fra-swe-2026-06-30-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,77,45,0,0,29571242.23
+fifwc-fra-swe-2026-06-30-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,77,208,0,0,1089797.14
+fifwc-fra-swe-2026-06-30-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,77,3,0,0,115724.24
+fifwc-fra-swe-2026-06-30-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,77,23,0,0,840627.67
+fifwc-ger-civ-2026-06-20,soccer-fifwc,included,fixture,Official FIFA fixture,33,3,0,0,42519372.44
+fifwc-ger-civ-2026-06-20-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,33,17,0,0,2773659.01
+fifwc-ger-civ-2026-06-20-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,33,3,0,0,264562.73
+fifwc-ger-civ-2026-06-20-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,33,3,0,0,1552202.06
+fifwc-ger-civ-2026-06-20-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,33,42,0,0,13795938.96
+fifwc-ger-civ-2026-06-20-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,33,283,0,0,115569.53
+fifwc-ger-civ-2026-06-20-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,33,3,0,0,41288.0
+fifwc-ger-civ-2026-06-20-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,33,21,0,0,464834.81
+fifwc-ger-kor-2026-06-14,soccer-fifwc,included,fixture,Official FIFA fixture,10,3,0,0,25533392.55
+fifwc-ger-kor-2026-06-14-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,10,17,0,0,2768205.4
+fifwc-ger-kor-2026-06-14-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,10,3,0,0,133971.1
+fifwc-ger-kor-2026-06-14-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,10,3,0,0,787414.22
+fifwc-ger-kor-2026-06-14-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,10,42,0,0,19709936.66
+fifwc-ger-kor-2026-06-14-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,10,380,0,0,168540.28
+fifwc-ger-kor-2026-06-14-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,10,3,0,0,45359.3
+fifwc-ger-kor-2026-06-14-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,10,22,0,0,278795.24
+fifwc-ger-par-2026-06-29,soccer-fifwc,included,fixture,Official FIFA fixture,74,3,0,0,41402776.99
+fifwc-ger-par-2026-06-29-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,74,17,0,0,4771880.1
+fifwc-ger-par-2026-06-29-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,74,3,0,0,301480.09
+fifwc-ger-par-2026-06-29-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,74,3,0,0,1144012.99
+fifwc-ger-par-2026-06-29-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,74,45,0,0,27768089.59
+fifwc-ger-par-2026-06-29-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,74,287,0,0,423184.63
+fifwc-ger-par-2026-06-29-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,74,3,0,0,104095.82
+fifwc-ger-par-2026-06-29-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,74,22,0,0,675305.9
+fifwc-gha-pan-2026-06-17,soccer-fifwc,included,fixture,Official FIFA fixture,21,3,0,0,20404007.39
+fifwc-gha-pan-2026-06-17-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,21,17,0,0,1766504.29
+fifwc-gha-pan-2026-06-17-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,21,3,0,0,48105.44
+fifwc-gha-pan-2026-06-17-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,21,3,0,0,227394.76
+fifwc-gha-pan-2026-06-17-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,21,42,0,0,7687564.21
+fifwc-gha-pan-2026-06-17-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,21,312,0,0,80186.33
+fifwc-gha-pan-2026-06-17-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,21,3,0,0,3837.63
+fifwc-gha-pan-2026-06-17-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,21,22,0,0,297409.48
+fifwc-hai-sco-2026-06-13,soccer-fifwc,included,fixture,Official FIFA fixture,5,3,0,0,24714463.22
+fifwc-hai-sco-2026-06-13-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,5,17,0,0,1110206.01
+fifwc-hai-sco-2026-06-13-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,5,3,0,0,78865.96
+fifwc-hai-sco-2026-06-13-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,5,3,0,0,271507.77
+fifwc-hai-sco-2026-06-13-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,5,34,0,0,5972779.38
+fifwc-hai-sco-2026-06-13-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,5,387,0,0,79238.82
+fifwc-hai-sco-2026-06-13-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,5,3,0,0,4499.88
+fifwc-hai-sco-2026-06-13-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,5,22,0,0,172271.67
+fifwc-hrv-gha-2026-06-27,soccer-fifwc,included,fixture,Official FIFA fixture,68,3,0,0,25254213.64
+fifwc-hrv-gha-2026-06-27-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,68,17,0,0,1593048.65
+fifwc-hrv-gha-2026-06-27-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,68,3,0,0,49675.83
+fifwc-hrv-gha-2026-06-27-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,68,3,0,0,277604.85
+fifwc-hrv-gha-2026-06-27-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,68,42,0,0,5787285.72
+fifwc-hrv-gha-2026-06-27-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,68,251,0,0,66993.74
+fifwc-hrv-gha-2026-06-27-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,68,3,0,0,12524.98
+fifwc-hrv-gha-2026-06-27-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,68,23,0,0,272874.92
+fifwc-irn-nzl-2026-06-15,soccer-fifwc,included,fixture,Official FIFA fixture,15,3,0,0,32750104.13
+fifwc-irn-nzl-2026-06-15-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,15,17,0,0,1752858.27
+fifwc-irn-nzl-2026-06-15-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,15,3,0,0,88032.77
+fifwc-irn-nzl-2026-06-15-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,15,3,0,0,270662.77
+fifwc-irn-nzl-2026-06-15-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,15,33,0,0,5914495.49
+fifwc-irn-nzl-2026-06-15-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,15,309,0,0,66632.87
+fifwc-irn-nzl-2026-06-15-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,15,3,0,0,3236.73
+fifwc-irn-nzl-2026-06-15-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,15,22,0,0,111528.22
+fifwc-irq-nor-2026-06-16,soccer-fifwc,included,fixture,Official FIFA fixture,18,3,0,0,14558232.27
+fifwc-irq-nor-2026-06-16-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,18,17,0,0,2298467.56
+fifwc-irq-nor-2026-06-16-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,18,3,0,0,99189.6
+fifwc-irq-nor-2026-06-16-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,18,3,0,0,617229.6
+fifwc-irq-nor-2026-06-16-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,18,38,0,0,14492085.74
+fifwc-irq-nor-2026-06-16-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,18,242,0,0,245960.44
+fifwc-irq-nor-2026-06-16-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,18,3,0,0,18249.58
+fifwc-irq-nor-2026-06-16-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,18,23,0,0,554563.51
+fifwc-jor-alg-2026-06-22,soccer-fifwc,included,fixture,Official FIFA fixture,44,3,0,0,22484702.66
+fifwc-jor-alg-2026-06-22-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,44,17,0,0,1754271.29
+fifwc-jor-alg-2026-06-22-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,44,3,0,0,49300.02
+fifwc-jor-alg-2026-06-22-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,44,3,0,0,494964.15
+fifwc-jor-alg-2026-06-22-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,44,42,0,0,10179707.95
+fifwc-jor-alg-2026-06-22-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,44,173,0,0,79962.61
+fifwc-jor-alg-2026-06-22-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,44,3,0,0,36056.81
+fifwc-jor-alg-2026-06-22-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,44,21,0,0,889515.89
+fifwc-jor-arg-2026-06-27,soccer-fifwc,included,fixture,Official FIFA fixture,70,3,0,0,11635225.92
+fifwc-jor-arg-2026-06-27-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,70,17,0,0,1760391.11
+fifwc-jor-arg-2026-06-27-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,70,3,0,0,38257.78
+fifwc-jor-arg-2026-06-27-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,70,3,0,0,719533.31
+fifwc-jor-arg-2026-06-27-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,70,42,0,0,11565652.19
+fifwc-jor-arg-2026-06-27-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,70,180,0,0,539613.3
+fifwc-jor-arg-2026-06-27-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,70,3,0,0,88565.2
+fifwc-jor-arg-2026-06-27-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,70,22,0,0,370211.17
+fifwc-jpn-swe-2026-06-25,soccer-fifwc,included,fixture,Official FIFA fixture,57,3,0,0,39731188.12
+fifwc-jpn-swe-2026-06-25-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,57,17,0,0,2808574.29
+fifwc-jpn-swe-2026-06-25-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,57,3,0,0,91103.42
+fifwc-jpn-swe-2026-06-25-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,57,3,0,0,362787.63
+fifwc-jpn-swe-2026-06-25-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,57,42,0,0,13000480.85
+fifwc-jpn-swe-2026-06-25-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,57,213,0,0,120820.68
+fifwc-jpn-swe-2026-06-25-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,57,3,0,0,8424.67
+fifwc-jpn-swe-2026-06-25-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,57,21,0,0,335901.76
+fifwc-kor-civ-2026-06-25,soccer-fifwc,included,fixture,Official FIFA fixture,55,3,0,0,6493163.98
+fifwc-kor-civ-2026-06-25-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,55,17,0,0,1343598.23
+fifwc-kor-civ-2026-06-25-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,55,3,0,0,33948.4
+fifwc-kor-civ-2026-06-25-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,55,3,0,0,252089.25
+fifwc-kor-civ-2026-06-25-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,55,42,0,0,8170666.29
+fifwc-kor-civ-2026-06-25-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,55,191,0,0,42143.39
+fifwc-kor-civ-2026-06-25-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,55,3,0,0,9461.42
+fifwc-kor-civ-2026-06-25-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,55,21,0,0,259618.07
+fifwc-kr-cze-2026-06-11,soccer-fifwc,included,fixture,Official FIFA fixture,2,3,0,0,15558013.59
+fifwc-kr-cze-2026-06-11-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,2,17,0,0,847210.51
+fifwc-kr-cze-2026-06-11-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,2,3,0,0,31055.55
+fifwc-kr-cze-2026-06-11-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,2,3,0,0,133269.09
+fifwc-kr-cze-2026-06-11-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,2,35,0,0,4446498.43
+fifwc-kr-cze-2026-06-11-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,2,278,0,0,27372.69
+fifwc-kr-cze-2026-06-11-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,2,3,0,0,6252.94
+fifwc-kr-cze-2026-06-11-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,2,15,0,0,191863.07
+fifwc-ksa-ury-2026-06-15,soccer-fifwc,included,fixture,Official FIFA fixture,13,3,0,0,25779673.35
+fifwc-ksa-ury-2026-06-15-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,13,17,0,0,1548522.98
+fifwc-ksa-ury-2026-06-15-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,13,3,0,0,62514.1
+fifwc-ksa-ury-2026-06-15-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,13,3,0,0,313900.76
+fifwc-ksa-ury-2026-06-15-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,13,33,0,0,11617682.79
+fifwc-ksa-ury-2026-06-15-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,13,409,0,0,119184.59
+fifwc-ksa-ury-2026-06-15-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,13,3,0,0,20121.65
+fifwc-ksa-ury-2026-06-15-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,13,23,0,0,222690.53
+fifwc-mar-hai-2026-06-24,soccer-fifwc,included,fixture,Official FIFA fixture,50,3,0,0,27421053.2
+fifwc-mar-hai-2026-06-24-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,50,17,0,0,2301262.2
+fifwc-mar-hai-2026-06-24-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,50,3,0,0,82998.76
+fifwc-mar-hai-2026-06-24-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,50,3,0,0,1137743.25
+fifwc-mar-hai-2026-06-24-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,50,42,0,0,32308218.07
+fifwc-mar-hai-2026-06-24-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,50,230,0,0,110074.4
+fifwc-mar-hai-2026-06-24-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,50,3,0,0,14806.08
+fifwc-mar-hai-2026-06-24-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,50,22,0,0,416539.22
+fifwc-mex-ecu-2026-06-30,soccer-fifwc,included,fixture,Official FIFA fixture,79,3,0,0,28158412.33
+fifwc-mex-ecu-2026-06-30-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,79,17,0,0,5984393.54
+fifwc-mex-ecu-2026-06-30-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,79,3,0,0,181304.0
+fifwc-mex-ecu-2026-06-30-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,79,3,0,0,672565.82
+fifwc-mex-ecu-2026-06-30-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,79,45,0,0,19853788.34
+fifwc-mex-ecu-2026-06-30-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,79,214,0,0,191768.7
+fifwc-mex-ecu-2026-06-30-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,79,3,0,0,494619.41
+fifwc-mex-ecu-2026-06-30-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,79,22,0,0,1770950.92
+fifwc-mex-eng-2026-07-05,soccer-fifwc,included,fixture,Official FIFA fixture,92,3,0,0,38152949.06
+fifwc-mex-eng-2026-07-05-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,92,17,0,0,14941959.99
+fifwc-mex-eng-2026-07-05-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,92,3,0,0,327117.05
+fifwc-mex-eng-2026-07-05-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,92,3,0,0,1787812.05
+fifwc-mex-eng-2026-07-05-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,92,45,0,0,55788434.2
+fifwc-mex-eng-2026-07-05-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,92,123,0,0,853602.65
+fifwc-mex-eng-2026-07-05-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,92,3,0,0,130791.04
+fifwc-mex-eng-2026-07-05-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,92,21,0,0,1294970.33
+fifwc-mex-kr-2026-06-18,soccer-fifwc,included,fixture,Official FIFA fixture,28,3,0,0,27812230.64
+fifwc-mex-kr-2026-06-18-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,28,17,0,0,3713971.93
+fifwc-mex-kr-2026-06-18-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,28,3,0,0,109416.59
+fifwc-mex-kr-2026-06-18-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,28,3,0,0,318982.59
+fifwc-mex-kr-2026-06-18-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,28,42,0,0,16365853.61
+fifwc-mex-kr-2026-06-18-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,28,319,0,0,108022.15
+fifwc-mex-kr-2026-06-18-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,28,3,0,0,26946.15
+fifwc-mex-kr-2026-06-18-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,28,18,0,0,322705.96
+fifwc-mex-rsa-2026-06-11,soccer-fifwc,included,fixture,Official FIFA fixture,1,3,0,0,15053443.62
+fifwc-mex-rsa-2026-06-11-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,1,17,0,0,928379.16
+fifwc-mex-rsa-2026-06-11-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,1,3,0,0,30179.74
+fifwc-mex-rsa-2026-06-11-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,1,3,0,0,282157.58
+fifwc-mex-rsa-2026-06-11-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,1,36,0,0,8309842.78
+fifwc-mex-rsa-2026-06-11-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,1,281,0,0,123113.98
+fifwc-mex-rsa-2026-06-11-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,1,3,0,0,13415.76
+fifwc-mex-rsa-2026-06-11-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,1,21,0,0,251025.64
+fifwc-nld-jpn-2026-06-14,soccer-fifwc,included,fixture,Official FIFA fixture,11,3,0,0,28412937.44
+fifwc-nld-jpn-2026-06-14-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,11,17,0,0,2890672.2
+fifwc-nld-jpn-2026-06-14-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,11,3,0,0,98445.53
+fifwc-nld-jpn-2026-06-14-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,11,3,0,0,570482.35
+fifwc-nld-jpn-2026-06-14-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,11,36,0,0,9898124.08
+fifwc-nld-jpn-2026-06-14-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,11,381,0,0,76349.87
+fifwc-nld-jpn-2026-06-14-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,11,3,0,0,2184.84
+fifwc-nld-jpn-2026-06-14-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,11,23,0,0,276786.08
+fifwc-nld-mar-2026-06-29,soccer-fifwc,included,fixture,Official FIFA fixture,75,3,0,0,27852194.73
+fifwc-nld-mar-2026-06-29-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,75,17,0,0,4924612.54
+fifwc-nld-mar-2026-06-29-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,75,3,0,0,235966.73
+fifwc-nld-mar-2026-06-29-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,75,3,0,0,652914.04
+fifwc-nld-mar-2026-06-29-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,75,45,0,0,21344623.43
+fifwc-nld-mar-2026-06-29-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,75,212,0,0,191598.61
+fifwc-nld-mar-2026-06-29-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,75,3,0,0,41241.75
+fifwc-nld-mar-2026-06-29-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,75,21,0,0,948035.15
+fifwc-nld-swe-2026-06-20,soccer-fifwc,included,fixture,Official FIFA fixture,35,3,0,0,22367686.54
+fifwc-nld-swe-2026-06-20-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,35,17,0,0,2626985.85
+fifwc-nld-swe-2026-06-20-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,35,3,0,0,62518.34
+fifwc-nld-swe-2026-06-20-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,35,3,0,0,428419.29
+fifwc-nld-swe-2026-06-20-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,35,42,0,0,14413787.35
+fifwc-nld-swe-2026-06-20-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,35,272,0,0,218670.06
+fifwc-nld-swe-2026-06-20-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,35,3,0,0,97946.34
+fifwc-nld-swe-2026-06-20-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,35,21,0,0,368863.93
+fifwc-nor-eng-2026-07-11,soccer-fifwc,included,fixture,Official FIFA fixture,99,3,0,0,48210536.54
+fifwc-nor-eng-2026-07-11-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,99,17,0,0,26639105.19
+fifwc-nor-eng-2026-07-11-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,99,3,0,0,381627.5
+fifwc-nor-eng-2026-07-11-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,99,3,0,0,1630090.34
+fifwc-nor-eng-2026-07-11-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,99,45,0,0,59373919.61
+fifwc-nor-eng-2026-07-11-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,99,258,0,0,3269509.07
+fifwc-nor-eng-2026-07-11-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,99,3,0,0,136520.24
+fifwc-nor-eng-2026-07-11-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,99,23,0,0,1692474.42
+fifwc-nor-fra-2026-06-26,soccer-fifwc,included,fixture,Official FIFA fixture,61,3,0,0,28766023.89
+fifwc-nor-fra-2026-06-26-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,61,17,0,0,5035273.32
+fifwc-nor-fra-2026-06-26-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,61,3,0,0,445381.99
+fifwc-nor-fra-2026-06-26-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,61,3,0,0,891763.44
+fifwc-nor-fra-2026-06-26-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,61,42,0,0,17449651.41
+fifwc-nor-fra-2026-06-26-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,61,257,0,0,1575843.74
+fifwc-nor-fra-2026-06-26-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,61,3,0,0,81702.91
+fifwc-nor-fra-2026-06-26-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,61,21,0,0,461691.75
+fifwc-nor-sen-2026-06-22,soccer-fifwc,included,fixture,Official FIFA fixture,41,3,0,0,37720243.81
+fifwc-nor-sen-2026-06-22-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,41,17,0,0,2535231.33
+fifwc-nor-sen-2026-06-22-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,41,3,0,0,62639.97
+fifwc-nor-sen-2026-06-22-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,41,3,0,0,272323.51
+fifwc-nor-sen-2026-06-22-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,41,42,0,0,12085073.85
+fifwc-nor-sen-2026-06-22-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,41,213,0,0,299858.35
+fifwc-nor-sen-2026-06-22-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,41,3,0,0,99311.96
+fifwc-nor-sen-2026-06-22-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,41,21,0,0,369752.18
+fifwc-nzl-bel-2026-06-26,soccer-fifwc,included,fixture,Official FIFA fixture,64,3,0,0,7246308.95
+fifwc-nzl-bel-2026-06-26-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,64,17,0,0,1767369.09
+fifwc-nzl-bel-2026-06-26-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,64,3,0,0,70162.04
+fifwc-nzl-bel-2026-06-26-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,64,3,0,0,476610.36
+fifwc-nzl-bel-2026-06-26-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,64,42,0,0,12223251.59
+fifwc-nzl-bel-2026-06-26-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,64,220,0,0,116031.21
+fifwc-nzl-bel-2026-06-26-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,64,3,0,0,7193.08
+fifwc-nzl-bel-2026-06-26-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,64,23,0,0,406411.23
+fifwc-nzl-egy-2026-06-21,soccer-fifwc,included,fixture,Official FIFA fixture,40,3,0,0,25520309.22
+fifwc-nzl-egy-2026-06-21-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,40,17,0,0,2014077.92
+fifwc-nzl-egy-2026-06-21-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,40,3,0,0,132311.08
+fifwc-nzl-egy-2026-06-21-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,40,3,0,0,515819.24
+fifwc-nzl-egy-2026-06-21-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,40,42,0,0,15890165.85
+fifwc-nzl-egy-2026-06-21-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,40,270,0,0,156844.11
+fifwc-nzl-egy-2026-06-21-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,40,3,0,0,13712.5
+fifwc-nzl-egy-2026-06-21-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,40,21,0,0,441659.96
+fifwc-pan-eng-2026-06-27,soccer-fifwc,included,fixture,Official FIFA fixture,67,3,0,0,11750330.91
+fifwc-pan-eng-2026-06-27-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,67,17,0,0,1905168.56
+fifwc-pan-eng-2026-06-27-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,67,3,0,0,81283.92
+fifwc-pan-eng-2026-06-27-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,67,3,0,0,624947.64
+fifwc-pan-eng-2026-06-27-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,67,42,0,0,14512005.26
+fifwc-pan-eng-2026-06-27-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,67,247,0,0,307146.71
+fifwc-pan-eng-2026-06-27-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,67,3,0,0,13404.08
+fifwc-pan-eng-2026-06-27-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,67,22,0,0,617890.91
+fifwc-pan-hrv-2026-06-23,soccer-fifwc,included,fixture,Official FIFA fixture,46,3,0,0,17741112.11
+fifwc-pan-hrv-2026-06-23-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,46,17,0,0,2122743.92
+fifwc-pan-hrv-2026-06-23-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,46,3,0,0,70827.14
+fifwc-pan-hrv-2026-06-23-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,46,3,0,0,675915.34
+fifwc-pan-hrv-2026-06-23-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,46,42,0,0,11856248.34
+fifwc-pan-hrv-2026-06-23-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,46,283,0,0,116127.5
+fifwc-pan-hrv-2026-06-23-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,46,3,0,0,17290.38
+fifwc-pan-hrv-2026-06-23-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,46,21,0,0,522917.56
+fifwc-par-aus-2026-06-25,soccer-fifwc,included,fixture,Official FIFA fixture,60,3,0,0,12439829.05
+fifwc-par-aus-2026-06-25-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,60,17,0,0,1826062.28
+fifwc-par-aus-2026-06-25-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,60,3,0,0,37505.87
+fifwc-par-aus-2026-06-25-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,60,3,0,0,262631.03
+fifwc-par-aus-2026-06-25-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,60,42,0,0,4408939.38
+fifwc-par-aus-2026-06-25-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,60,189,0,0,22528.59
+fifwc-par-aus-2026-06-25-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,60,3,0,0,6336.98
+fifwc-par-aus-2026-06-25-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,60,21,0,0,330704.11
+fifwc-par-fra-2026-07-04,soccer-fifwc,included,fixture,Official FIFA fixture,89,3,0,0,23394960.85
+fifwc-par-fra-2026-07-04-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,89,17,0,0,11223451.67
+fifwc-par-fra-2026-07-04-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,89,3,0,0,341366.83
+fifwc-par-fra-2026-07-04-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,89,3,0,0,2336302.81
+fifwc-par-fra-2026-07-04-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,89,45,0,0,49620703.99
+fifwc-par-fra-2026-07-04-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,89,128,0,0,1922528.06
+fifwc-par-fra-2026-07-04-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,89,3,0,0,169712.41
+fifwc-par-fra-2026-07-04-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,89,21,0,0,1007879.29
+fifwc-prt-cdr-2026-06-17,soccer-fifwc,included,fixture,Official FIFA fixture,23,3,0,0,23657186.04
+fifwc-prt-cdr-2026-06-17-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,23,17,0,0,4389217.48
+fifwc-prt-cdr-2026-06-17-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,23,3,0,0,137581.21
+fifwc-prt-cdr-2026-06-17-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,23,3,0,0,944376.09
+fifwc-prt-cdr-2026-06-17-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,23,34,0,0,18886217.41
+fifwc-prt-cdr-2026-06-17-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,23,303,0,0,1004716.22
+fifwc-prt-cdr-2026-06-17-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,23,3,0,0,68949.32
+fifwc-prt-cdr-2026-06-17-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,23,22,0,0,482003.17
+fifwc-prt-esp-2026-07-06,soccer-fifwc,included,fixture,Official FIFA fixture,93,3,0,0,32052597.95
+fifwc-prt-esp-2026-07-06-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,93,17,0,0,15050063.94
+fifwc-prt-esp-2026-07-06-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,93,3,0,0,258219.87
+fifwc-prt-esp-2026-07-06-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,93,3,0,0,864934.27
+fifwc-prt-esp-2026-07-06-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,93,45,0,0,36730690.39
+fifwc-prt-esp-2026-07-06-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,93,269,0,0,1464174.42
+fifwc-prt-esp-2026-07-06-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,93,3,0,0,31016.31
+fifwc-prt-esp-2026-07-06-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,93,21,0,0,1485938.84
+fifwc-prt-hrv-2026-07-02,soccer-fifwc,included,fixture,Official FIFA fixture,83,3,0,0,31789704.96
+fifwc-prt-hrv-2026-07-02-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,83,17,0,0,9369922.8
+fifwc-prt-hrv-2026-07-02-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,83,3,0,0,223905.33
+fifwc-prt-hrv-2026-07-02-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,83,3,0,0,865410.43
+fifwc-prt-hrv-2026-07-02-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,83,45,0,0,25233558.27
+fifwc-prt-hrv-2026-07-02-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,83,235,0,0,815588.89
+fifwc-prt-hrv-2026-07-02-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,83,3,0,0,162042.56
+fifwc-prt-hrv-2026-07-02-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,83,22,0,0,868798.05
+fifwc-prt-uzb-2026-06-23,soccer-fifwc,included,fixture,Official FIFA fixture,47,3,0,0,17781389.4
+fifwc-prt-uzb-2026-06-23-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,47,17,0,0,3209849.88
+fifwc-prt-uzb-2026-06-23-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,47,3,0,0,201129.1
+fifwc-prt-uzb-2026-06-23-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,47,3,0,0,657575.62
+fifwc-prt-uzb-2026-06-23-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,47,42,0,0,20845634.49
+fifwc-prt-uzb-2026-06-23-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,47,284,1,0,1144750.77
+fifwc-prt-uzb-2026-06-23-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,47,3,0,0,81879.9
+fifwc-prt-uzb-2026-06-23-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,47,21,0,0,752211.22
+fifwc-qat-che-2026-06-13,soccer-fifwc,included,fixture,Official FIFA fixture,8,3,0,0,15599199.6
+fifwc-qat-che-2026-06-13-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,8,17,0,0,1718301.87
+fifwc-qat-che-2026-06-13-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,8,3,0,0,181188.26
+fifwc-qat-che-2026-06-13-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,8,3,0,0,683077.53
+fifwc-qat-che-2026-06-13-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,8,39,0,0,13943172.24
+fifwc-qat-che-2026-06-13-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,8,406,0,0,85841.46
+fifwc-qat-che-2026-06-13-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,8,3,0,0,12918.27
+fifwc-qat-che-2026-06-13-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,8,23,0,0,238166.11
+fifwc-rsa-can-2026-06-28,soccer-fifwc,included,fixture,Official FIFA fixture,73,3,0,0,44070468.26
+fifwc-rsa-can-2026-06-28-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,73,17,0,0,3680375.17
+fifwc-rsa-can-2026-06-28-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,73,3,0,0,138640.54
+fifwc-rsa-can-2026-06-28-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,73,3,0,0,887219.65
+fifwc-rsa-can-2026-06-28-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,73,43,0,0,11172952.0
+fifwc-rsa-can-2026-06-28-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,73,237,0,0,202160.35
+fifwc-rsa-can-2026-06-28-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,73,3,0,0,32996.44
+fifwc-rsa-can-2026-06-28-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,73,22,0,0,1010666.18
+fifwc-rsa-kr-2026-06-24,soccer-fifwc,included,fixture,Official FIFA fixture,54,3,0,0,24555832.42
+fifwc-rsa-kr-2026-06-24-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,54,17,0,0,1314053.36
+fifwc-rsa-kr-2026-06-24-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,54,3,0,0,50767.08
+fifwc-rsa-kr-2026-06-24-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,54,3,0,0,344682.81
+fifwc-rsa-kr-2026-06-24-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,54,42,0,0,6789469.06
+fifwc-rsa-kr-2026-06-24-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,54,197,0,0,74573.2
+fifwc-rsa-kr-2026-06-24-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,54,3,0,0,16079.79
+fifwc-rsa-kr-2026-06-24-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,54,18,0,0,462770.77
+fifwc-sco-bra-2026-06-24,soccer-fifwc,included,fixture,Official FIFA fixture,49,3,0,0,11869748.78
+fifwc-sco-bra-2026-06-24-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,49,17,0,0,2212055.01
+fifwc-sco-bra-2026-06-24-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,49,3,0,0,37198.6
+fifwc-sco-bra-2026-06-24-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,49,3,0,0,486332.01
+fifwc-sco-bra-2026-06-24-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,49,42,0,0,13984725.32
+fifwc-sco-bra-2026-06-24-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,49,171,0,0,415112.93
+fifwc-sco-bra-2026-06-24-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,49,3,0,0,130788.35
+fifwc-sco-bra-2026-06-24-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,49,21,0,0,307228.2
+fifwc-sco-mar-2026-06-19,soccer-fifwc,included,fixture,Official FIFA fixture,30,3,0,0,21588116.5
+fifwc-sco-mar-2026-06-19-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,30,17,0,0,1612761.07
+fifwc-sco-mar-2026-06-19-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,30,3,0,0,97230.02
+fifwc-sco-mar-2026-06-19-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,30,3,0,0,432550.21
+fifwc-sco-mar-2026-06-19-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,30,42,0,0,9251895.3
+fifwc-sco-mar-2026-06-19-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,30,302,0,0,139278.95
+fifwc-sco-mar-2026-06-19-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,30,3,0,0,27939.55
+fifwc-sco-mar-2026-06-19-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,30,21,0,0,360004.87
+fifwc-sen-irq-2026-06-26,soccer-fifwc,included,fixture,Official FIFA fixture,62,3,0,0,5879645.19
+fifwc-sen-irq-2026-06-26-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,62,17,0,0,1265261.51
+fifwc-sen-irq-2026-06-26-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,62,3,0,0,36214.19
+fifwc-sen-irq-2026-06-26-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,62,3,0,0,355730.23
+fifwc-sen-irq-2026-06-26-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,62,42,0,0,12308117.73
+fifwc-sen-irq-2026-06-26-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,62,248,0,0,79574.34
+fifwc-sen-irq-2026-06-26-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,62,3,0,0,31818.56
+fifwc-sen-irq-2026-06-26-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,62,23,0,0,444790.52
+fifwc-swe-tun-2026-06-14,soccer-fifwc,included,fixture,Official FIFA fixture,12,3,0,0,21842942.2
+fifwc-swe-tun-2026-06-14-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,12,17,0,0,1316345.58
+fifwc-swe-tun-2026-06-14-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,12,3,0,0,55533.61
+fifwc-swe-tun-2026-06-14-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,12,3,0,0,193262.15
+fifwc-swe-tun-2026-06-14-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,12,33,0,0,5890841.64
+fifwc-swe-tun-2026-06-14-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,12,368,0,0,69490.86
+fifwc-swe-tun-2026-06-14-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,12,3,0,0,13128.15
+fifwc-swe-tun-2026-06-14-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,12,22,0,0,120679.1
+fifwc-tun-jpn-2026-06-21,soccer-fifwc,included,fixture,Official FIFA fixture,36,3,0,0,22166891.28
+fifwc-tun-jpn-2026-06-21-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,36,17,0,0,2283496.91
+fifwc-tun-jpn-2026-06-21-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,36,3,0,0,91537.13
+fifwc-tun-jpn-2026-06-21-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,36,3,0,0,568201.8
+fifwc-tun-jpn-2026-06-21-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,36,42,0,0,16068295.89
+fifwc-tun-jpn-2026-06-21-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,36,266,0,0,74503.06
+fifwc-tun-jpn-2026-06-21-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,36,3,0,0,82218.68
+fifwc-tun-jpn-2026-06-21-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,36,22,3,0,453484.3
+fifwc-tun-nld-2026-06-25,soccer-fifwc,included,fixture,Official FIFA fixture,58,3,0,0,10163712.48
+fifwc-tun-nld-2026-06-25-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,58,17,0,0,1166455.48
+fifwc-tun-nld-2026-06-25-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,58,3,0,0,49773.83
+fifwc-tun-nld-2026-06-25-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,58,3,0,0,454147.7
+fifwc-tun-nld-2026-06-25-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,58,42,0,0,10469470.14
+fifwc-tun-nld-2026-06-25-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,58,207,0,0,150331.7
+fifwc-tun-nld-2026-06-25-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,58,3,0,0,49939.68
+fifwc-tun-nld-2026-06-25-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,58,21,0,0,334766.83
+fifwc-tur-par-2026-06-19,soccer-fifwc,included,fixture,Official FIFA fixture,31,3,0,0,32637786.58
+fifwc-tur-par-2026-06-19-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,31,17,0,0,1852940.13
+fifwc-tur-par-2026-06-19-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,31,3,0,0,52592.92
+fifwc-tur-par-2026-06-19-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,31,3,0,0,490468.13
+fifwc-tur-par-2026-06-19-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,31,42,0,0,7396051.3
+fifwc-tur-par-2026-06-19-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,31,273,0,0,59474.01
+fifwc-tur-par-2026-06-19-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,31,3,0,0,10124.36
+fifwc-tur-par-2026-06-19-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,31,21,0,0,525614.29
+fifwc-tur-usa-2026-06-25,soccer-fifwc,included,fixture,Official FIFA fixture,59,3,0,0,47095247.47
+fifwc-tur-usa-2026-06-25-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,59,17,0,0,2058509.83
+fifwc-tur-usa-2026-06-25-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,59,3,0,0,54250.38
+fifwc-tur-usa-2026-06-25-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,59,3,0,0,475144.76
+fifwc-tur-usa-2026-06-25-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,59,42,0,0,9097605.04
+fifwc-tur-usa-2026-06-25-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,59,228,0,0,143898.82
+fifwc-tur-usa-2026-06-25-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,59,3,0,0,52762.53
+fifwc-tur-usa-2026-06-25-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,59,21,0,0,302861.89
+fifwc-ury-cvi-2026-06-21,soccer-fifwc,included,fixture,Official FIFA fixture,37,3,0,0,23415028.62
+fifwc-ury-cvi-2026-06-21-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,37,17,0,0,2121434.01
+fifwc-ury-cvi-2026-06-21-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,37,3,0,0,101596.19
+fifwc-ury-cvi-2026-06-21-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,37,3,0,0,942914.04
+fifwc-ury-cvi-2026-06-21-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,37,42,0,0,15784914.74
+fifwc-ury-cvi-2026-06-21-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,37,271,0,0,109566.51
+fifwc-ury-cvi-2026-06-21-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,37,3,0,0,37771.59
+fifwc-ury-cvi-2026-06-21-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,37,23,0,0,808217.74
+fifwc-ury-esp-2026-06-26,soccer-fifwc,included,fixture,Official FIFA fixture,66,3,0,0,28519284.64
+fifwc-ury-esp-2026-06-26-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,66,17,0,0,2179411.43
+fifwc-ury-esp-2026-06-26-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,66,3,0,0,112069.16
+fifwc-ury-esp-2026-06-26-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,66,3,0,0,499693.44
+fifwc-ury-esp-2026-06-26-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,66,42,0,0,13311506.88
+fifwc-ury-esp-2026-06-26-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,66,215,0,0,276624.18
+fifwc-ury-esp-2026-06-26-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,66,3,0,0,74447.76
+fifwc-ury-esp-2026-06-26-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,66,23,0,0,691630.43
+fifwc-usa-aus-2026-06-19,soccer-fifwc,included,fixture,Official FIFA fixture,32,3,0,0,21916436.52
+fifwc-usa-aus-2026-06-19-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,32,17,0,0,3049886.08
+fifwc-usa-aus-2026-06-19-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,32,3,0,0,137059.98
+fifwc-usa-aus-2026-06-19-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,32,3,0,0,659634.21
+fifwc-usa-aus-2026-06-19-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,32,42,0,0,14477559.78
+fifwc-usa-aus-2026-06-19-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,32,284,0,0,417496.18
+fifwc-usa-aus-2026-06-19-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,32,3,0,0,126952.73
+fifwc-usa-aus-2026-06-19-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,32,22,0,0,759705.21
+fifwc-usa-bel-2026-07-06,soccer-fifwc,included,fixture,Official FIFA fixture,94,3,0,0,29800869.28
+fifwc-usa-bel-2026-07-06-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,94,17,0,0,12293204.54
+fifwc-usa-bel-2026-07-06-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,94,3,0,0,462654.31
+fifwc-usa-bel-2026-07-06-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,94,3,0,0,1215523.53
+fifwc-usa-bel-2026-07-06-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,94,45,0,0,42128426.18
+fifwc-usa-bel-2026-07-06-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,94,295,0,0,627995.56
+fifwc-usa-bel-2026-07-06-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,94,3,0,0,146985.03
+fifwc-usa-bel-2026-07-06-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,94,21,0,0,1850641.25
+fifwc-usa-bih-2026-07-01,soccer-fifwc,included,fixture,Official FIFA fixture,81,3,0,0,18782283.47
+fifwc-usa-bih-2026-07-01-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,81,17,0,0,6243600.84
+fifwc-usa-bih-2026-07-01-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,81,3,0,0,200213.47
+fifwc-usa-bih-2026-07-01-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,81,3,0,0,1934437.91
+fifwc-usa-bih-2026-07-01-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,81,45,0,0,22200041.56
+fifwc-usa-bih-2026-07-01-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,81,233,0,0,518640.81
+fifwc-usa-bih-2026-07-01-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,81,3,0,0,129628.23
+fifwc-usa-bih-2026-07-01-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,81,23,0,0,1036920.29
+fifwc-usa-par-2026-06-12,soccer-fifwc,included,fixture,Official FIFA fixture,4,3,0,0,39314225.77
+fifwc-usa-par-2026-06-12-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,4,17,0,0,1797843.27
+fifwc-usa-par-2026-06-12-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,4,3,0,0,167654.34
+fifwc-usa-par-2026-06-12-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,4,3,0,0,167037.47
+fifwc-usa-par-2026-06-12-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,4,33,0,0,8031504.55
+fifwc-usa-par-2026-06-12-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,4,379,0,0,45354.6
+fifwc-usa-par-2026-06-12-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,4,3,0,0,17359.97
+fifwc-usa-par-2026-06-12-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,4,22,0,0,257233.13
+fifwc-uzb-col-2026-06-17,soccer-fifwc,included,fixture,Official FIFA fixture,24,3,0,0,23171176.32
+fifwc-uzb-col-2026-06-17-exact-score,soccer-fifwc,included,fixture,Official FIFA fixture,24,17,0,0,2106606.04
+fifwc-uzb-col-2026-06-17-first-to-score,soccer-fifwc,included,fixture,Official FIFA fixture,24,3,0,0,35143.58
+fifwc-uzb-col-2026-06-17-halftime-result,soccer-fifwc,included,fixture,Official FIFA fixture,24,3,0,0,363452.59
+fifwc-uzb-col-2026-06-17-more-markets,soccer-fifwc,included,fixture,Official FIFA fixture,24,42,0,0,11342356.32
+fifwc-uzb-col-2026-06-17-player-props,soccer-fifwc,included,fixture,Official FIFA fixture,24,273,0,0,131600.54
+fifwc-uzb-col-2026-06-17-second-half-result,soccer-fifwc,included,fixture,Official FIFA fixture,24,3,0,0,22937.38
+fifwc-uzb-col-2026-06-17-total-corners,soccer-fifwc,included,fixture,Official FIFA fixture,24,22,0,0,256953.95
+how-many-world-cup-matches-will-trump-attend-20260610185739769,,excluded,outside_scope,Attendance,,4,0,0,283127.72
+httpsae-pic-a1ptaliexpress-mediaptcomkfs2ddfd0261cef448e9339d35f0b505603mptjpg,,excluded,outside_scope,Equipment brand,,32,0,0,17601.54
+iran-removed-from-world-cup-by,,included,tournament,Team participation: removal from the tournament (Kalshi KXWCIRAN),,3,1,0,285558.64
+president-trump-to-attend-usa-opening-match-20260607163739001,,excluded,outside_scope,Attendance,,1,0,0,174566.76
+president-trump-to-attend-world-cup-final-20260608151958168,,excluded,outside_scope,Attendance,,1,1,0,0
+president-trump-to-attend-world-cup-final-20260608152749044,,excluded,outside_scope,Attendance,,1,0,0,1538609.97
+uefa-wc-qualifying-group-a-winner,,excluded,outside_scope,Competition qualifiers,,5,0,0,83144.64
+uefa-wc-qualifying-group-b-winner,,excluded,outside_scope,Competition qualifiers,,5,0,0,66991.35
+uefa-wc-qualifying-group-d-winner,,excluded,outside_scope,Competition qualifiers,,5,0,0,58015.92
+uefa-wc-qualifying-group-f-winner,,excluded,outside_scope,Competition qualifiers,,5,0,0,34769.59
+uefa-wc-qualifying-group-g-winner,,excluded,outside_scope,Competition qualifiers,,6,0,0,52369.23
+uefa-wc-qualifying-group-i-winner,,excluded,outside_scope,Competition qualifiers,,6,0,0,90290.16
+uefa-wc-qualifying-group-j-winner,,excluded,outside_scope,Competition qualifiers,,5,0,0,41075.35
+uefa-wc-qualifying-group-k-winner,,excluded,outside_scope,Competition qualifiers,,5,0,0,39881.51
+what-songs-will-future-perform-at-the-2026-world-cup-opening-ceremony-20260612140434603,,excluded,outside_scope,Halftime or ceremony entertainment,,17,0,0,14652.11
+what-will-the-announcers-say-during-argentina-vs-austria-world-cup-match-20260619205628100,world-cup-mentions,excluded,outside_scope,Broadcast mentions,,23,0,0,37324.48
+what-will-the-announcers-say-during-argentina-vs-cape-verde-world-cup-match-20260702193236394,world-cup-mentions,excluded,outside_scope,Broadcast mentions,,22,0,0,22980.98
+what-will-the-announcers-say-during-argentina-vs-egypt-world-cup-match-20260706213505710,world-cup-mentions,excluded,outside_scope,Broadcast mentions,,23,0,0,87333.36
+what-will-the-announcers-say-during-argentina-vs-spain-world-cup-match-20260716154956883,world-cup-mentions,excluded,outside_scope,Broadcast mentions,,48,0,0,343301.16
+what-will-the-announcers-say-during-argentina-vs-switzerland-world-cup-match-20260710010819062,world-cup-mentions,excluded,outside_scope,Broadcast mentions,,25,0,0,34161.47
+what-will-the-announcers-say-during-australia-vs-egypt-world-cup-match-20260702193032572,world-cup-mentions,excluded,outside_scope,Broadcast mentions,,24,0,0,33919.73
+what-will-the-announcers-say-during-belgium-vs-senegal-world-cup-match-20260630163231836,world-cup-mentions,excluded,outside_scope,Broadcast mentions,,24,0,0,20787.06
+what-will-the-announcers-say-during-brazil-vs-haiti-world-cup-match-20260618174913939,world-cup-mentions,excluded,outside_scope,Broadcast mentions,,23,0,0,62409.34
+what-will-the-announcers-say-during-brazil-vs-japan-world-cup-match-20260628222816155,world-cup-mentions,excluded,outside_scope,Broadcast mentions,,17,0,0,9162.66
+what-will-the-announcers-say-during-brazil-vs-norway-world-cup-match-20260705030913011,world-cup-mentions,excluded,outside_scope,Broadcast mentions,,27,0,0,25247.86
+what-will-the-announcers-say-during-canada-vs-morocco-world-cup-match-20260703211749560,world-cup-mentions,excluded,outside_scope,Broadcast mentions,,25,0,0,38662.58
+what-will-the-announcers-say-during-canada-vs-qatar-world-cup-match-20260616212315907,world-cup-mentions,excluded,outside_scope,Broadcast mentions,,23,0,0,37979.41
+what-will-the-announcers-say-during-colombia-vs-ghana-world-cup-match-20260702193402301,world-cup-mentions,excluded,outside_scope,Broadcast mentions,,26,0,0,33058.8
+what-will-the-announcers-say-during-colombia-vs-portugal-world-cup-match-20260625200716062,world-cup-mentions,excluded,outside_scope,Broadcast mentions,,25,0,0,48972.37
+what-will-the-announcers-say-during-croatia-vs-ghana-world-cup-match-20260625200258781,world-cup-mentions,excluded,outside_scope,Broadcast mentions,,25,0,0,35115.94
+what-will-the-announcers-say-during-czechia-vs-mexico-world-cup-match-20260623165221417,world-cup-mentions,excluded,outside_scope,Broadcast mentions,,28,0,0,51954.59
+what-will-the-announcers-say-during-czechia-vs-south-africa-world-cup-match-20260616211455603,world-cup-mentions,excluded,outside_scope,Broadcast mentions,,23,0,0,40298.89
+what-will-the-announcers-say-during-ecuador-vs-germany-world-cup-match-20260623170859448,world-cup-mentions,excluded,outside_scope,Broadcast mentions,,28,0,0,38835.57
+what-will-the-announcers-say-during-england-vs-argentina-world-cup-match-20260713142905961,world-cup-mentions,excluded,outside_scope,Broadcast mentions,,21,0,0,41830.58
+what-will-the-announcers-say-during-england-vs-croatia-world-cup-match-20260615191512839,world-cup-mentions,excluded,outside_scope,Broadcast mentions,,21,0,0,104876.63
+what-will-the-announcers-say-during-england-vs-dr-congo-world-cup-match-20260630163043849,world-cup-mentions,excluded,outside_scope,Broadcast mentions,,23,0,0,26364.6
+what-will-the-announcers-say-during-england-vs-ghana-world-cup-match-20260622180729185,world-cup-mentions,excluded,outside_scope,Broadcast mentions,,23,0,0,48815.7
+what-will-the-announcers-say-during-france-vs-england-world-cup-match-20260716154316357,world-cup-mentions,excluded,outside_scope,Broadcast mentions,,43,0,0,189295.56
+what-will-the-announcers-say-during-france-vs-iraq-world-cup-match-20260619205859887,world-cup-mentions,excluded,outside_scope,Broadcast mentions,,23,0,0,31717.85
+what-will-the-announcers-say-during-france-vs-morocco-world-cup-match-20260708172420728,world-cup-mentions,excluded,outside_scope,Broadcast mentions,,27,0,0,35856.07
+what-will-the-announcers-say-during-france-vs-spain-world-cup-match-20260713142716360,world-cup-mentions,excluded,outside_scope,Broadcast mentions,,22,0,0,28667.12
+what-will-the-announcers-say-during-france-vs-sweden-world-cup-match-20260629195343481,world-cup-mentions,excluded,outside_scope,Broadcast mentions,,24,0,0,16619.71
+what-will-the-announcers-say-during-germany-vs-ivory-coast-world-cup-match-20260618175650559,world-cup-mentions,excluded,outside_scope,Broadcast mentions,,23,0,0,47634.75
+what-will-the-announcers-say-during-germany-vs-paraguay-world-cup-match-20260629141841171,world-cup-mentions,excluded,outside_scope,Broadcast mentions,,23,0,0,23648.39
+what-will-the-announcers-say-during-ivory-coast-vs-norway-world-cup-match-20260629195139782,world-cup-mentions,excluded,outside_scope,Broadcast mentions,,24,0,0,30514.8
+what-will-the-announcers-say-during-japan-vs-sweden-world-cup-match-20260623181808616,world-cup-mentions,excluded,outside_scope,Broadcast mentions,,28,0,0,46548.09
+what-will-the-announcers-say-during-jordan-vs-argentina-world-cup-match-20260625200914111,world-cup-mentions,excluded,outside_scope,Broadcast mentions,,23,0,0,39003.78
+what-will-the-announcers-say-during-mexico-vs-ecuador-world-cup-match-20260629195525972,world-cup-mentions,excluded,outside_scope,Broadcast mentions,,23,0,0,82646.81
+what-will-the-announcers-say-during-mexico-vs-england-world-cup-match-20260705031112311,world-cup-mentions,excluded,outside_scope,Broadcast mentions,,25,0,0,78699.69
+what-will-the-announcers-say-during-mexico-vs-south-korea-world-cup-match-20260616192750388,world-cup-mentions,excluded,outside_scope,Broadcast mentions,,20,0,0,46213.59
+what-will-the-announcers-say-during-netherlands-vs-morocco-world-cup-match-20260628222741387,world-cup-mentions,excluded,outside_scope,Broadcast mentions,,20,1,0,33884.52
+what-will-the-announcers-say-during-netherlands-vs-sweden-world-cup-match-20260618175419044,world-cup-mentions,excluded,outside_scope,Broadcast mentions,,23,0,0,42873.93
+what-will-the-announcers-say-during-new-zealand-vs-belgium-world-cup-match-20260625155700521,world-cup-mentions,excluded,outside_scope,Broadcast mentions,,25,0,0,38080.55
+what-will-the-announcers-say-during-norway-vs-england-world-cup-match-20260710011543745,world-cup-mentions,excluded,outside_scope,Broadcast mentions,,24,0,0,50907.57
+what-will-the-announcers-say-during-norway-vs-france-world-cup-match-20260625155250333,world-cup-mentions,excluded,outside_scope,Broadcast mentions,,24,0,0,29344.65
+what-will-the-announcers-say-during-norway-vs-senegal-world-cup-match-20260619210023608,world-cup-mentions,excluded,outside_scope,Broadcast mentions,,23,0,0,60579.57
+what-will-the-announcers-say-during-panama-vs-england-world-cup-match-20260625200511232,world-cup-mentions,excluded,outside_scope,Broadcast mentions,,26,0,0,48661.79
+what-will-the-announcers-say-during-paraguay-vs-france-world-cup-match-20260703212206186,world-cup-mentions,excluded,outside_scope,Broadcast mentions,,26,0,0,34817.73
+what-will-the-announcers-say-during-portugal-vs-croatia-world-cup-match-20260701163643688,world-cup-mentions,excluded,outside_scope,Broadcast mentions,,21,0,0,14391.6
+what-will-the-announcers-say-during-portugal-vs-spain-world-cup-match-20260706131657686,world-cup-mentions,excluded,outside_scope,Broadcast mentions,,25,0,0,44199.12
+what-will-the-announcers-say-during-portugal-vs-uzbekistan-world-cup-match-20260622180548243,world-cup-mentions,excluded,outside_scope,Broadcast mentions,,23,0,0,57889.17
+what-will-the-announcers-say-during-scotland-vs-brazil-world-cup-match-20260623164946819,world-cup-mentions,excluded,outside_scope,Broadcast mentions,,28,0,0,58620.9
+what-will-the-announcers-say-during-south-africa-vs-canada-world-cup-match-20260626193058356,world-cup-mentions,excluded,outside_scope,Broadcast mentions,,23,0,0,19099.73
+what-will-the-announcers-say-during-south-africa-vs-south-korea-world-cup-match-20260623170032867,world-cup-mentions,excluded,outside_scope,Broadcast mentions,,28,0,0,40661.32
+what-will-the-announcers-say-during-spain-vs-austria-world-cup-match-20260701163439234,world-cup-mentions,excluded,outside_scope,Broadcast mentions,,24,0,0,105201.28
+what-will-the-announcers-say-during-spain-vs-belgium-world-cup-match-20260708215901491,world-cup-mentions,excluded,outside_scope,Broadcast mentions,,25,0,0,71900.5
+what-will-the-announcers-say-during-spain-vs-saudi-arabia-world-cup-match-20260618180504213,world-cup-mentions,excluded,outside_scope,Broadcast mentions,,23,0,0,46622.99
+what-will-the-announcers-say-during-switzerland-vs-algeria-world-cup-match-20260701163843808,world-cup-mentions,excluded,outside_scope,Broadcast mentions,,21,0,0,22163.37
+what-will-the-announcers-say-during-switzerland-vs-canada-world-cup-match-20260623164645854,world-cup-mentions,excluded,outside_scope,Broadcast mentions,,28,0,0,57330.08
+what-will-the-announcers-say-during-switzerland-vs-colombia-world-cup-match-20260706213736115,world-cup-mentions,excluded,outside_scope,Broadcast mentions,,21,0,0,32963.6
+what-will-the-announcers-say-during-turkiye-vs-usa-world-cup-match-20260623182414456,world-cup-mentions,excluded,outside_scope,Broadcast mentions,,28,0,0,31021.94
+what-will-the-announcers-say-during-uruguay-vs-spain-world-cup-match-20260625155522921,world-cup-mentions,excluded,outside_scope,Broadcast mentions,,24,0,0,33016.97
+what-will-the-announcers-say-during-usa-vs-australia-world-cup-match-20260619150746559,world-cup-mentions,excluded,outside_scope,Broadcast mentions,,20,0,0,34829.04
+what-will-the-announcers-say-during-usa-vs-belgium-world-cup-match-20260706134348062,world-cup-mentions,excluded,outside_scope,Broadcast mentions,,25,0,0,111339.83
+what-will-the-announcers-say-during-usa-vs-bosnia-herzegovina-world-cup-match-20260630163538524,world-cup-mentions,excluded,outside_scope,Broadcast mentions,,25,0,0,29158.51
+what-will-the-announcers-say-during-usa-vs-paraguay-world-cup-match,world-cup-mentions,excluded,outside_scope,Broadcast mentions,,24,0,0,38350.35
+which-continent-will-win-the-world-cup,,included,tournament,Attribute of the tournament winner,,7,0,0,10800566.16
+will-a-nation-that-has-never-won-the-world-cup-win-in-2026-20260605003149811,,included,tournament,Attribute of the tournament winner,,1,0,0,1694606.74
+will-any-team-participate-in-3-penalty-shootouts-in-the-knockout-phase-20260609220918856,,included,tournament,Tournament match or penalty count,,1,0,0,14862.71
+will-british-or-norwegian-airways-swap-logos-on-instagram-20260710162631182,,excluded,outside_scope,Off-pitch novelty,,1,0,0,6591.44
+will-fifa-sell-equity-in-the-world-cup-in-2026-20260731200630377,,excluded,outside_scope,Off-pitch novelty,,1,1,0,3317.95
+will-iran-play-in-the-world-cup,,included,tournament,"Player participation in the tournament, a match or the starting lineup",,1,0,0,634687.03
+will-lamine-yamal-play-in-the-world-cup,,included,tournament,"Player participation in the tournament, a match or the starting lineup",,1,0,0,16094.11
+will-lionel-messi-play-in-the-world-cup,,included,tournament,"Player participation in the tournament, a match or the starting lineup",,1,0,0,304606.28
+will-messi-and-ronaldo-shake-hands-during-world-cup-20260609221211643,,excluded,outside_scope,Off-pitch novelty,,1,0,0,227259.44
+will-messi-ronaldo-or-neymar-advance-furthest-in-the-world-cup,,included,tournament,Furthest tournament progress of three players' teams,,4,0,0,87456.46
+will-neymar-play-in-the-world-cup,,included,tournament,"Player participation in the tournament, a match or the starting lineup",,1,0,0,3533769.48
+will-ronaldo-cry-at-the-world-cup-20260604013616610,,excluded,outside_scope,Off-pitch novelty,,1,0,0,89210513.79
+will-trump-be-in-the-wc-champions-photo-20260608152527021,,excluded,outside_scope,Off-pitch novelty,,1,0,0,26990137.75
+world-cup-2030-location-of-final-20260805200159829,,excluded,outside_scope,Hosting or location of a future edition (2030),,5,5,0,370542.7
+world-cup-2nd-place-finish-20260713185633181,,included,tournament,Final placing,,7,0,0,35900.71
+world-cup-3rd-place-finish-20260713190252671,,included,tournament,Final placing,,7,0,0,451379.47
+world-cup-3rd-place-game-exact-matchup-20260708194423346,,included,tournament,Team meeting or exact matchup in the tournament,,17,0,0,63867.36
+world-cup-4th-place-finish-20260713190429234,,included,tournament,Final placing,,7,0,0,134869.84
+world-cup-algeria-stage-of-elimination,,included,tournament,Stage of elimination,,8,0,0,46397.91
+world-cup-any-player-to-score-a-hat-trick-20260608155042800,,included,tournament,Player scoring outcome,,1,0,0,30302.89
+world-cup-any-team-to-score-10-goals-in-the-group-stage-20260608154723970,,included,tournament,Group-stage result,,1,0,0,55207.31
+world-cup-argentina-stage-of-elimination,,included,tournament,Stage of elimination,,8,0,0,595285.99
+world-cup-australia-stage-of-elimination,,included,tournament,Stage of elimination,,8,0,0,47706.61
+world-cup-austria-stage-of-elimination,,included,tournament,Stage of elimination,,8,0,0,32778.7
+world-cup-belgium-stage-of-elimination,,included,tournament,Stage of elimination,,8,0,0,575759.27
+world-cup-boot-brand-worn-by-golden-ball-winner-20260623194803363,,excluded,outside_scope,Equipment brand,,17,0,0,11102.32
+world-cup-boot-sponsor-worn-by-golden-boot-winner-20260623194235153,,excluded,outside_scope,Equipment brand,,17,0,0,7224.2
+world-cup-bosnia-herzegovina-stage-of-elimination,,included,tournament,Stage of elimination,,8,0,0,59288.52
+world-cup-brazil-stage-of-elimination,,included,tournament,Stage of elimination,,8,0,0,159364.69
+world-cup-bronze-ball-winner-20260603194938828,,included,tournament,Individual tournament award,,41,0,0,112963.55
+world-cup-bronze-boot-winner-20260603200444388,,included,tournament,Individual tournament award,,41,0,0,49649.42
+world-cup-canada-stage-of-elimination,,included,tournament,Stage of elimination,,8,0,0,122922.34
+world-cup-cape-verde-stage-of-elimination,,included,tournament,Stage of elimination,,8,0,0,327325.97
+world-cup-christian-pulisic-goals-20260611150637005,,included,tournament,Player tournament goal total,,6,0,0,27393.6
+world-cup-colombia-stage-of-elimination,,included,tournament,Stage of elimination,,8,0,0,98962.89
+world-cup-continent-to-score-the-most-goals-20260612155037505,,included,tournament,Tournament statistic or award,,7,0,0,40812.4
+world-cup-cristiano-ronaldo-goals-20260611144401925,,included,tournament,Player tournament goal total,,6,0,0,116492.4
+world-cup-croatia-stage-of-elimination,,included,tournament,Stage of elimination,,8,0,0,84158.4
+world-cup-curacao-stage-of-elimination,,included,tournament,Stage of elimination,,8,0,0,22134.82
+world-cup-czechia-stage-of-elimination,,included,tournament,Stage of elimination,,8,0,0,40925.84
+world-cup-dr-congo-stage-of-elimination,,included,tournament,Stage of elimination,,8,0,0,53775.33
+world-cup-ecuador-stage-of-elimination,,included,tournament,Stage of elimination,,8,0,0,60656.64
+world-cup-egypt-stage-of-elimination,,included,tournament,Stage of elimination,,8,0,0,517877.17
+world-cup-england-stage-of-elimination,,included,tournament,Stage of elimination,,8,0,0,426326.28
+world-cup-erling-haaland-goals-20260611150914296,,included,tournament,Player tournament goal total,,12,0,0,182965.36
+world-cup-fair-play-award-winner-20260603201520240,,included,tournament,Tournament statistic or award,,54,0,0,437427.13
+world-cup-fastest-goal-in-a-final-record-broken-20260609182956386,,included,tournament,Tournament or match record,,1,0,0,25156.24
+world-cup-fastest-goal-record-broken-20260609182449163,,included,tournament,Tournament or match record,,1,0,0,57654.58
+world-cup-final-any-player-to-score-a-hat-trick-20260716194352297,,included,tournament,Event within the final match,,1,0,0,5809.5
+world-cup-final-argentina-penalty-shootout-result-20260716212948261,,included,tournament,Event within the final match,,11,0,11,5518.25
+world-cup-final-first-bts-song-at-halftime-show-20260716220751668,,excluded,outside_scope,Halftime or ceremony entertainment,,41,0,0,26159.63
+world-cup-final-first-justin-bieber-song-at-halftime-show-20260716221214663,,excluded,outside_scope,Halftime or ceremony entertainment,,43,0,0,28998.39
+world-cup-final-first-madonna-song-at-halftime-show-20260716221826786,,excluded,outside_scope,Halftime or ceremony entertainment,,38,0,0,29871.59
+world-cup-final-first-shakira-song-at-halftime-show-20260716215613728,,excluded,outside_scope,Halftime or ceremony entertainment,,37,0,0,40897.43
+world-cup-final-get-in-ticket-price-20260716200417439,,excluded,outside_scope,Off-pitch novelty,,8,0,0,5193.25
+world-cup-final-method-of-victory-20260716201406507,,included,tournament,Event within the final match,,7,0,0,32414.15
+world-cup-final-penalty-shootout-exact-score-20260716210757405,,included,tournament,Event within the final match,,36,0,0,60897.01
+world-cup-final-spain-penalty-shootout-result-20260716212631275,,included,tournament,Event within the final match,,11,0,11,6819.58
+world-cup-final-uptspt-viewership-20260717004559442,,excluded,outside_scope,Broadcast viewership,,9,0,0,1788104.18
+world-cup-final-us-national-anthem-length-20260717022827392,,excluded,outside_scope,Off-pitch novelty,,9,0,0,10879.07
+world-cup-final-weather-delay-20260716194025806,,excluded,outside_scope,Event scheduling (weather or delay),,1,0,0,17727.41
+world-cup-final-who-will-attend-20260716193357114,,excluded,outside_scope,Attendance,,28,0,0,133590.05
+world-cup-finals-coin-toss-result-20260716230203068,,excluded,outside_scope,Pre-match ceremony (coin toss),,1,0,0,20111.66
+world-cup-finals-exact-matchup-20260708195422328,,included,tournament,Team meeting or exact matchup in the tournament,,17,0,0,362916.45
+world-cup-finals-final-score-even-or-odd-20260716181904984,,included,tournament,Event within the final match,,1,0,0,2355.6
+world-cup-finals-goal-scored-during-minuteptptpt-20260716181841935,,included,tournament,Event within the final match,,8,0,0,35410.85
+world-cup-finals-own-goal-scored-20260716182124949,,included,tournament,Event within the final match,,1,0,0,5293.24
+world-cup-finals-player-of-the-match-20260716181946660,,included,tournament,Event within the final match,,55,0,0,42431.69
+world-cup-finals-player-to-miss-penalty-20260716182001120,,included,tournament,Event within the final match,,52,0,0,40948.17
+world-cup-first-penalty-made-or-missed-20260605003504799,,included,tournament,Tournament match or penalty count,,1,0,0,8463.72
+world-cup-florian-wirtz-goals-20260611145446666,,included,tournament,Player tournament goal total,,6,0,0,30607.37
+world-cup-folarin-balogun-to-play-vspt-belgium-20260702164610264,,included,tournament,"Player participation in the tournament, a match or the starting lineup",,1,0,0,499419.65
+world-cup-france-stage-of-elimination,,included,tournament,Stage of elimination,,8,0,0,356356.16
+world-cup-furthest-advancing-afc-nation,,included,tournament,Furthest advancing or worst placed nation,,11,0,0,141564.85
+world-cup-furthest-advancing-caf-nation,,included,tournament,Furthest advancing or worst placed nation,,12,0,0,216349.79
+world-cup-furthest-advancing-conmebol-nation,,included,tournament,Furthest advancing or worst placed nation,,8,0,0,73440.34
+world-cup-furthest-advancing-european-nation-978,,included,tournament,Furthest advancing or worst placed nation,,18,0,0,0
+world-cup-furthest-advancing-host-nation,,included,tournament,Furthest advancing or worst placed nation,,5,0,0,236382.02
+world-cup-furthest-advancing-non-host-concacaf-nation,,included,tournament,Furthest advancing or worst placed nation,,5,0,0,12939.67
+world-cup-furthest-advancing-uefa-nation,,included,tournament,Furthest advancing or worst placed nation,,18,0,0,684726.16
+world-cup-germany-stage-of-elimination,,included,tournament,Stage of elimination,,8,0,0,117639.13
+world-cup-ghana-stage-of-elimination,,included,tournament,Stage of elimination,,8,0,0,66257.52
+world-cup-goal-contributions-h2h-valverde-vspt-fernandes-20260604014429764,,included,tournament,Head-to-head player comparison,,1,0,0,10710.38
+world-cup-goal-contributions-h2h-vitinha-vspt-pedri-20260604014250677,,included,tournament,Head-to-head player comparison,,1,0,1,2810.18
+world-cup-goalkeeper-to-score-20260607161409835,,included,tournament,Player scoring outcome,,1,0,0,1160581.18
+world-cup-goals-h2h-dembele-vspt-olise-20260604014137377,,included,tournament,Head-to-head player comparison,,1,0,0,22178.12
+world-cup-goals-h2h-haaland-vspt-alvarez-20260604011418095,,included,tournament,Head-to-head player comparison,,1,0,0,14091.91
+world-cup-goals-h2h-messi-vspt-ronaldo-20260604005506837,,included,tournament,Head-to-head player comparison,,1,0,0,204644.96
+world-cup-goals-h2h-neymar-vspt-vinicius-jrpt-20260608184741820,,included,tournament,Head-to-head player comparison,,1,0,0,8931.13
+world-cup-goals-h2h-salah-vspt-mane-20260604011009086,,included,tournament,Head-to-head player comparison,,1,0,0,2051.24
+world-cup-goals-h2h-yamal-vspt-mbappe-20260604014012402,,included,tournament,Head-to-head player comparison,,1,0,0,18921.72
+world-cup-golden-ball-winner-20260603194031758,,included,tournament,Individual tournament award,,41,0,0,17152871.21
+world-cup-golden-boot-winner,,included,tournament,Individual tournament award,,80,0,0,76664218.34
+world-cup-golden-glove-winner-20260603195306910,,included,tournament,Individual tournament award,,41,0,0,408134.24
+world-cup-group-a-second-place-20260605143908410,,included,tournament,Group-stage result,,6,0,0,15738.07
+world-cup-group-a-winner,,included,tournament,Group-stage result,,5,0,0,1493741.31
+world-cup-group-b-last-place-20260604232643540,,included,tournament,Group-stage result,,6,0,0,54000.87
+world-cup-group-b-second-place-20260605145934706,,included,tournament,Group-stage result,,6,0,0,43725.81
+world-cup-group-b-winner,,included,tournament,Group-stage result,,5,0,0,1279804.52
+world-cup-group-c-last-place-20260604235104332,,included,tournament,Group-stage result,,6,0,0,97262.12
+world-cup-group-c-second-place-20260605150541408,,included,tournament,Group-stage result,,6,0,0,27848.3
+world-cup-group-c-winner,,included,tournament,Group-stage result,,5,0,0,1717912.41
+world-cup-group-d-last-place-20260604235452724,,included,tournament,Group-stage result,,6,0,0,80761.12
+world-cup-group-d-second-place-20260605150925317,,included,tournament,Group-stage result,,6,0,0,94540.66
+world-cup-group-d-winner,,included,tournament,Group-stage result,,5,0,0,1855123.03
+world-cup-group-e-last-place-20260604235658873,,included,tournament,Group-stage result,,6,0,0,70471.74
+world-cup-group-e-second-place-20260605151546476,,included,tournament,Group-stage result,,6,0,0,25844.86
+world-cup-group-e-winner,,included,tournament,Group-stage result,,5,0,0,1820263.62
+world-cup-group-f-second-place-20260605151832850,,included,tournament,Group-stage result,,6,0,0,10891.37
+world-cup-group-f-winner,,included,tournament,Group-stage result,,5,0,0,1260620.12
+world-cup-group-g-last-place-20260605000104252,,included,tournament,Group-stage result,,6,0,0,44722.08
+world-cup-group-g-second-place-20260605152042794,,included,tournament,Group-stage result,,6,0,0,7079.21
+world-cup-group-g-winner,,included,tournament,Group-stage result,,5,0,0,1186885.98
+world-cup-group-h-last-place-20260605000238709,,included,tournament,Group-stage result,,6,0,0,48826.57
+world-cup-group-h-second-place-20260605152236065,,included,tournament,Group-stage result,,6,0,0,33013.08
+world-cup-group-h-winner,,included,tournament,Group-stage result,,5,0,0,1157872.31
+world-cup-group-i-last-place-20260605000400141,,included,tournament,Group-stage result,,6,0,0,67665.29
+world-cup-group-i-second-place-20260605152635447,,included,tournament,Group-stage result,,6,0,0,17579.84
+world-cup-group-i-winner,,included,tournament,Group-stage result,,5,0,0,1519211.47
+world-cup-group-j-last-place-20260605000527700,,included,tournament,Group-stage result,,6,0,0,25024.53
+world-cup-group-j-second-place-20260605152843566,,included,tournament,Group-stage result,,6,0,0,31634.26
+world-cup-group-j-winner,,included,tournament,Group-stage result,,5,0,0,1389698.44
+world-cup-group-k-last-place-20260605000716522,,included,tournament,Group-stage result,,6,0,0,26324.47
+world-cup-group-k-second-place-20260605153109381,,included,tournament,Group-stage result,,6,0,0,162478.73
+world-cup-group-k-winner,,included,tournament,Group-stage result,,5,0,0,1520135.95
+world-cup-group-l-last-place-20260605000843479,,included,tournament,Group-stage result,,6,0,0,64493.57
+world-cup-group-l-second-place-20260605153257625,,included,tournament,Group-stage result,,6,0,0,20859.68
+world-cup-group-l-winner,,included,tournament,Group-stage result,,5,0,0,896468.03
+world-cup-group-of-champion-20260605001357294,,included,tournament,Group-stage result,,13,0,0,129132.18
+world-cup-haiti-stage-of-elimination,,included,tournament,Stage of elimination,,8,0,0,22402.76
+world-cup-harry-kane-goals-20260611170327342,,included,tournament,Player tournament goal total,,6,0,0,28095.8
+world-cup-highest-ranking-nation-eliminated-group-phase-20260612144757157,,included,tournament,Group-stage result,,45,0,0,247404.41
+world-cup-highest-scoring-match-record-broken-20260608191032772,,included,tournament,Tournament or match record,,1,0,0,181984.63
+world-cup-highest-scoring-team-in-group-a-group-stage-20260607165219562,,included,tournament,Group-stage result,,6,0,0,16143.47
+world-cup-highest-scoring-team-in-group-b-group-stage-20260607170417296,,included,tournament,Group-stage result,,6,0,0,33341.76
+world-cup-highest-scoring-team-in-group-c-group-stage-20260607171725404,,included,tournament,Group-stage result,,6,0,0,16366.82
+world-cup-highest-scoring-team-in-group-d-group-stage-20260607174252609,,included,tournament,Group-stage result,,6,0,0,31328.74
+world-cup-highest-scoring-team-in-group-e-group-stage-20260607175411538,,included,tournament,Group-stage result,,6,0,0,10683.8
+world-cup-highest-scoring-team-in-group-f-group-stage-20260607181421407,,included,tournament,Group-stage result,,6,0,0,18569.14
+world-cup-highest-scoring-team-in-group-g-group-stage-20260607182155294,,included,tournament,Group-stage result,,6,0,0,12920.8
+world-cup-highest-scoring-team-in-group-h-group-stage-20260607182553891,,included,tournament,Group-stage result,,6,0,0,17019.83
+world-cup-highest-scoring-team-in-group-i-group-stage-20260607183549484,,included,tournament,Group-stage result,,6,0,0,21160.77
+world-cup-highest-scoring-team-in-group-j-group-stage-20260607183918248,,included,tournament,Group-stage result,,6,0,0,13731.05
+world-cup-highest-scoring-team-in-group-k-group-stage-20260607184235011,,included,tournament,Group-stage result,,6,0,0,24090.86
+world-cup-highest-scoring-team-in-group-l-group-stage-20260607184602893,,included,tournament,Group-stage result,,6,0,0,11092.32
+world-cup-iran-stage-of-elimination,,included,tournament,Stage of elimination,,8,0,0,47469.63
+world-cup-iraq-stage-of-elimination,,included,tournament,Stage of elimination,,8,0,0,429195.46
+world-cup-ivory-coast-stage-of-elimination,,included,tournament,Stage of elimination,,8,0,0,76458.16
+world-cup-japan-stage-of-elimination,,included,tournament,Stage of elimination,,8,0,0,258500.02
+world-cup-jordan-stage-of-elimination,,included,tournament,Stage of elimination,,8,0,0,14065.54
+world-cup-julian-alvarez-goals-20260611150351743,,included,tournament,Player tournament goal total,,6,0,0,37841.44
+world-cup-kai-havertz-goals-20260611145917562,,included,tournament,Player tournament goal total,,6,0,0,471323.87
+world-cup-kylian-mbappe-goals-20260611144016735,,included,tournament,Player tournament goal total,,18,2,0,325738.44
+world-cup-lamine-yamal-goals-20260610223923587,,included,tournament,Player tournament goal total,,6,0,0,105975.4
+world-cup-largest-margin-of-victory-record-broken-20260608190334705,,included,tournament,Tournament or match record,,1,0,0,26339.0
+world-cup-lionel-messi-goals-20260611144827122,,included,tournament,Player tournament goal total,,13,0,0,507771.88
+world-cup-messi-to-score-2-penalties-20260605004829032,,included,tournament,Player scoring outcome,,1,0,0,29830.66
+world-cup-messi-to-score-a-free-kick-20260605004937388,,included,tournament,Player scoring outcome,,1,0,0,36187.02
+world-cup-mexico-stage-of-elimination,,included,tournament,Stage of elimination,,8,0,0,411587.19
+world-cup-morocco-stage-of-elimination,,included,tournament,Stage of elimination,,8,0,0,238032.46
+world-cup-most-assists,,included,tournament,Tournament statistic or award,,109,0,0,322370.12
+world-cup-most-clean-sheets-gk,,included,tournament,Tournament statistic or award,,109,0,0,81676.07
+world-cup-most-goal-contributions,,included,tournament,Tournament statistic or award,,109,0,0,192011.27
+world-cup-most-goals-record-broken-20260608192914170,,included,tournament,Tournament or match record,,1,0,0,448337.55
+world-cup-nation-of-top-goalscorer,,included,tournament,Tournament statistic or award,,54,0,0,2476537.23
+world-cup-nation-to-reach-final,,included,tournament,Nation reaches a round,,48,0,0,13924892.55
+world-cup-nation-to-reach-quarterfinals,,included,tournament,Nation reaches a round,,48,0,0,6036391.0
+world-cup-nation-to-reach-round-of-16,,included,tournament,Nation reaches a round,,48,0,0,5879379.45
+world-cup-nation-to-reach-semifinals,,included,tournament,Nation reaches a round,,48,0,0,5024375.03
+world-cup-netherlands-stage-of-elimination,,included,tournament,Stage of elimination,,8,0,0,123819.69
+world-cup-new-zealand-stage-of-elimination,,included,tournament,Stage of elimination,,8,0,0,23365.02
+world-cup-neymar-goals-20260611145103019,,included,tournament,Player tournament goal total,,6,0,0,126043.14
+world-cup-nopt-of-matches-decided-by-penalty-shootout-20260610210228234,,included,tournament,Tournament match or penalty count,,9,0,0,545080.27
+world-cup-nopt-of-matches-suspended-by-weather-protocol-20260610211248548,,excluded,outside_scope,Event scheduling (weather or delay),,9,0,0,64563.34
+world-cup-nopt-of-matches-to-go-to-extra-time-20260610205948193,,included,tournament,Tournament match or penalty count,,9,0,0,83832.19
+world-cup-norway-stage-of-elimination,,included,tournament,Stage of elimination,,8,0,0,378638.32
+world-cup-number-of-missed-penalties-20260610205749652,,included,tournament,Tournament match or penalty count,,10,0,0,1642736.06
+world-cup-number-of-var-decision-overturns-20260611151401789,,included,tournament,Tournament statistic or award,,4,0,0,8028.16
+world-cup-panama-stage-of-elimination,,included,tournament,Stage of elimination,,8,0,0,32488.18
+world-cup-paraguay-stage-of-elimination,,included,tournament,Stage of elimination,,8,0,0,122524.14
+world-cup-player-to-be-in-argentinas-starting-11-20260609174508189,,included,tournament,"Player participation in the tournament, a match or the starting lineup",,25,0,0,47357.33
+world-cup-player-to-be-in-belgiums-starting-11-20260609173841048,,included,tournament,"Player participation in the tournament, a match or the starting lineup",,26,0,0,34304.42
+world-cup-player-to-be-in-brazils-starting-11-20260609165757040,,included,tournament,"Player participation in the tournament, a match or the starting lineup",,26,0,0,93474.22
+world-cup-player-to-be-in-colombias-starting-11-20260609175650031,,included,tournament,"Player participation in the tournament, a match or the starting lineup",,26,0,0,22457.31
+world-cup-player-to-be-in-englands-starting-11-20260609175057308,,included,tournament,"Player participation in the tournament, a match or the starting lineup",,26,0,0,61144.95
+world-cup-player-to-be-in-frances-starting-11-20260609174805244,,included,tournament,"Player participation in the tournament, a match or the starting lineup",,26,0,0,62265.32
+world-cup-player-to-be-in-germanys-starting-11-20260609173245700,,included,tournament,"Player participation in the tournament, a match or the starting lineup",,26,0,0,39526.93
+world-cup-player-to-be-in-japans-starting-11-20260609171453262,,included,tournament,"Player participation in the tournament, a match or the starting lineup",,26,0,0,31440.76
+world-cup-player-to-be-in-netherlands-starting-11-20260609173022579,,included,tournament,"Player participation in the tournament, a match or the starting lineup",,27,0,0,30532.21
+world-cup-player-to-be-in-portugals-starting-11-20260609175349648,,included,tournament,"Player participation in the tournament, a match or the starting lineup",,26,0,0,49384.02
+world-cup-player-to-be-in-south-koreas-starting-11-20260609162841274,,included,tournament,"Player participation in the tournament, a match or the starting lineup",,26,26,0,0
+world-cup-player-to-be-in-spains-starting-11-20260609173606320,,included,tournament,"Player participation in the tournament, a match or the starting lineup",,26,0,0,46639.01
+world-cup-player-to-be-in-the-usas-starting-11-20260609164054571,,included,tournament,"Player participation in the tournament, a match or the starting lineup",,26,0,0,28960.15
+world-cup-player-to-make-argentina-squad,,included,tournament,Squad selection (Kalshi KXWCSQUAD),,35,0,0,29919.97
+world-cup-player-to-make-brazil-squad,,included,tournament,Squad selection (Kalshi KXWCSQUAD),,35,0,0,370528.36
+world-cup-player-to-make-england-squad,,included,tournament,Squad selection (Kalshi KXWCSQUAD),,35,0,0,152609.22
+world-cup-player-to-make-germany-squad,,included,tournament,Squad selection (Kalshi KXWCSQUAD),,35,0,0,23408.14
+world-cup-player-to-make-netherlands-squad,,included,tournament,Squad selection (Kalshi KXWCSQUAD),,35,0,0,8188.51
+world-cup-player-to-make-spain-squad,,included,tournament,Squad selection (Kalshi KXWCSQUAD),,27,0,0,58620.7
+world-cup-player-to-score,,included,tournament,Player scoring outcome,,155,1,0,1535699.92
+world-cup-portugal-stage-of-elimination,,included,tournament,Stage of elimination,,8,0,0,288786.55
+world-cup-qatar-stage-of-elimination,,included,tournament,Stage of elimination,,8,0,0,31128.77
+world-cup-ronaldo-to-score-2-penalties-20260605004524368,,included,tournament,Player scoring outcome,,1,0,0,28413.55
+world-cup-ronaldo-to-score-a-free-kick-20260605004640793,,included,tournament,Player scoring outcome,,1,0,0,138311.07
+world-cup-saudi-arabia-stage-of-elimination,,included,tournament,Stage of elimination,,8,0,0,20128.53
+world-cup-scoreless-team-20260607162032311,,included,tournament,Tournament statistic or award,,1,0,0,36017.7
+world-cup-scotland-stage-of-elimination,,included,tournament,Stage of elimination,,8,0,0,108595.98
+world-cup-semifinals-exact-matchup-20260708200539746,,included,tournament,Team meeting or exact matchup in the tournament,,17,0,0,76259.12
+world-cup-senegal-stage-of-elimination,,included,tournament,Stage of elimination,,8,0,0,97682.55
+world-cup-shirt-manufacturer-worn-by-champion-20260623192343445,,excluded,outside_scope,Equipment brand,,19,0,0,48309.06
+world-cup-silver-ball-winner-20260603194459107,,included,tournament,Individual tournament award,,41,0,0,324339.66
+world-cup-silver-boot-winner-20260603195826159,,included,tournament,Individual tournament award,,41,0,0,42887.51
+world-cup-single-match-yellow-cards-record-broken-20260608181825534,,included,tournament,Tournament or match record,,1,0,0,59082.96
+world-cup-south-africa-stage-of-elimination,,included,tournament,Stage of elimination,,8,0,0,46136.46
+world-cup-south-korea-stage-of-elimination,,included,tournament,Stage of elimination,,8,0,0,177223.35
+world-cup-spain-stage-of-elimination,,included,tournament,Stage of elimination,,8,0,0,2030651.75
+world-cup-sweden-stage-of-elimination,,included,tournament,Stage of elimination,,8,0,0,82784.21
+world-cup-switzerland-stage-of-elimination,,included,tournament,Stage of elimination,,8,0,0,163894.7
+world-cup-team-to-advance-to-knockout-stages,,included,tournament,Nation reaches a round,,48,0,0,16904866.63
+world-cup-team-to-concede-the-most-goals-group-stage-20260612153203394,,included,tournament,Group-stage result,,51,0,0,158867.44
+world-cup-team-to-go-unbeaten-group-stage-20260612152746618,,included,tournament,Group-stage result,,46,0,0,223344.04
+world-cup-team-with-the-most-clean-sheets-20260612153557923,,included,tournament,Tournament statistic or award,,51,0,0,59900.4
+world-cup-third-place-teams-to-advance-20260612150002373,,included,tournament,Group-stage result,,48,0,0,181299.59
+world-cup-top-scorer-nation,,included,tournament,"Sporting outcome (nation with the top scorer). Its markets carry politics_fees, but the result is decided on the pitch, so the fee-type rule does not apply.",,54,0,0,2261034.86
+world-cup-total-tournament-goals-ou-264pt5-20260608175819175,,included,tournament,Tournament statistic or award,,1,0,0,65381.65
+world-cup-tunisia-stage-of-elimination,,included,tournament,Stage of elimination,,8,0,0,34229.6
+world-cup-turkiye-stage-of-elimination,,included,tournament,Stage of elimination,,8,0,0,22591.25
+world-cup-unbeaten-champion,,included,tournament,Attribute of the tournament winner,,1,0,0,2863546.63
+world-cup-uruguay-stage-of-elimination,,included,tournament,Stage of elimination,,8,0,0,19903.36
+world-cup-usa-stage-of-elimination,,included,tournament,Stage of elimination,,8,0,0,412224.89
+world-cup-uzbekistan-stage-of-elimination,,included,tournament,Stage of elimination,,8,0,0,18240.9
+world-cup-vinicius-jrpt-goals-20260611145252541,,included,tournament,Player tournament goal total,,6,0,0,17056.0
+world-cup-will-argentina-play-portugal-20260623182251496,,included,tournament,Team meeting or exact matchup in the tournament,,1,0,0,78146.84
+world-cup-will-the-usa-play-iran-20260623182026129,,included,tournament,Team meeting or exact matchup in the tournament,,1,0,0,8460.63
+world-cup-winner,,included,tournament,Tournament winner,,60,0,0,4327988659.66
+world-cup-worst-placed-afc-nation,,included,tournament,Furthest advancing or worst placed nation,,10,0,0,10263.15
+world-cup-worst-placed-caf-nation,,included,tournament,Furthest advancing or worst placed nation,,11,0,0,23456.24
+world-cup-worst-placed-conmebol-nation-20260605230144897,,included,tournament,Furthest advancing or worst placed nation,,7,0,0,19889.65
+world-cup-worst-placed-host-nation-20260605174221892,,included,tournament,Furthest advancing or worst placed nation,,4,0,0,9892.92
+world-cup-worst-placed-non-host-concacaf-nation-20260605201215810,,included,tournament,Furthest advancing or worst placed nation,,4,0,0,25511.96
+world-cup-worst-placed-uefa-nation-20260605230132680,,included,tournament,Furthest advancing or worst placed nation,,17,0,0,17922.63

@@ -1,0 +1,217 @@
+{
+  "id": "fifa_world_cup_2026_polymarket",
+  "name": "FIFA World Cup",
+  "year": 2026,
+  "tag_id": 102232,
+  "fixture_series_slug": "soccer-fifwc",
+  "fixtures_csv": "../kalshi-sports/data_reference/fifa_2026_fixtures.csv",
+  "team_code_aliases": {
+    "CDR": "COD",
+    "CHE": "SUI",
+    "CVI": "CPV",
+    "HRV": "CRO",
+    "KOR": "CUW",
+    "KR": "KOR",
+    "NLD": "NED",
+    "PRT": "POR",
+    "URY": "URU"
+  },
+  "rules": [
+    {
+      "match": {"series_slug": "world-cup-mentions"},
+      "status": "excluded",
+      "scope": "outside_scope",
+      "reason": "Broadcast mentions"
+    },
+    {
+      "match": {"slug_regex": "qualif|uefa-group-[a-l]-winner"},
+      "status": "excluded",
+      "scope": "outside_scope",
+      "reason": "Competition qualifiers"
+    },
+    {
+      "match": {"slug_regex": "player-to-make-.+-squad"},
+      "status": "included",
+      "scope": "tournament",
+      "reason": "Squad selection (Kalshi KXWCSQUAD)"
+    },
+    {
+      "match": {"slug_regex": "^will-.+-play-in-the-world-cup$|-to-play-vs|starting-11"},
+      "status": "included",
+      "scope": "tournament",
+      "reason": "Player participation in the tournament, a match or the starting lineup"
+    },
+    {
+      "match": {"slug_regex": "^iran-removed-from-world-cup"},
+      "status": "included",
+      "scope": "tournament",
+      "reason": "Team participation: removal from the tournament (Kalshi KXWCIRAN)"
+    },
+    {
+      "match": {"slug_regex": "(^|-)2030(-|$)"},
+      "status": "excluded",
+      "scope": "outside_scope",
+      "reason": "Hosting or location of a future edition (2030)"
+    },
+    {
+      "match": {"slug_regex": "viewership"},
+      "status": "excluded",
+      "scope": "outside_scope",
+      "reason": "Broadcast viewership"
+    },
+    {
+      "match": {"slug_regex": "weather|delay"},
+      "status": "excluded",
+      "scope": "outside_scope",
+      "reason": "Event scheduling (weather or delay)"
+    },
+    {
+      "match": {"slug_regex": "song"},
+      "status": "excluded",
+      "scope": "outside_scope",
+      "reason": "Halftime or ceremony entertainment"
+    },
+    {
+      "match": {"slug_regex": "attend"},
+      "status": "excluded",
+      "scope": "outside_scope",
+      "reason": "Attendance"
+    },
+    {
+      "match": {"slug_regex": "anthem|ticket-price|champions-photo|will-ronaldo-cry|shake-hands|swap-logos|sell-equity"},
+      "status": "excluded",
+      "scope": "outside_scope",
+      "reason": "Off-pitch novelty"
+    },
+    {
+      "match": {"slug_regex": "brand-worn|shirt-manufacturer|sponsor-worn"},
+      "status": "excluded",
+      "scope": "outside_scope",
+      "reason": "Equipment brand"
+    },
+    {
+      "match": {"fee_type": ["culture_fees", "politics_fees", "mentions_fees"]},
+      "status": "excluded",
+      "scope": "outside_scope",
+      "reason": "Culture, politics or mentions market (fee type)"
+    },
+    {
+      "match": {"slug_regex": "^world-cup-winner$"},
+      "status": "included",
+      "scope": "tournament",
+      "reason": "Tournament winner"
+    },
+    {
+      "match": {"slug_regex": "^which-continent-will-win-the-world-cup$|^will-a-nation-that-has-never-won-the-world-cup-win|^world-cup-unbeaten-champion$"},
+      "status": "included",
+      "scope": "tournament",
+      "reason": "Attribute of the tournament winner"
+    },
+    {
+      "match": {"slug_regex": "^world-cup-(golden|silver|bronze)-(ball|boot|glove)-winner"},
+      "status": "included",
+      "scope": "tournament",
+      "reason": "Individual tournament award"
+    },
+    {
+      "match": {"slug_regex": "^world-cup-(nation-to-reach-|team-to-advance-to-knockout-stages)"},
+      "status": "included",
+      "scope": "tournament",
+      "reason": "Nation reaches a round"
+    },
+    {
+      "match": {"slug_regex": "-stage-of-elimination"},
+      "status": "included",
+      "scope": "tournament",
+      "reason": "Stage of elimination"
+    },
+    {
+      "match": {"slug_regex": "^world-cup-(group-[a-l]-|group-of-champion|highest-scoring-team-in-group-|team-to-go-unbeaten-group-stage|team-to-concede-the-most-goals-group-stage|any-team-to-score-10-goals-in-the-group-stage|third-place-teams-to-advance|highest-ranking-nation-eliminated-group-phase)"},
+      "status": "included",
+      "scope": "tournament",
+      "reason": "Group-stage result"
+    },
+    {
+      "match": {"slug_regex": "^world-cup-(furthest-advancing|worst-placed)-"},
+      "status": "included",
+      "scope": "tournament",
+      "reason": "Furthest advancing or worst placed nation"
+    },
+    {
+      "match": {"slug_regex": "^world-cup-(2nd|3rd|4th)-place-finish"},
+      "status": "included",
+      "scope": "tournament",
+      "reason": "Final placing"
+    },
+    {
+      "match": {"slug_regex": "^world-cup-will-.+-play-|exact-matchup"},
+      "status": "included",
+      "scope": "tournament",
+      "reason": "Team meeting or exact matchup in the tournament"
+    },
+    {
+      "match": {"slug_regex": "^world-cup-finals?-"},
+      "status": "included",
+      "scope": "tournament",
+      "reason": "Event within the final match"
+    },
+    {
+      "match": {"slug_regex": "^world-cup-goals-h2h-|^world-cup-goal-contributions-h2h-"},
+      "status": "included",
+      "scope": "tournament",
+      "reason": "Head-to-head player comparison"
+    },
+    {
+      "match": {"slug_regex": "most-assists|most-goal-contributions|clean-sheets|scoreless-team|winless-team|total-tournament-goals|continent-to-score|top-scorer|top-goalscorer|fair-play-award|var-decision"},
+      "status": "included",
+      "scope": "tournament",
+      "reason": "Tournament statistic or award"
+    },
+    {
+      "match": {"slug_regex": "^world-cup-[a-z.-]+-goals(-\\d+)?$"},
+      "status": "included",
+      "scope": "tournament",
+      "reason": "Player tournament goal total"
+    },
+    {
+      "match": {"slug_regex": "record-broken"},
+      "status": "included",
+      "scope": "tournament",
+      "reason": "Tournament or match record"
+    },
+    {
+      "match": {"slug_regex": "penalty-shootout|nopt-of-matches|missed-penalt|first-penalty"},
+      "status": "included",
+      "scope": "tournament",
+      "reason": "Tournament match or penalty count"
+    },
+    {
+      "match": {"slug_regex": "^world-cup-[a-z-]+to-score"},
+      "status": "included",
+      "scope": "tournament",
+      "reason": "Player scoring outcome"
+    }
+  ],
+  "event_overrides": {
+    "world-cup-top-scorer-nation": {
+      "status": "included",
+      "scope": "tournament",
+      "reason": "Sporting outcome (nation with the top scorer). Its markets carry politics_fees, but the result is decided on the pitch, so the fee-type rule does not apply."
+    },
+    "httpsae-pic-a1ptaliexpress-mediaptcomkfs2ddfd0261cef448e9339d35f0b505603mptjpg": {
+      "status": "excluded",
+      "scope": "outside_scope",
+      "reason": "Equipment brand"
+    },
+    "will-messi-ronaldo-or-neymar-advance-furthest-in-the-world-cup": {
+      "status": "included",
+      "scope": "tournament",
+      "reason": "Furthest tournament progress of three players' teams"
+    },
+    "world-cup-finals-coin-toss-result-20260716230203068": {
+      "status": "excluded",
+      "scope": "outside_scope",
+      "reason": "Pre-match ceremony (coin toss)"
+    }
+  }
+}
