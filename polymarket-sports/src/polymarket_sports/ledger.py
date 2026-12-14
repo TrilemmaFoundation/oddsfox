@@ -16,6 +16,9 @@ ZERO = "0x" + "0" * 40
 CTF = "0x4d97dcd97ec945f40cf65f87097ace5ea0476045"
 EXCHANGE_V2 = "0xe111180000d2663c0091e4f400237545b87b996b"
 NEG_RISK_EXCHANGE = "0xe2222d279d744050d28e00520010520000310f59"
+# Pre-V2 neg-risk exchange. Found as the emitter of topic 0xd0a08e8c in 2,161 cached receipts;
+# its taker logs are the 939 unfilled winner-market rows. Not in EXCHANGES: that set drives cash.
+EXCHANGE_V1_NEG_RISK = "0xc5d563a36ae78145c45a50134d48a1215220f80a"
 # Discovered from a neg-risk conversion receipt: the adapter holds and moves CTF tokens and collateral.
 NEG_RISK_ADAPTER = "0xd91e80cf2e7be2e162c6513ced06f1dd0da35296"
 # Discovered from the same receipts: ERC-20 wrapper for neg-risk collateral, 1:1 with USD.
@@ -63,6 +66,9 @@ TOPIC_TRANSFER_SINGLE = "0xc3d58168c5ae7397731d063d5bbf3d657854427343f4c083240f7
 TOPIC_TRANSFER_BATCH = "0x4a39dc06d4c0dbc64b70af90fd698a233a518aa5d07e595d983b8c0526c8f7fb"
 TOPIC_ERC20_TRANSFER = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef"
 TOPIC_ORDER_FILLED_V2 = "0xd543adfd945773f1a62f74f0ee55a5e3b9b1a28262980ba90b1a89f2ea84d8ee"
+# keccak of OrderFilled(bytes32,address,address,uint256,uint256,uint256,uint256,uint256), checked
+# with tests/keccak_ref.py. Five data words: makerAsset, takerAsset, maker amount, taker amount, fee.
+TOPIC_ORDER_FILLED_V1 = "0xd0a08e8c493f9c94f29311604c9de1b4e8c8d4c06bd0c789af57f2d65bfec0f6"
 # Split, merge and redeem events. Standard CTF signatures, then adapter signatures (keccak-checked in
 # tests/test_ledger.py), then two relay redeems and one relay merge seen only as raw topics on the
 # relays: their layout matches the adapter event of the same kind.

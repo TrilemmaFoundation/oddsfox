@@ -1,0 +1,42 @@
+{
+  "source": "Taker OrderFilled fees on Polygon receipts, checked against Gamma feeSchedule (which holds only the current rate). Evidence per period.",
+  "measured_on": "2026-12-13",
+  "fee_types": {
+    "sports_fees_v2": [
+      {
+        "effective_at": "2025-07-02T22:46:41Z",
+        "effective_by": "2025-07-02T22:46:41Z",
+        "rate": 0,
+        "exponent": 1,
+        "exchange": "V1",
+        "evidence": "Pre-V2 neg-risk exchange 0xc5d563... (topic 0xd0a08e8c). All 939 winner-market taker fills from 2025-07-02 to 2026-04-28 carry fee word 0. Start is the earliest pilot trade; no earlier pilot trades were seen."
+      },
+      {
+        "effective_at": "2026-04-28T10:53:28Z",
+        "effective_by": "2026-04-28T12:30:06Z",
+        "rate": 0.03,
+        "exponent": 1,
+        "exchange": "V2",
+        "evidence": "V2 exchange cutover. Winner market: last V1 fill 2026-04-28T10:53:28Z, first V2 fill 2026-04-28T12:30:06Z; all 201 trades in the 2026-04-27T17:13:58Z to 2026-04-28T12:50:38Z window fetched, so no fill lies between them. From then to 2026-07-10 the implied rate is 0.03 on every no-builder V2 fill (ratio 1.000003, exponent 1)."
+      },
+      {
+        "effective_at": "2026-07-10T02:56:59Z",
+        "effective_by": "2026-07-10T03:11:44Z",
+        "rate": 0.05,
+        "exponent": 1,
+        "exchange": "V2",
+        "evidence": "Change from 0.03 to 0.05. Widest bracket across measured pilot markets: Haaland market last 0.03 fill 2026-07-10T02:56:59Z, first 0.05 fill 2026-07-10T03:11:44Z; this window is used as the bounds. The winner market alone brackets it to 2026-07-10T03:08:46Z to 03:09:34Z. All trades in the 2026-07-09T23:14:59Z to 05:37:10Z window fetched for both markets. A change at a different instant in another market is not excluded; per-market measurement across the full set is not done."
+      }
+    ],
+    "sports_fees_v3": [
+      {
+        "effective_at": "2026-07-11T10:09:58Z",
+        "effective_by": "2026-07-11T10:09:58Z",
+        "rate": 0.05,
+        "exponent": 1,
+        "exchange": "V2",
+        "evidence": "First pilot v3 trade (fra-esp markets, 2026-07-11T10:09:58Z). Implied rate 0.05 on all sampled v3 fills (ratio 1.000001 on 535 fills in the 6,000-tx sample); no change seen up to 2026-07-14."
+      }
+    ]
+  }
+}
